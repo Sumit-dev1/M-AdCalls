@@ -32,7 +32,6 @@
   let campFilter = 'all';
   let pressFilter = 'all';
   let activeDossier = null;
-  let dosViewMode = 'photo';
   let toastTimeout = null;
 
   function notify(title, msg) {
@@ -60,7 +59,7 @@
       if (window.history && window.history.replaceState && window.location.hash !== `#${currentPage}`) {
         window.history.replaceState(null, '', `#${currentPage}`);
       }
-    } catch (_) {}
+    } catch (_) { }
 
     // Update desktop nav active indicators
     document.querySelectorAll('.page-nav-btn').forEach(btn => {
@@ -276,7 +275,7 @@
       try {
         video.pause();
         video.currentTime = 0;
-      } catch (_) {}
+      } catch (_) { }
       video.classList.add('hidden');
     }
     if (stage) { stage.classList.add('hidden'); stage.classList.remove('flex'); }
@@ -421,9 +420,9 @@
       const video = document.getElementById('adVideoPlayer');
       if (video && !video.classList.contains('hidden')) {
         if (source === 'call') {
-          if (video.paused) video.play().catch(() => {});
+          if (video.paused) video.play().catch(() => { });
         } else if (video.paused) {
-          video.play().catch(() => {});
+          video.play().catch(() => { });
         } else {
           video.pause();
         }
@@ -516,7 +515,7 @@
           video.muted = true;
           adMuted = true;
           syncAudioIcon();
-          video.play().catch(() => {});
+          video.play().catch(() => { });
         });
       }
       return;
@@ -615,9 +614,9 @@
                 <p class="text-[10px] text-limePulse">Aarav Sharma · Mobile</p>
               </div>
               <div class="grid grid-cols-3 gap-1.5 my-2">
-                ${['1','2','3','4','5','6','7','8','9','*','0','#'].map(d =>
-                  `<div class="flex h-8 items-center justify-center rounded-lg bg-white/[0.07] font-display text-xs font-bold text-white/90">${d}</div>`
-                ).join('')}
+                ${['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map(d =>
+            `<div class="flex h-8 items-center justify-center rounded-lg bg-white/[0.07] font-display text-xs font-bold text-white/90">${d}</div>`
+          ).join('')}
               </div>
               <div class="flex justify-center pb-1">
                 <span class="relative flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg ring-4 ring-emerald-500/25">
@@ -789,13 +788,13 @@
               </div>
               <div class="grid grid-cols-3 gap-2.5 my-auto px-1">
                 ${[
-                  { name: 'News', icon: 'newspaper', active: false },
-                  { name: 'Music', icon: 'music', active: false },
-                  { name: 'Travel', icon: 'plane', active: true },
-                  { name: 'Chat', icon: 'message-circle', active: false },
-                  { name: 'Deals', icon: 'tag', active: false },
-                  { name: 'Games', icon: 'gamepad-2', active: false }
-                ].map(app => `
+              { name: 'News', icon: 'newspaper', active: false },
+              { name: 'Music', icon: 'music', active: false },
+              { name: 'Travel', icon: 'plane', active: true },
+              { name: 'Chat', icon: 'message-circle', active: false },
+              { name: 'Deals', icon: 'tag', active: false },
+              { name: 'Games', icon: 'gamepad-2', active: false }
+            ].map(app => `
                   <div class="flex flex-col items-center gap-1">
                     <div class="relative flex h-11 w-11 items-center justify-center rounded-xl ${app.active ? 'bg-tangerine text-ink ring-4 ring-tangerine/35 shadow-lg' : 'bg-white/10 text-paper/85'}">
                       <i data-lucide="${app.icon}" class="h-5 w-5"></i>
@@ -989,11 +988,11 @@
               </div>
               <div class="mt-3 grid grid-cols-2 gap-2">
                 ${[
-                  { label: 'Free Talktime', sub: 'Mobile Recharge', icon: 'phone-call' },
-                  { label: 'Discount Coupons', sub: 'Brand Vouchers', icon: 'ticket' },
-                  { label: 'Brand Gifts', sub: 'Merch &amp; Perks', icon: 'gift' },
-                  { label: 'Free Trials', sub: 'App &amp; VAS Packs', icon: 'sparkles' }
-                ].map(cat => `
+            { label: 'Free Talktime', sub: 'Mobile Recharge', icon: 'phone-call' },
+            { label: 'Discount Coupons', sub: 'Brand Vouchers', icon: 'ticket' },
+            { label: 'Brand Gifts', sub: 'Merch &amp; Perks', icon: 'gift' },
+            { label: 'Free Trials', sub: 'App &amp; VAS Packs', icon: 'sparkles' }
+          ].map(cat => `
                   <div class="flex flex-col justify-between rounded-xl border border-white/15 bg-white/[0.06] p-2.5">
                     <div>
                       <i data-lucide="${cat.icon}" class="h-4 w-4 text-tangerine"></i>
@@ -1069,11 +1068,11 @@
           <li>
             <button type="button" role="tab" aria-selected="${isSelected}" data-step-idx="${i}"
               class="lane-step-pill flex w-full items-start gap-3.5 rounded-xl border p-3.5 text-left transition ${isSelected
-                ? 'border-cobalt border-l-4 border-l-cobalt bg-[#EAF6F9] shadow-xs'
-                : 'hairline bg-sageMain/60 hover:border-charcoal/40 hover:bg-surfaceWhite'}">
+            ? 'border-cobalt border-l-4 border-l-cobalt bg-[#EAF6F9] shadow-xs'
+            : 'hairline bg-sageMain/60 hover:border-charcoal/40 hover:bg-surfaceWhite'}">
               <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold ${isSelected
-                ? 'bg-cobalt text-white'
-                : 'border hairline bg-surfaceWhite text-inkMuted'}">${num}</span>
+            ? 'bg-cobalt text-white'
+            : 'border hairline bg-surfaceWhite text-inkMuted'}">${num}</span>
               <div class="min-w-0 flex-1">
                 <p class="font-display text-sm font-bold ${isSelected ? 'text-ink' : 'text-ink/85'}">${s.title}</p>
                 <p class="mt-0.5 text-xs leading-relaxed ${isSelected ? 'text-inkMuted' : 'text-inkMuted/85'}">${s.detail}</p>
@@ -1183,33 +1182,114 @@
   }
 
   // ---- AD CART ----
+  let ticketConfirmTimer = null;
+  const AD_CART_PORTFOLIO_MATCH = {
+    CPV: { id: 'yrf', tag: 'CPV Match' },
+    CPVV: { id: 'goibibo', tag: 'CPVV Match' },
+    CPC: { id: 'goibibo', tag: 'CPC Match' },
+    'Reward Points': { id: 'trends', tag: 'Rewards Match' }
+  };
+
   function syncAdCart() {
     document.getElementById('ticketModel').textContent = MODEL_NAMES[activeModel];
     const placements = Array.from(document.querySelectorAll('.cart-placement:checked')).map(c => c.value);
     const addons = Array.from(document.querySelectorAll('.cart-addon:checked')).map(c => c.value);
 
+    const pCountEl = document.getElementById('ticketPlacementsCount');
+    if (pCountEl) pCountEl.textContent = `${placements.length} selected`;
+
+    const aCountEl = document.getElementById('ticketAddonsCount');
+    if (aCountEl) aCountEl.textContent = `${addons.length} selected`;
+
+    const receiptPillCls = 'inline-flex items-center rounded-lg border border-teal-400/30 bg-teal-400/15 px-3 py-1.5 text-xs font-semibold text-teal-200';
+    const emptyPillCls = 'inline-flex items-center rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-400';
+
     document.getElementById('ticketPlacements').innerHTML = placements.length
-      ? placements.map(p => `<span class="rounded-md bg-charcoal px-2.5 py-1 text-xs font-medium text-paper">${p}</span>`).join('')
-      : '<span class="text-xs text-inkMuted">None selected</span>';
+      ? placements.map(p => `<span class="${receiptPillCls}">${p}</span>`).join('')
+      : `<span class="${emptyPillCls}">None selected</span>`;
 
     document.getElementById('ticketAddons').innerHTML = addons.length
-      ? addons.map(a => `<li>• ${a}</li>`).join('')
-      : '<li class="text-inkMuted">Standard delivery</li>';
+      ? addons.map(a => `<span class="${receiptPillCls}">${a}</span>`).join('')
+      : `<span class="${emptyPillCls}">Standard delivery</span>`;
 
     document.querySelectorAll('.cart-model').forEach(card => {
       const sel = card.dataset.model === activeModel;
       const status = card.querySelector('.cart-status');
-      const badge = card.querySelector('div span:first-child');
-      if (sel) {
-        card.className = 'cart-model rounded-xl border-2 border-limePulse bg-[#1B3B48] p-5 text-left shadow-md transition';
-        status.textContent = 'Selected';
-        status.className = 'cart-status font-semibold text-limePulse';
-        badge.className = 'rounded-md bg-limePulse px-2.5 py-0.5 font-semibold text-ink';
+      const badge = card.querySelector('.cart-badge');
+      const goal = card.querySelector('.cart-goal');
+      const radio = card.querySelector('.cart-radio');
+      const radioDot = card.querySelector('.cart-radio-dot');
+
+      card.className = sel
+        ? 'cart-model flex min-w-0 flex-col justify-between rounded-xl border-2 border-limePulse bg-[#1B3B48] p-5 text-left shadow-md ring-1 ring-limePulse/30 transition'
+        : 'cart-model flex min-w-0 flex-col justify-between rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard';
+
+      if (status) {
+        status.textContent = sel ? 'Selected' : 'Choose';
+        status.className = sel ? 'cart-status font-semibold text-limePulse' : 'cart-status text-paper/50';
+      }
+      if (badge) {
+        badge.className = sel
+          ? 'cart-badge rounded-md bg-limePulse px-2.5 py-0.5 font-semibold text-ink'
+          : 'cart-badge rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper';
+      }
+      if (goal) {
+        goal.className = sel
+          ? 'cart-goal rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-paper/90'
+          : 'cart-goal rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-paper/70';
+      }
+      if (radio) {
+        radio.className = sel
+          ? 'cart-radio flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-limePulse bg-limePulse/20'
+          : 'cart-radio flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/35 bg-transparent';
+      }
+      if (radioDot) {
+        radioDot.className = sel
+          ? 'cart-radio-dot h-2 w-2 rounded-full bg-limePulse'
+          : 'cart-radio-dot h-2 w-2 rounded-full bg-transparent';
+      }
+    });
+
+    // Sync custom multi-select checkbox rows (Step 02 Placements & Step 03 Analytics)
+    document.querySelectorAll('.cart-placement, .cart-addon').forEach(input => {
+      const row = input.closest('.cart-check-row');
+      if (!row) return;
+      const isAddon = input.classList.contains('cart-addon');
+      const box = row.querySelector('.cart-check-box');
+      const icon = row.querySelector('.cart-check-icon');
+      const checked = input.checked;
+
+      if (checked) {
+        row.className = isAddon
+          ? 'cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-tangerine/45 bg-[#1B3B48]/70 p-3 transition hover:border-tangerine/70'
+          : 'cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-limePulse/45 bg-[#1B3B48]/70 p-3 transition hover:border-limePulse/70';
+        if (box) {
+          box.className = isAddon
+            ? 'cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-tangerine bg-tangerine text-ink transition'
+            : 'cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-limePulse bg-limePulse text-ink transition';
+        }
+        if (icon) icon.classList.remove('opacity-0');
       } else {
-        card.className = 'cart-model rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard';
-        status.textContent = 'Choose';
-        status.className = 'cart-status text-paper/50';
-        badge.className = 'rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper';
+        row.className = 'cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-black/20 p-3 transition hover:border-white/30';
+        if (box) box.className = 'cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-white/35 bg-transparent text-transparent transition';
+        if (icon) icon.classList.add('opacity-0');
+      }
+    });
+
+    // Dynamically highlight matching portfolio case study for active buying model
+    const activeMatch = AD_CART_PORTFOLIO_MATCH[activeModel] || AD_CART_PORTFOLIO_MATCH.CPV;
+    document.querySelectorAll('.adcart-portfolio-btn').forEach(btn => {
+      const isMatch = btn.dataset.openDossier === activeMatch.id;
+      const tag = btn.querySelector('.match-tag');
+      if (isMatch) {
+        btn.className = 'dossier-trigger adcart-portfolio-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-limePulse bg-limePulse/15 px-3.5 py-2 font-semibold text-limePulse ring-1 ring-limePulse/35 transition hover:border-limePulse md:min-h-0 md:px-3.5 md:py-1.5';
+        if (tag) {
+          tag.textContent = activeMatch.tag;
+          tag.classList.remove('hidden');
+        }
+      } else {
+        btn.className = 'dossier-trigger adcart-portfolio-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-medium text-paper transition hover:border-limePulse hover:text-limePulse md:min-h-0 md:px-3.5 md:py-1.5';
+        if (tag) tag.classList.add('hidden');
       }
     });
   }
@@ -1217,32 +1297,52 @@
   // ---- PARTNERS & 15 CAMPAIGNS ----
   function renderPartners() {
     const partnerGrid = document.getElementById('telcoPartnersGrid');
-    if (partnerGrid && STRATEGIC_PARTNER_GROUPS) {
-      partnerGrid.innerHTML = STRATEGIC_PARTNER_GROUPS.map(group => `
-        <div class="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${group.accent} bg-surfaceWhite p-5 card-soft">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-3">
-            <h3 class="font-display text-base font-bold text-ink">${group.category}</h3>
-            <span class="rounded-full bg-sageMain px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">${group.badge}</span>
+    if (partnerGrid) {
+      const ecosystemCards = [
+        {
+          title: 'Telecom Operators',
+          icon: 'radio',
+          accent: 'border-t-cobalt',
+          iconBg: 'bg-[#E4F4F8] text-cobalt',
+          pills: [
+            'Tata DoCoMo / Tata Teleservices & Tata Indicom (GET)',
+            'MTS India',
+            'Idea Cellular'
+          ]
+        },
+        {
+          title: 'Pre-Loaded Handset OEMs',
+          icon: 'smartphone',
+          accent: 'border-t-tangerine',
+          iconBg: 'bg-[#E4F4F8] text-cobalt',
+          pills: [
+            'Micromax',
+            'Intex',
+            'Lava Smartphones'
+          ]
+        },
+        {
+          title: 'Agency & Gulf Alliances',
+          icon: 'globe',
+          accent: 'border-t-limePulse',
+          iconBg: 'bg-[#E2F7EE] text-cobalt',
+          pills: [
+            'Madhouse India',
+            'Alquiyadia Advertising Group (Saudi Arabia / MWC 2015 Gulf & UAE Expansion)'
+          ]
+        }
+      ];
+
+      partnerGrid.innerHTML = ecosystemCards.map(card => `
+        <div class="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${card.accent} bg-surfaceWhite p-5 card-soft card-soft-hover">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${card.iconBg}">
+              <i data-lucide="${card.icon}" class="h-4 w-4"></i>
+            </span>
+            <h3 class="font-display text-base font-bold text-ink">${card.title}</h3>
           </div>
-          <div class="mt-4 space-y-3">
-            ${group.items.map(item => `
-              <div class="rounded-lg border hairline bg-sageMain/60 p-3">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="font-display text-xs font-bold text-ink">${item.name}</p>
-                  ${item.subIcon ? `<img src="${item.subIcon}" alt="${item.name} app" class="h-6 w-6 shrink-0 rounded-sm object-contain" />` : ''}
-                </div>
-                ${(item.logo || item.secondLogo) ? `
-                  <div class="my-2 flex min-h-10 flex-wrap items-center gap-3 rounded-md bg-surfaceWhite px-2.5 py-1.5">
-                    ${item.logo ? `<img src="${item.logo}" alt="${item.name}" class="max-h-7 max-w-[110px] w-auto object-contain" />` : ''}
-                    ${item.secondLogo ? `<img src="${item.secondLogo}" alt="${item.name} secondary" class="max-h-7 max-w-[80px] w-auto object-contain" />` : ''}
-                  </div>` : ''}
-                ${item.tags ? `
-                  <div class="my-2 flex flex-wrap gap-1.5">
-                    ${item.tags.map(t => `<span class="rounded-md border hairline bg-surfaceWhite px-2.5 py-1 text-[11px] font-semibold text-ink">${t}</span>`).join('')}
-                  </div>` : ''}
-                <p class="text-xs leading-relaxed text-inkMuted">${item.detail}</p>
-              </div>
-            `).join('')}
+          <div class="mt-4 flex flex-wrap gap-2">
+            ${card.pills.map(pill => `<span class="max-w-full break-words rounded-lg border hairline bg-sageMain px-3 py-1 text-xs font-medium text-ink">${pill}</span>`).join('')}
           </div>
         </div>
       `).join('');
@@ -1250,24 +1350,63 @@
 
     const wall = document.getElementById('brandPartnersWall');
     if (wall) {
-      wall.innerHTML = BRAND_PARTNERS.map(bp => `
-        <div class="group flex h-20 min-w-0 flex-col items-center justify-center rounded-xl border hairline bg-surfaceWhite p-2.5 card-soft card-soft-hover" title="${bp.name} · ${bp.cat}">
-          <img src="${bp.logo}" alt="${bp.name}" class="max-h-10 max-w-full w-auto object-contain transition-transform group-hover:scale-105" />
-          <span class="mt-1 max-w-full truncate px-0.5 text-center text-[10px] font-medium text-inkMuted">${bp.name}</span>
-        </div>
-      `).join('');
-    }
+      const catTagMap = {
+        'Broadcast & Media': 'Broadcast',
+        'Mobile & Tech': 'Tech',
+        'Internet & Apps': 'Tech',
+        'Travel & Apps': 'Travel',
+        'Automotive': 'Automotive',
+        'FMCG & Beverage': 'FMCG',
+        'FMCG & Personal': 'FMCG',
+        'FMCG & Food': 'FMCG',
+        'Food & Retail': 'QSR',
+        'Appliances': 'Retail',
+        'Retail': 'Retail',
+        'Retail & Fashion': 'Retail',
+        'Fintech & Payments': 'Tech',
+        'Entertainment': 'Broadcast',
+        'Lifestyle': 'Retail',
+        'Healthcare': 'FMCG'
+      };
+      const unifiedBrands = [
+        ...BRAND_PARTNERS.map(bp => ({ ...bp, tag: catTagMap[bp.cat] || 'Brand' })),
+        { name: 'Myntra', monogram: 'MY', cat: 'Retail & Fashion', tag: 'Retail' },
+        { name: 'Micromax', logo: 'assets/logos/micromax.png', cat: 'Co-Branded Campaigns', tag: 'Tech' }
+      ];
 
-    const extraList = document.getElementById('additionalAdvertisersList');
-    if (extraList && ADDITIONAL_ADVERTISERS) {
-      extraList.innerHTML = ADDITIONAL_ADVERTISERS.map(name => `
-        <span class="rounded-full border hairline bg-sageMain px-3 py-1 text-xs font-medium text-ink">${name}</span>
+      wall.innerHTML = unifiedBrands.map(bp => `
+        <div class="group flex min-w-0 flex-col items-center justify-between rounded-xl border hairline bg-surfaceWhite p-3.5 text-center card-soft card-soft-hover" title="${bp.name} · ${bp.cat}">
+          <div class="flex h-11 w-full items-center justify-center">
+            ${bp.logo
+          ? `<img src="${bp.logo}" alt="${bp.name}" class="max-h-9 max-w-[100px] w-auto object-contain transition-transform group-hover:scale-105" />`
+          : `<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E4F4F8] font-display text-xs font-bold text-cobalt">${bp.monogram || bp.name.slice(0, 2).toUpperCase()}</span>`}
+          </div>
+          <div class="mt-2.5 w-full min-w-0">
+            <p class="truncate font-display text-xs font-semibold text-ink">${bp.name}</p>
+            <span class="mt-1 inline-block rounded-full border hairline bg-sageMain px-2 py-0.5 text-[9.5px] font-medium text-inkMuted">${bp.tag}</span>
+          </div>
+        </div>
       `).join('');
     }
   }
 
   function renderCampaigns() {
     const items = campFilter === 'all' ? CAMPAIGNS : CAMPAIGNS.filter(c => c.cat === campFilter);
+    const spotlightMap = {
+      all: 'rexton',
+      entertainment: 'yrf',
+      automotive: 'rexton',
+      retail: 'kfc',
+      tech: 'htc',
+      events: 'mwc'
+    };
+    const catLabels = {
+      automotive: 'Automotive',
+      retail: 'Food & Retail',
+      entertainment: 'Entertainment',
+      tech: 'Tech & Travel',
+      events: 'MWC & Film'
+    };
     const catAccent = {
       automotive: 'border-t-cobalt',
       retail: 'border-t-[#EA580C]',
@@ -1280,77 +1419,99 @@
       'MAd-PreApp': 'border-[#B7DFD1] bg-[#E2F7EE]',
       'm-AdCall App': 'border-[#F3DFA2] bg-[#FEF3C7]'
     };
-    document.getElementById('campaignArchiveGrid').innerHTML = items.map(c => `
-      <article data-cid="${c.id}" class="archive-card group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-xl border hairline border-t-[3px] ${catAccent[c.cat] || 'border-t-cobalt'} bg-surfaceWhite text-ink card-soft card-soft-hover">
-        <div class="relative aspect-[16/9] w-full overflow-hidden border-b hairline bg-charcoal">
-          <img src="${c.photo}" alt="${c.brand} — ${c.title}" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 rounded-md bg-charcoal/80 px-2 py-0.5 font-mono text-[10px] font-bold text-limePulse backdrop-blur-xs">${c.num}</span>
-          ${c.logo ? `<div class="absolute bottom-3 left-3 flex h-9 max-w-[110px] items-center justify-center rounded-lg bg-surfaceWhite/95 px-2.5 py-1 shadow-md backdrop-blur-xs"><img src="${c.logo}" alt="${c.brand} logo" class="max-h-6 max-w-full w-auto object-contain" /></div>` : ''}
-        </div>
-        <div class="flex flex-1 flex-col justify-between p-5">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs font-semibold text-cobalt">${c.brand}</p>
-              <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold text-ink ${prodBadge[c.product] || 'border-sageBorder bg-sageAccent'}">${c.product}</span>
-            </div>
-            <h3 class="mt-2 font-display text-lg font-bold text-ink">${c.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-inkMuted">${c.summary}</p>
-          </div>
-          <div class="mt-5 flex items-center justify-between border-t hairline pt-3.5 text-xs font-semibold text-ink group-hover:text-cobalt">
-            <span>Read case study &amp; metrics</span>
-            <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-          </div>
-        </div>
-      </article>
-    `).join('');
 
-    document.querySelectorAll('.archive-card').forEach(el => {
-      el.addEventListener('click', () => {
-        const c = CAMPAIGNS.find(x => x.id === el.dataset.cid);
-        if (c) openDossier(c);
+    const spotlight = CAMPAIGNS.find(c => c.id === spotlightMap[campFilter]) || items[0] || CAMPAIGNS[0];
+    if (spotlight) {
+      const sPhoto = document.getElementById('spotPhoto');
+      const sMeta = document.getElementById('spotMeta');
+      const sTitle = document.getElementById('spotTitle');
+      const sDesc = document.getElementById('spotDesc');
+      const sDossier = document.getElementById('spotDossierBtn');
+      const sReq = document.getElementById('spotRequestBtn');
+
+      if (sPhoto) {
+        sPhoto.src = spotlight.photo;
+        sPhoto.alt = `${spotlight.brand} — ${spotlight.title}`;
+      }
+      if (sMeta) {
+        sMeta.textContent = `${catLabels[spotlight.cat] || 'Portfolio'} · ${spotlight.product} · ${spotlight.delivery}`;
+      }
+      if (sTitle) {
+        sTitle.textContent = `${spotlight.brand} — ${spotlight.title}`;
+      }
+      if (sDesc) {
+        sDesc.textContent = spotlight.summary;
+      }
+      if (sDossier) {
+        sDossier.dataset.openDossier = spotlight.id;
+      }
+      if (sReq) {
+        sReq.dataset.quickCase = `${spotlight.brand} — ${spotlight.title}`;
+      }
+    }
+
+    const remaining = items.filter(c => !spotlight || c.id !== spotlight.id);
+    const grid = document.getElementById('campaignArchiveGrid');
+    if (grid) {
+      grid.classList.toggle('hidden', remaining.length === 0);
+      grid.innerHTML = remaining.map(c => `
+        <article data-cid="${c.id}" class="archive-card group flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border hairline border-t-[3px] ${catAccent[c.cat] || 'border-t-cobalt'} bg-surfaceWhite text-ink card-soft card-soft-hover">
+          <div>
+            <div class="relative aspect-[16/9] w-full overflow-hidden border-b hairline bg-charcoal">
+              <img src="${c.photo}" alt="${c.brand} — ${c.title}" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded-md bg-charcoal/80 px-2 py-0.5 font-mono text-[10px] font-bold text-limePulse backdrop-blur-xs">${c.num}</span>
+              <span class="absolute top-3 right-3 rounded-full bg-surfaceWhite/95 px-2.5 py-0.5 text-[10px] font-semibold text-ink shadow-xs backdrop-blur-xs">${catLabels[c.cat] || c.cat}</span>
+              ${c.logo ? `<div class="absolute bottom-3 left-3 flex h-9 max-w-[110px] items-center justify-center rounded-lg bg-surfaceWhite/95 px-2.5 py-1 shadow-md backdrop-blur-xs"><img src="${c.logo}" alt="${c.brand} logo" class="max-h-6 max-w-full w-auto object-contain" /></div>` : ''}
+            </div>
+            <div class="p-5 pb-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs font-semibold text-cobalt">${c.brand}</p>
+                <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold text-ink ${prodBadge[c.product] || 'border-sageBorder bg-sageAccent'}">${c.product}</span>
+              </div>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">${c.title}</h3>
+              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-inkMuted">${c.summary}</p>
+            </div>
+          </div>
+          <div class="p-5 pt-4">
+            <div class="flex items-center justify-between border-t hairline pt-3.5 text-xs font-semibold text-ink group-hover:text-cobalt">
+              <span>Inspect Dossier →</span>
+              <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.archive-card').forEach(el => {
+        el.addEventListener('click', () => {
+          const c = CAMPAIGNS.find(x => x.id === el.dataset.cid);
+          if (c) openDossier(c);
+        });
       });
-    });
+    }
 
     document.querySelectorAll('.camp-filter').forEach(btn => {
       const active = btn.dataset.cat === campFilter;
       btn.className = active
-        ? 'camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper transition md:min-h-0'
-        : 'camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0';
+        ? 'camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper transition md:min-h-0'
+        : 'camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0';
     });
     if (window.lucide) lucide.createIcons();
   }
 
-  function updateDossierImage() {
-    if (!activeDossier) return;
-    const dosPhoto = document.getElementById('dosPhoto');
-    const photoBtn = document.getElementById('dosViewPhotoBtn');
-    const posterBtn = document.getElementById('dosViewPosterBtn');
-    if (dosViewMode === 'poster' && activeDossier.poster) {
-      dosPhoto.src = activeDossier.poster;
-      dosPhoto.className = 'aspect-[16/9] w-full bg-charcoal object-contain p-1';
-      posterBtn.className = 'min-h-[44px] rounded-lg border border-charcoal bg-charcoal px-3 py-1.5 text-xs font-semibold text-paper sm:min-h-0';
-      photoBtn.className = 'min-h-[44px] rounded-lg border hairline bg-sageMain px-3 py-1.5 text-xs font-semibold text-ink hover:border-charcoal sm:min-h-0';
-    } else {
-      dosPhoto.src = activeDossier.photo;
-      dosPhoto.className = 'aspect-[16/9] w-full object-cover object-center';
-      photoBtn.className = 'min-h-[44px] rounded-lg border border-charcoal bg-charcoal px-3 py-1.5 text-xs font-semibold text-paper sm:min-h-0';
-      posterBtn.className = 'min-h-[44px] rounded-lg border hairline bg-sageMain px-3 py-1.5 text-xs font-semibold text-ink hover:border-charcoal sm:min-h-0';
-    }
-  }
-
   function openDossier(c) {
     activeDossier = c;
-    dosViewMode = 'photo';
-    updateDossierImage();
+    const dosPhoto = document.getElementById('dosPhoto');
+    if (dosPhoto) {
+      dosPhoto.src = c.poster || c.photo;
+      dosPhoto.alt = `${c.brand} — ${c.title} Original Campaign Artwork`;
+      dosPhoto.className = c.poster
+        ? 'aspect-[16/9] w-full bg-charcoal object-contain p-1'
+        : 'aspect-[16/9] w-full object-cover object-center';
+    }
     document.getElementById('dosMeta').textContent = c.brand + ' · ' + c.product + ' · ' + c.delivery;
     document.getElementById('dosTitle').textContent = c.title;
     document.getElementById('dosSummary').textContent = c.summary;
-
-    const viewSwitch = document.getElementById('dosViewSwitch');
-    if (viewSwitch) {
-      viewSwitch.classList.toggle('hidden', !c.poster);
-    }
 
     const specs = [
       { k: 'Objective', v: c.objective },
@@ -1417,24 +1578,24 @@
     const grid = document.getElementById('peopleCardsGrid');
     if (!grid) return;
     grid.innerHTML = PEOPLE_DATA.map(p => `
-      <div class="flex min-w-0 flex-col justify-between rounded-xl border hairline border-t-[3px] ${p.accent} bg-surfaceWhite p-5 card-soft card-soft-hover sm:p-6">
+      <div class="flex h-full min-w-0 flex-col justify-between rounded-xl border hairline border-t-[3px] ${p.accent} bg-surfaceWhite p-4 card-soft card-soft-hover sm:p-5">
         <div>
-          <div class="flex items-center gap-3.5">
-            <img src="${p.photo}" alt="${p.name} — ${p.role}" class="h-14 w-14 shrink-0 rounded-full border-2 border-tangerine/70 object-cover object-top shadow-sm" />
+          <div class="flex items-center gap-3">
+            <img src="${p.photo}" alt="${p.name} — ${p.role}" class="h-12 w-12 shrink-0 rounded-full border-2 border-tangerine/70 object-cover object-top shadow-sm" />
             <div class="min-w-0">
-              <h3 class="font-display text-lg font-bold text-ink">${p.name}</h3>
-              <span class="text-xs font-semibold text-cobalt">${p.role}</span>
+              <h3 class="truncate font-display text-base font-bold text-ink">${p.name}</h3>
+              <span class="block text-xs font-semibold text-cobalt">${p.role} · DIN ${p.din}</span>
             </div>
           </div>
-          <p class="mt-3.5 text-sm leading-relaxed text-inkMuted">${p.shortBio}</p>
+          <p class="mt-3 text-xs leading-relaxed text-inkMuted sm:text-sm">${p.shortBio}</p>
         </div>
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t hairline pt-3.5">
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t hairline pt-3">
           <button type="button" data-profile="${p.id}" class="open-profile-btn inline-flex min-h-[44px] items-center text-xs font-semibold text-cobalt hover:underline md:min-h-0">
-            Read Full Bio →
+            Executive Profile →
           </button>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
             ${p.socials.map(s => `
-              <a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${p.name} ${s.label}" class="flex h-11 w-11 items-center justify-center rounded-md border hairline text-inkMuted hover:border-charcoal hover:text-ink md:h-7 md:w-7">
+              <a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${p.name} ${s.label}" class="flex h-10 w-10 items-center justify-center rounded-md border hairline text-inkMuted hover:border-charcoal hover:text-ink md:h-7 md:w-7">
                 <i data-lucide="${s.icon}" class="h-3.5 w-3.5"></i>
               </a>
             `).join('')}
@@ -1450,20 +1611,13 @@
       });
     });
 
-    // Governance Registry & Board of Directors
-    const regList = document.getElementById('registryFieldsList');
-    if (regList && CORPORATE_GOVERNANCE) {
-      regList.innerHTML = CORPORATE_GOVERNANCE.registry.map(r => `
-        <div class="grid gap-1 py-2.5 sm:grid-cols-12 sm:gap-4">
-          <dt class="min-w-0 font-semibold text-ink sm:col-span-4">${r.field}</dt>
-          <dd class="min-w-0 break-words text-inkMuted sm:col-span-8">${r.value}</dd>
-        </div>
-      `).join('');
-    }
-
+    // Board of Directors (Co-Founders Only: Jay Kumar Jain & Vijay Kumar Jain)
     const dirBody = document.getElementById('directorsTableBody');
     if (dirBody && CORPORATE_GOVERNANCE) {
-      dirBody.innerHTML = CORPORATE_GOVERNANCE.directors.map(d => `
+      const founderDirectors = CORPORATE_GOVERNANCE.directors.filter(
+        d => d.name === 'Jay Kumar Jain' || d.name === 'Vijay Kumar Jain'
+      );
+      dirBody.innerHTML = founderDirectors.map(d => `
         <tr class="hover:bg-sageMain/50">
           <td class="px-4 py-2.5 font-medium text-ink">${d.name}</td>
           <td class="px-4 py-2.5 text-inkMuted">${d.role}</td>
@@ -1514,44 +1668,87 @@
   }
 
   // ---- PRESS & OFFICES ----
+  const PRESS_META = [
+    { date: 'Jan 2015', summary: 'Awarded top Startup honors during the IAMAI India Digital Summit, crediting partners Micromax and Tata DoCoMo across 1M+ regular active users and 25M+ monthly ads.' },
+    { date: 'Jan 2015', summary: 'National wire announcement covering m-AdCall Digital Media winning Digital Startup of the Year at the 5th India Digital Awards.' },
+    { date: 'Jan 2015', summary: 'Print business edition spotlighting the Indore-bootstrapped mobile adtech venture winning StartUp of the Year at the IAMAI Digital Awards.' },
+    { date: 'Mar 2015', summary: 'MWC Barcelona Booth D25 partnership announcement with Saudi Arabia’s Alquiyadia Advertising Group, citing 3M active users and 45M monthly ad views.' },
+    { date: '2014 · Milestone', summary: 'Syndicated milestone release highlighting over 100 million full-screen HD mobile video ads delivered smoothly across Indian wireless networks.' },
+    { date: 'Nov 2012', summary: 'Landmark pre-telecast mobile ad deployment across MTS and Tata DoCoMo subscribers giving 1 min free talktime for watching a 30s spot.' },
+    { date: 'Nov 2013', summary: 'Operator partnership announcement covering Tata Teleservices’ GET platform rewarding subscribers with free voice minutes for viewing mobile ads.' },
+    { date: 'Carrier Rollout', summary: 'Product feature detailing MTS MAd opt-in pre-call monetization where subscribers watch brand ads to earn free talktime.' },
+    { date: 'Sep 2014', summary: 'Co-founder Jay Kumar Jain executive interview covering bootstrapped cash-flow discipline, telco tie-ups, and US$5M expansion goals.' },
+    { date: '2015 Outlook', summary: 'Digital marketing leadership commentary examining opt-in mobile video and reward ecosystems shaping 2015 brand budgets.' },
+    { date: '2014 · Milestone', summary: 'Coverage profiling how m-AdCall delivered over 100 million seamless HD video ads even across congested 2G subscriber handsets.' },
+    { date: 'Editorial Feature', summary: 'Five practical criteria for marketers evaluating opt-in mobile video reach across smartphones and Java/Symbian feature phones.' },
+    { date: 'Broadcast Feature', summary: 'Televised business news segment showcasing rising consumer adoption of reward-backed mobile video advertising in India.' },
+    { date: 'Oct 2014', summary: 'Festive season industry trend piece highlighting high-attention mobile video formats over passive banner display ads.' },
+    { date: 'Industry Interview', summary: 'Detailed interview with Jay Jain explaining daily 3–5 ad frequency caps and consensual mindshare for enterprise advertisers.' },
+    { date: '2014 Outlook', summary: 'National market report projecting Indian mobile advertising toward $70M fueled by video storytelling and regional telco reach.' }
+  ];
+
   function renderPress() {
     const strip = document.getElementById('pressOutletsStrip');
     if (strip && PRESS_OUTLETS_STRIP) {
       strip.innerHTML = PRESS_OUTLETS_STRIP.map(outlet => `
-        <span class="rounded-lg border hairline bg-sageMain px-3 py-1 text-xs font-semibold text-ink">${outlet}</span>
+        <span class="rounded-lg border hairline bg-sageMain/75 px-3 py-1.5 text-xs font-medium text-inkMuted transition hover:border-cobalt hover:bg-[#E4F4F8] hover:text-cobalt">${outlet}</span>
       `).join('');
     }
 
     const items = pressFilter === 'all' ? PRESS : PRESS.filter(p => p.tag === pressFilter);
     const pressStyle = {
-      awards: { border: 'border-l-[#EAB308]', pill: 'border-[#F3DFA2] bg-[#FEF3C7]' },
-      milestones: { border: 'border-l-limePulse', pill: 'border-[#B7DFD1] bg-[#E2F7EE]' },
-      industry: { border: 'border-l-cobalt', pill: 'border-[#B9E2EC] bg-[#E4F4F8]' }
+      awards: { label: 'Award', pill: 'border-[#F3DFA2] bg-[#FEF3C7] text-ink' },
+      milestones: { label: 'Milestone', pill: 'border-[#B7DFD1] bg-[#E2F7EE] text-cobalt' },
+      industry: { label: 'Industry', pill: 'border-[#B9E2EC] bg-[#E4F4F8] text-cobalt' }
     };
-    document.getElementById('pressList').innerHTML = items.map(p => {
+
+    document.getElementById('pressList').innerHTML = items.map((p, idx) => {
+      const origIdx = PRESS.indexOf(p);
+      const meta = PRESS_META[origIdx] || { date: 'Verified Clipping', summary: p.headline };
       const st = pressStyle[p.tag] || pressStyle.industry;
+      const isFeaturedLead = pressFilter === 'all' && idx === 0;
+      const cardBorder = isFeaturedLead
+        ? 'border-cobalt/50 border-t-[3px] border-t-cobalt bg-gradient-to-b from-[#F4FBFD] to-surfaceWhite ring-1 ring-cobalt/15'
+        : 'hairline bg-surfaceWhite';
+
       const footerAction = p.url
-        ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-cobalt hover:underline md:min-h-0">Read Full Coverage ↗</a>`
-        : `<span class="mt-4 inline-block text-[11px] font-medium text-inkMuted">Print / Editorial Archive</span>`;
+        ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-cobalt hover:text-ink hover:underline md:min-h-0"><span>${p.tag === 'awards' || p.tag === 'industry' ? 'Read Article ↗' : 'View Source ↗'}</span></a>`
+        : `<span class="inline-flex min-h-[44px] items-center text-xs font-medium text-inkMuted md:min-h-0">Print / Editorial Archive</span>`;
+
       return `
-        <div class="flex min-w-0 flex-col justify-between rounded-xl border hairline border-l-4 ${st.border} bg-surfaceWhite p-5 card-soft card-soft-hover">
+        <article class="flex h-full min-w-0 flex-col justify-between rounded-2xl border p-5 card-soft card-soft-hover transition ${cardBorder}">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-cobalt">${p.outlet}</span>
-              <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize text-ink ${st.pill}">${p.tag}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="min-w-0 break-words font-display text-xs font-bold text-cobalt">${p.outlet}</span>
+              <div class="flex shrink-0 items-center gap-1.5">
+                ${isFeaturedLead ? `<span class="rounded-full bg-cobalt px-2.5 py-0.5 font-mono text-[10px] font-bold text-white">Featured Coverage</span>` : ''}
+                <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${st.pill}">${st.label}</span>
+              </div>
             </div>
-            <p class="mt-3 font-serif text-base font-semibold leading-snug text-ink">"${p.headline}"</p>
+
+            <p class="mt-3 break-words font-mono text-[11px] font-medium text-inkMuted">${meta.date}</p>
+            <h3 class="mt-1.5 line-clamp-2 break-words font-serif text-base font-bold leading-snug text-ink sm:text-lg" title="${p.headline.replace(/"/g, '&quot;')}">${p.headline}</h3>
+            <p class="mt-2 line-clamp-3 break-words text-xs leading-relaxed text-inkMuted">${meta.summary}</p>
           </div>
-          ${footerAction}
-        </div>
+
+          <div class="mt-4 border-t hairline pt-4">
+            ${footerAction}
+          </div>
+        </article>
       `;
     }).join('');
 
     document.querySelectorAll('.press-btn').forEach(btn => {
       const active = btn.dataset.press === pressFilter;
+      const badge = btn.querySelector('.press-count');
       btn.className = active
-        ? 'press-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper md:min-h-0'
-        : 'press-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0';
+        ? 'press-btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-charcoal bg-charcoal px-4 py-2 text-xs font-semibold text-paper shadow-xs transition md:min-h-0'
+        : 'press-btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border hairline bg-surfaceWhite px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0';
+      if (badge) {
+        badge.className = active
+          ? 'press-count rounded-full bg-limePulse px-2 py-0.5 font-mono text-[10px] font-bold text-ink'
+          : 'press-count rounded-full bg-sageMain px-2 py-0.5 font-mono text-[10px] font-bold text-inkMuted';
+      }
     });
   }
 
@@ -1561,15 +1758,35 @@
     document.getElementById('offTag').textContent = o.tag;
     document.getElementById('offName').textContent = o.name;
     document.getElementById('offAddr').textContent = o.addr;
-    document.getElementById('offPhone').textContent = o.phone;
-    document.getElementById('offMail').textContent = o.mail;
+    document.getElementById('offPhone').textContent = o.phone.replace(/^Phone:\s*/i, '');
+
+    const rawMail = o.mail.replace(/^Email:\s*/i, '');
+    const emailPart = rawMail.split('·')[0].trim();
+    const cinMatch = rawMail.match(/CIN:\s*([^\s·]+)/i);
+    const mailLink = document.getElementById('offMailLink');
+    if (mailLink) {
+      mailLink.textContent = emailPart;
+      mailLink.href = 'mailto:' + emailPart;
+    }
+
+    const cinRow = document.getElementById('offCinRow');
+    const cinEl = document.getElementById('offCin');
+    if (cinRow && cinEl) {
+      if (cinMatch || key === 'indore' || key === 'mumbai') {
+        cinRow.classList.remove('hidden');
+        cinEl.textContent = 'CIN: ' + (cinMatch ? cinMatch[1] : 'U74300MP2012PTC028068');
+      } else {
+        cinRow.classList.add('hidden');
+      }
+    }
+
     document.getElementById('indoreMapCard').classList.toggle('hidden', key !== 'indore');
 
     document.querySelectorAll('.office-btn').forEach(btn => {
       const active = btn.dataset.office === key;
       btn.className = active
-        ? 'office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2.5 text-xs font-semibold text-paper md:min-h-0'
-        : 'office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2.5 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0';
+        ? 'office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-charcoal px-2.5 py-2 text-xs font-semibold text-paper shadow-xs transition md:min-h-0'
+        : 'office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-transparent px-2.5 py-2 text-xs font-semibold text-ink transition hover:bg-surfaceWhite/75 md:min-h-0';
     });
   }
 
@@ -1620,9 +1837,9 @@
       toggleGovBtn.addEventListener('click', () => {
         const hidden = govBody.classList.toggle('hidden');
         toggleGovBtn.setAttribute('aria-expanded', String(!hidden));
-        document.getElementById('toggleGovernanceLabel').textContent = hidden ? 'Expand Registry & Board' : 'Collapse Registry';
+        document.getElementById('toggleGovernanceLabel').textContent = hidden ? 'Show Registry' : 'Collapse Registry';
         const icon = document.getElementById('toggleGovernanceIcon');
-        if (icon) icon.style.transform = hidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (icon) icon.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
       });
     }
 
@@ -1750,15 +1967,38 @@
     });
     document.querySelectorAll('.cart-placement, .cart-addon').forEach(cb => cb.addEventListener('change', syncAdCart));
     document.getElementById('loadTicketBtn').addEventListener('click', () => {
+      const btn = document.getElementById('loadTicketBtn');
       const p = Array.from(document.querySelectorAll('.cart-placement:checked')).map(c => c.value);
       const a = Array.from(document.querySelectorAll('.cart-addon:checked')).map(c => c.value);
       document.getElementById('thankYouPanel').classList.add('hidden');
       document.getElementById('inquiryForm').classList.remove('hidden');
-      document.getElementById('fArea').value = 'Ad Cart Media Spec';
+
+      const areaSelect = document.getElementById('fArea');
+      if (areaSelect) {
+        const matchOpt = Array.from(areaSelect.options).find(
+          o => o.value === 'Ad Cart Media Spec' || o.text.includes('M-AdCall Ad Cart')
+        );
+        areaSelect.value = matchOpt ? matchOpt.value : 'Ad Cart Media Spec';
+      }
+
       document.getElementById('fBrief').value =
-        'Model: ' + MODEL_NAMES[activeModel] + '\nPlacements: ' + (p.join(', ') || 'Custom Selection') + '\nIntelligence: ' + (a.join(', ') || 'Standard');
+        'Buying Model: ' + MODEL_NAMES[activeModel] +
+        '\nSelected Inventory (' + p.length + '): ' + (p.join(', ') || 'Custom Selection') +
+        '\nBundled Intelligence (' + a.length + '): ' + (a.join(', ') || 'Standard Delivery');
+
+      if (btn) {
+        btn.className = 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-limePulse px-4 py-3 font-display text-sm font-semibold text-ink transition';
+        btn.innerHTML = '<span>Spec transferred ✓</span>';
+        if (ticketConfirmTimer) clearTimeout(ticketConfirmTimer);
+        ticketConfirmTimer = setTimeout(() => {
+          btn.className = 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-tangerine px-4 py-3 font-display text-sm font-semibold text-ink transition hover:bg-limePulse';
+          btn.innerHTML = '<span>Transfer Spec to Inquiry Form</span><i data-lucide="arrow-down-right" class="h-4 w-4 shrink-0"></i>';
+          if (window.lucide) lucide.createIcons();
+        }, 2200);
+      }
+
       navigateToSection('contact', 'contact');
-      notify('Spec Transferred', 'Your Ad Cart configuration is ready in the form.');
+      notify('Spec transferred ✓', 'Your Ad Cart configuration is ready in the Contact inquiry form.');
     });
 
     // Delegated Dossier triggers (works across dynamic Product lane pills & Spotlight buttons)
@@ -1782,8 +2022,6 @@
     document.getElementById('dossierBackdrop').addEventListener('click', e => {
       if (e.target.id === 'dossierBackdrop') closeDossier();
     });
-    document.getElementById('dosViewPhotoBtn').addEventListener('click', () => { dosViewMode = 'photo'; updateDossierImage(); });
-    document.getElementById('dosViewPosterBtn').addEventListener('click', () => { dosViewMode = 'poster'; updateDossierImage(); });
     document.getElementById('dosRequestBtn').addEventListener('click', () => {
       if (activeDossier) {
         const lbl = activeDossier.brand + ' — ' + activeDossier.title;
@@ -1816,19 +2054,18 @@
       btn.addEventListener('click', () => renderOffice(btn.dataset.office));
     });
 
-    // MWC 2015 Booth Slot Form
-    document.getElementById('mwcMeetingForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const date = document.getElementById('mwcDate').value;
-      const name = document.getElementById('mwcName').value.trim();
-      const email = document.getElementById('mwcEmail').value.trim();
-      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        notify('Missing Details', 'Please provide your Name/Org and valid work email.');
-        return;
-      }
-      notify('MWC Hall 8 D25 Confirmed', `Thank you, ${name}. Booth meeting queued for ${date}.`);
-      e.target.reset();
-    });
+    // MWC Partnerships Desk CTA -> Contact form pre-selected to Telco / OEM Partnership
+    const mwcPartBtn = document.getElementById('mwcPartnershipBtn');
+    if (mwcPartBtn) {
+      mwcPartBtn.addEventListener('click', () => {
+        document.getElementById('thankYouPanel').classList.add('hidden');
+        document.getElementById('inquiryForm').classList.remove('hidden');
+        const areaSelect = document.getElementById('fArea');
+        if (areaSelect) areaSelect.value = 'Telco / OEM Partnership';
+        navigateToSection('contact', 'contact');
+        notify('Partnerships Desk', 'Inquiry interest set to Telco / OEM Partnership.');
+      });
+    }
 
     // Main Contact Inquiry Form -> /thank-you/ Confirmation State
     document.getElementById('inquiryForm').addEventListener('submit', e => {

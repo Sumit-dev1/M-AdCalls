@@ -1094,136 +1094,263 @@
   <!-- SECTION 02: M-ADCALL AD CART (MEDIA BUYING DESK) -->
   <section id="ad-cart" data-page-section="adcart" class="studio-dark-wash relative overflow-hidden border-b border-charcoalCard py-12 text-paper sm:py-16 lg:py-24">
     <div class="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Full-Width Section Intro Above 2-Column Configurator Split -->
+      <div class="max-w-3xl">
+        <span class="text-sm font-semibold text-limePulse">M-AdCall Ad Cart · Media Buying Options Made Simple</span>
+        <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight text-paper sm:text-5xl">
+          Media buying options, stripped of complexity.
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm text-paper/75">
+          Pre-buy case studies, post analysis, segmentation studies, and ongoing trends analytics—all built to make your mobile brand campaign effortless and measurable.
+        </p>
+      </div>
 
+      <!-- 2-Column Split: Step 01 Top Flush With Sticky Media Spec Summary Card -->
+      <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+
+        <!-- Left Column: Step-by-Step Interactive Configurator -->
         <div class="min-w-0 lg:col-span-8">
-          <span class="text-sm font-semibold text-limePulse">M-AdCall Ad Cart · Media Buying Options Made Simple</span>
-          <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight text-paper sm:text-5xl">
-            Media buying options, stripped of complexity.
-          </h2>
-          <p class="mt-3 max-w-2xl text-sm text-paper/75">
-            Pre-buy case studies, post analysis, segmentation studies, and ongoing trends analytics—all built to make your mobile brand campaign effortless and measurable.
-          </p>
+          <!-- STEP 01: Buying Models (Single-Select with Radio Indicator & Goal Badges) -->
+          <div>
+            <div class="mb-3 flex items-center justify-between gap-2 whitespace-nowrap">
+              <span class="min-w-0 truncate text-xs font-semibold uppercase tracking-wider text-teal-400">STEP 01 · CHOOSE BUYING MODEL</span>
+              <span class="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-medium text-paper/75">Single-Select</span>
+            </div>
 
-          <!-- 4 Buying Models Grid -->
-          <div class="mt-8 grid gap-4 sm:grid-cols-2" id="modelSelector">
-            <button type="button" data-model="CPV" class="cart-model rounded-xl border-2 border-limePulse bg-[#1B3B48] p-5 text-left shadow-md transition">
-              <div class="flex items-center justify-between text-xs">
-                <span class="rounded-md bg-limePulse px-2.5 py-0.5 font-semibold text-ink">1 · CPV</span>
-                <span class="cart-status font-semibold text-limePulse">Selected</span>
-              </div>
-              <h3 class="mt-3 font-display text-lg font-bold text-paper">Cost Per Video</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-paper/75">We show your brand's advert and customers watch it in HD. Also includes m-AdCall Digital Media buzzer notifications.</p>
-            </button>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2" id="modelSelector">
+              <button type="button" data-model="CPV" class="cart-model flex min-w-0 flex-col justify-between rounded-xl border-2 border-limePulse bg-[#1B3B48] p-5 text-left shadow-md ring-1 ring-limePulse/30 transition">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="cart-radio flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-limePulse bg-limePulse/20">
+                        <span class="cart-radio-dot h-2 w-2 rounded-full bg-limePulse"></span>
+                      </span>
+                      <span class="cart-badge rounded-md bg-limePulse px-2.5 py-0.5 font-semibold text-ink">1 · CPV</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="cart-goal rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-paper/90">Brand Recall</span>
+                      <span class="cart-status font-semibold text-limePulse">Selected</span>
+                    </div>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-paper">Cost Per Video</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-paper/75">We show your brand's advert and customers watch it in HD. Also includes m-AdCall Digital Media buzzer notifications.</p>
+                </div>
+              </button>
 
-            <button type="button" data-model="CPVV" class="cart-model rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard">
-              <div class="flex items-center justify-between text-xs">
-                <span class="rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper">2 · CPVV</span>
-                <span class="cart-status text-paper/50">Choose</span>
-              </div>
-              <h3 class="mt-3 font-display text-lg font-bold text-paper">Cost Per Video &amp; Visit</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-paper/75">Customer watches your video and lands on a dedicated interactive page to respond, engage, or download. Includes Digital Media buzzer.</p>
-            </button>
+              <button type="button" data-model="CPVV" class="cart-model flex min-w-0 flex-col justify-between rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="cart-radio flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/35 bg-transparent">
+                        <span class="cart-radio-dot h-2 w-2 rounded-full bg-transparent"></span>
+                      </span>
+                      <span class="cart-badge rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper">2 · CPVV</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="cart-goal rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-paper/70">Leads &amp; App Installs</span>
+                      <span class="cart-status text-paper/50">Choose</span>
+                    </div>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-paper">Cost Per Video &amp; Visit</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-paper/75">Customer watches your video and lands on a dedicated interactive page to respond, engage, or download. Includes Digital Media buzzer.</p>
+                </div>
+              </button>
 
-            <button type="button" data-model="CPC" class="cart-model rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard">
-              <div class="flex items-center justify-between text-xs">
-                <span class="rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper">3 · CPC</span>
-                <span class="cart-status text-paper/50">Choose</span>
-              </div>
-              <h3 class="mt-3 font-display text-lg font-bold text-paper">Cost Per Click</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-paper/75">Customer clicks directly on your brand's hyperlink—driving traffic straight to your Facebook page, website, or app download.</p>
-            </button>
+              <button type="button" data-model="CPC" class="cart-model flex min-w-0 flex-col justify-between rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="cart-radio flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/35 bg-transparent">
+                        <span class="cart-radio-dot h-2 w-2 rounded-full bg-transparent"></span>
+                      </span>
+                      <span class="cart-badge rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper">3 · CPC</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="cart-goal rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-paper/70">Direct Traffic</span>
+                      <span class="cart-status text-paper/50">Choose</span>
+                    </div>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-paper">Cost Per Click</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-paper/75">Customer clicks directly on your brand's hyperlink—driving traffic straight to your Facebook page, website, or app download.</p>
+                </div>
+              </button>
 
-            <button type="button" data-model="Reward Points" class="cart-model rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard">
-              <div class="flex items-center justify-between text-xs">
-                <span class="rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper">4 · Rewards</span>
-                <span class="cart-status text-paper/50">Choose</span>
-              </div>
-              <h3 class="mt-3 font-display text-lg font-bold text-paper">Reward Points Engagement</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-paper/75">Engage customers with reward coupons, discounts, gifts, or free trials redeemable across your online or offline brand presence.</p>
-            </button>
+              <button type="button" data-model="Reward Points" class="cart-model flex min-w-0 flex-col justify-between rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="cart-radio flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/35 bg-transparent">
+                        <span class="cart-radio-dot h-2 w-2 rounded-full bg-transparent"></span>
+                      </span>
+                      <span class="cart-badge rounded-md bg-white/10 px-2.5 py-0.5 font-semibold text-paper">4 · Rewards</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="cart-goal rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-paper/70">Trial &amp; Retention</span>
+                      <span class="cart-status text-paper/50">Choose</span>
+                    </div>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold text-paper">Reward Points Engagement</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-paper/75">Engage customers with reward coupons, discounts, gifts, or free trials redeemable across your online or offline brand presence.</p>
+                </div>
+              </button>
+            </div>
           </div>
 
-          <!-- Placements & Analytics Checkboxes -->
-          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <!-- STEP 02 & STEP 03: Multi-Select Inventory Placements & Bundled Intelligence -->
+          <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Step 02: Placements -->
             <div class="min-w-0 rounded-xl border border-white/12 bg-charcoalCard p-5">
-              <p class="text-xs font-semibold text-paper/70">Placements</p>
-              <div class="mt-3 space-y-1.5 text-sm md:space-y-2.5">
-                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 md:min-h-0">
-                  <input type="checkbox" class="cart-placement h-5 w-5 shrink-0 accent-[#5EDBB1] md:h-4 md:w-4" value="MAd-PreCall" checked />
-                  <span>MAd-PreCall (Pre-Call HD)</span>
+              <div class="flex items-center justify-between gap-2 whitespace-nowrap">
+                <span class="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wider text-limePulse sm:text-xs">STEP 02 · SELECT INVENTORY PLACEMENTS</span>
+                <span class="shrink-0 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-paper/70">Multi-Select</span>
+              </div>
+              <div class="mt-4 space-y-2.5 text-sm">
+                <label class="cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-limePulse/45 bg-[#1B3B48]/70 p-3 transition hover:border-limePulse/70">
+                  <input type="checkbox" class="cart-placement sr-only" value="MAd-PreCall" checked />
+                  <span class="cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-limePulse bg-limePulse text-ink transition">
+                    <i data-lucide="check" class="cart-check-icon h-3.5 w-3.5"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-display text-sm font-semibold text-paper">MAd-PreCall (Pre-Call HD)</span>
+                    <span class="mt-0.5 block text-xs text-paper/65">Full-screen HD video before outgoing calls</span>
+                  </span>
                 </label>
-                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 md:min-h-0">
-                  <input type="checkbox" class="cart-placement h-5 w-5 shrink-0 accent-[#5EDBB1] md:h-4 md:w-4" value="MAd-PreApp" />
-                  <span>MAd-PreApp (Pre-App / Game)</span>
+
+                <label class="cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-black/20 p-3 transition hover:border-white/30">
+                  <input type="checkbox" class="cart-placement sr-only" value="MAd-PreApp" />
+                  <span class="cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-white/35 bg-transparent text-transparent transition">
+                    <i data-lucide="check" class="cart-check-icon h-3.5 w-3.5 opacity-0"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-display text-sm font-semibold text-paper">MAd-PreApp (Pre-App / Game)</span>
+                    <span class="mt-0.5 block text-xs text-paper/65">Opt-in video before user-chosen apps &amp; games</span>
+                  </span>
                 </label>
-                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 md:min-h-0">
-                  <input type="checkbox" class="cart-placement h-5 w-5 shrink-0 accent-[#5EDBB1] md:h-4 md:w-4" value="m-AdCall App (GET/MAD)" />
-                  <span>m-AdCall App (Daily Rewards Hub)</span>
+
+                <label class="cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-black/20 p-3 transition hover:border-white/30">
+                  <input type="checkbox" class="cart-placement sr-only" value="m-AdCall App (GET/MAD)" />
+                  <span class="cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-white/35 bg-transparent text-transparent transition">
+                    <i data-lucide="check" class="cart-check-icon h-3.5 w-3.5 opacity-0"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-display text-sm font-semibold text-paper">m-AdCall App (Daily Rewards Hub)</span>
+                    <span class="mt-0.5 block text-xs text-paper/65">Dedicated reward hub &amp; daily ad showcase</span>
+                  </span>
                 </label>
               </div>
             </div>
 
+            <!-- Step 03: Analytics & Tools -->
             <div class="min-w-0 rounded-xl border border-white/12 bg-charcoalCard p-5">
-              <p class="text-xs font-semibold text-paper/70">Analytics &amp; Tools</p>
-              <div class="mt-3 space-y-1.5 text-sm md:space-y-2.5">
-                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 md:min-h-0">
-                  <input type="checkbox" class="cart-addon h-5 w-5 shrink-0 accent-[#6FC8DA] md:h-4 md:w-4" value="Pre-Buy Case Studies" checked />
-                  <span>Pre-Buy Case Studies</span>
+              <div class="flex items-center justify-between gap-2 whitespace-nowrap">
+                <span class="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wider text-tangerine sm:text-xs">STEP 03 · BUNDLE ANALYTICS</span>
+                <span class="shrink-0 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-paper/70">Multi-Select</span>
+              </div>
+              <div class="mt-4 space-y-2.5 text-sm">
+                <label class="cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-tangerine/45 bg-[#1B3B48]/70 p-3 transition hover:border-tangerine/70">
+                  <input type="checkbox" class="cart-addon sr-only" value="Pre-Buy Case Studies" checked />
+                  <span class="cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-tangerine bg-tangerine text-ink transition">
+                    <i data-lucide="check" class="cart-check-icon h-3.5 w-3.5"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-display text-sm font-semibold text-paper">Pre-Buy Case Studies</span>
+                    <span class="mt-0.5 block text-xs text-paper/65">Category benchmarks &amp; historical campaign data</span>
+                  </span>
                 </label>
-                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 md:min-h-0">
-                  <input type="checkbox" class="cart-addon h-5 w-5 shrink-0 accent-[#6FC8DA] md:h-4 md:w-4" value="Post-Analysis &amp; Segmentation Studies" checked />
-                  <span>Post-Analysis &amp; Segmentation</span>
+
+                <label class="cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-tangerine/45 bg-[#1B3B48]/70 p-3 transition hover:border-tangerine/70">
+                  <input type="checkbox" class="cart-addon sr-only" value="Post-Analysis &amp; Segmentation Studies" checked />
+                  <span class="cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-tangerine bg-tangerine text-ink transition">
+                    <i data-lucide="check" class="cart-check-icon h-3.5 w-3.5"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-display text-sm font-semibold text-paper">Post-Analysis &amp; Segmentation</span>
+                    <span class="mt-0.5 block text-xs text-paper/65">Completion rates, geo &amp; demographic breakdown</span>
+                  </span>
                 </label>
-                <label class="flex min-h-[44px] cursor-pointer items-center gap-3 md:min-h-0">
-                  <input type="checkbox" class="cart-addon h-5 w-5 shrink-0 accent-[#6FC8DA] md:h-4 md:w-4" value="Ongoing Trends &amp; Digital Media Buzzer" />
-                  <span>Ongoing Trends + Digital Buzzer</span>
+
+                <label class="cart-check-row flex min-h-[44px] cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-black/20 p-3 transition hover:border-white/30">
+                  <input type="checkbox" class="cart-addon sr-only" value="Ongoing Trends &amp; Digital Media Buzzer" />
+                  <span class="cart-check-box mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-white/35 bg-transparent text-transparent transition">
+                    <i data-lucide="check" class="cart-check-icon h-3.5 w-3.5 opacity-0"></i>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-display text-sm font-semibold text-paper">Ongoing Trends + Digital Buzzer</span>
+                    <span class="mt-0.5 block text-xs text-paper/65">Live campaign pacing &amp; notification alerts</span>
+                  </span>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- Related Portfolio on Ad Cart -->
-          <div class="mt-6 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-5 text-xs sm:gap-3">
-            <span class="w-full font-semibold text-paper/65 sm:w-auto">Related Portfolio Examples:</span>
-            <button type="button" data-open-dossier="yrf" class="dossier-trigger inline-flex min-h-[44px] items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-medium text-paper hover:border-limePulse hover:text-limePulse md:min-h-0 md:px-3 md:py-1">YRF Films (Mardaani)</button>
-            <button type="button" data-open-dossier="trends" class="dossier-trigger inline-flex min-h-[44px] items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-medium text-paper hover:border-limePulse hover:text-limePulse md:min-h-0 md:px-3 md:py-1">Reliance Trends (LIFW)</button>
-            <button type="button" data-open-dossier="goibibo" class="dossier-trigger inline-flex min-h-[44px] items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-medium text-paper hover:border-limePulse hover:text-limePulse md:min-h-0 md:px-3 md:py-1">Goibibo App Drive</button>
+          <!-- Dynamic Matching Related Portfolio Examples -->
+          <div class="mt-7 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-5 text-xs sm:gap-3" id="adCartPortfolioBar">
+            <span class="w-full font-semibold text-paper/75 sm:w-auto">Related Portfolio Examples:</span>
+            <button type="button" data-open-dossier="yrf" data-match-models="CPV"
+              class="dossier-trigger adcart-portfolio-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-limePulse bg-limePulse/15 px-3.5 py-2 font-semibold text-limePulse ring-1 ring-limePulse/35 transition hover:border-limePulse md:min-h-0 md:px-3.5 md:py-1.5">
+              <span>YRF Films (Mardaani)</span>
+              <span class="match-tag rounded bg-limePulse px-1.5 py-0.5 font-mono text-[9px] font-bold text-ink">CPV Match</span>
+            </button>
+            <button type="button" data-open-dossier="trends" data-match-models="Reward Points"
+              class="dossier-trigger adcart-portfolio-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-medium text-paper transition hover:border-limePulse hover:text-limePulse md:min-h-0 md:px-3.5 md:py-1.5">
+              <span>Reliance Trends (LIFW)</span>
+              <span class="match-tag hidden rounded bg-limePulse px-1.5 py-0.5 font-mono text-[9px] font-bold text-ink">Rewards Match</span>
+            </button>
+            <button type="button" data-open-dossier="goibibo" data-match-models="CPVV,CPC"
+              class="dossier-trigger adcart-portfolio-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-medium text-paper transition hover:border-limePulse hover:text-limePulse md:min-h-0 md:px-3.5 md:py-1.5">
+              <span>Goibibo App Drive</span>
+              <span class="match-tag hidden rounded bg-limePulse px-1.5 py-0.5 font-mono text-[9px] font-bold text-ink">Match</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right Media Spec Summary -->
-        <div class="min-w-0 lg:col-span-4">
-          <div class="overflow-hidden rounded-xl border border-sageBorder border-t-4 border-t-tangerine bg-surfaceWhite text-ink shadow-xl lg:sticky lg:top-24">
-            <div class="flex items-center justify-between border-b hairline bg-[#EAF6F9] px-5 py-4 sm:px-6">
-              <span class="font-display text-base font-bold text-ink">Media Spec Summary</span>
-              <span class="rounded-full bg-surfaceWhite px-2.5 py-0.5 text-xs font-semibold text-cobalt shadow-xs">Ad Cart</span>
+        <!-- Right Column: Sticky Media Spec Summary Receipt (Aligned with Step 01 Top) -->
+        <div class="min-w-0 lg:col-span-4 lg:sticky lg:top-24">
+          <div class="mb-3 flex items-center justify-between gap-2 whitespace-nowrap">
+            <span class="min-w-0 truncate text-xs font-semibold uppercase tracking-wider text-teal-400">LIVE RECEIPT · SPEC SUMMARY</span>
+            <span class="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-medium text-paper/75">Auto-Sync</span>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-teal-400/25 border-t-2 border-t-teal-400 bg-[#10252a] p-5 text-white shadow-xl sm:p-6">
+            <div class="border-b border-white/10 pb-3.5">
+              <span class="font-display text-base font-bold text-white">Media Spec Summary</span>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-teal-300">Live Receipt Spec</p>
             </div>
-            <div class="p-5 sm:p-6">
-              <div class="space-y-4 text-sm">
-                <div>
-                  <p class="text-xs font-medium text-inkMuted">Buying Model</p>
-                  <p id="ticketModel" class="mt-1 font-display text-base font-bold text-ink">CPV — Cost Per Video</p>
+
+            <div class="text-sm">
+              <div class="border-b border-dashed border-white/15 py-3.5">
+                <div class="mb-2.5 flex items-center justify-between gap-2">
+                  <p class="text-xs font-medium text-slate-400">Buying Model</p>
+                  <span class="rounded-full border border-teal-400/25 bg-teal-500/15 px-2.5 py-0.5 text-[11px] font-medium text-teal-300">Active</span>
                 </div>
-                <div class="border-t hairline pt-4">
-                  <p class="text-xs font-medium text-inkMuted">Selected Inventory</p>
-                  <div id="ticketPlacements" class="mt-2 flex flex-wrap gap-1.5"></div>
-                </div>
-                <div class="border-t hairline pt-4">
-                  <p class="text-xs font-medium text-inkMuted">Bundled Intelligence</p>
-                  <ul id="ticketAddons" class="mt-2 space-y-1.5 text-xs text-ink"></ul>
-                </div>
+                <span id="ticketModel" class="inline-flex items-center rounded-lg border border-teal-400/30 bg-teal-400/15 px-3 py-1.5 text-xs font-semibold text-teal-200">CPV — Cost Per Video</span>
               </div>
 
-              <div class="mt-6 rounded-lg bg-sageAccent/80 p-3.5 text-xs leading-relaxed text-inkMuted">
-                Want a creative custom model? Call Arpit at <strong class="text-ink">+91 731 4011304</strong> or email <a href="mailto:support@m-adcall.com" class="font-semibold text-cobalt hover:underline">support@m-adcall.com</a>.
+              <div class="border-b border-dashed border-white/15 py-3.5">
+                <div class="mb-2.5 flex items-center justify-between gap-2">
+                  <p class="text-xs font-medium text-slate-400">Selected Inventory</p>
+                  <span id="ticketPlacementsCount" class="rounded-full border border-teal-400/25 bg-teal-500/15 px-2.5 py-0.5 text-[11px] font-medium text-teal-300">1 selected</span>
+                </div>
+                <div id="ticketPlacements" class="flex flex-wrap gap-2"></div>
               </div>
 
-              <button id="loadTicketBtn" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-tangerine py-3 font-display text-sm font-semibold text-ink transition hover:bg-charcoal hover:text-paper">
-                <span>Transfer Spec to Inquiry Form</span>
-                <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
-              </button>
+              <div class="py-3.5">
+                <div class="mb-2.5 flex items-center justify-between gap-2">
+                  <p class="text-xs font-medium text-slate-400">Bundled Intelligence</p>
+                  <span id="ticketAddonsCount" class="rounded-full border border-teal-400/25 bg-teal-500/15 px-2.5 py-0.5 text-[11px] font-medium text-teal-300">2 selected</span>
+                </div>
+                <div id="ticketAddons" class="flex flex-wrap gap-2"></div>
+              </div>
             </div>
+
+            <div class="mt-2 rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs leading-relaxed text-slate-300">
+              Want a creative custom model? Call Arpit at <strong class="font-semibold text-white">+91 731 2706500</strong> or email <a href="mailto:support@m-adcall.com" class="font-semibold text-teal-300 hover:text-limePulse hover:underline">support@m-adcall.com</a>.
+            </div>
+
+            <button id="loadTicketBtn" type="button" class="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-tangerine px-4 py-3 font-display text-sm font-semibold text-ink transition hover:bg-limePulse">
+              <span>Transfer Spec to Inquiry Form</span>
+              <i data-lucide="arrow-down-right" class="h-4 w-4 shrink-0"></i>
+            </button>
           </div>
         </div>
 
@@ -1231,35 +1358,28 @@
     </div>
   </section>
 
-  <!-- SECTION 03: PARTNERS ECOSYSTEM & 14 VERIFIED CASE STUDIES -->
+  <!-- SECTION 03: PARTNERS ECOSYSTEM & 15 VERIFIED CASE STUDIES -->
   <section id="campaigns" data-page-section="partners" class="overflow-x-clip border-b hairline bg-sageMain py-12 sm:py-16 lg:py-24">
     <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
 
-      <!-- Strategic Partnerships & Tie-Ups (Grouped by Category) -->
+      <!-- 1. Strategic Partnerships & 3-Column Ecosystem Grid -->
       <div class="border-b hairline pb-12">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div class="min-w-0 lg:col-span-7">
-            <span class="text-sm font-semibold text-cobalt">Strategic Partnerships &amp; Tie-Ups</span>
-            <h2 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
-              Scaled via telecom operators, OEMs &amp; global agencies.
-            </h2>
-            <p class="mt-3 text-sm leading-relaxed text-inkMuted">
-              Integrated directly across <strong>Tata DoCoMo / Tata Teleservices &amp; Tata Indicom</strong> (GET), <strong>MTS India</strong>, and <strong>Idea Cellular</strong>; pre-loaded onto <strong>Micromax</strong>, <strong>Intex</strong>, and <strong>Lava</strong> smartphones; and allied with <strong>Madhouse India</strong> and Saudi Arabia’s <strong>Alquiyadia Advertising Group</strong> (MWC 2015 Gulf/UAE expansion).
-            </p>
-          </div>
-          <div class="min-w-0 lg:col-span-5">
-            <div class="rounded-xl border hairline bg-surfaceWhite p-4 text-xs text-inkMuted card-soft">
-              Would you like to receive a specific case study from us? Call <strong class="text-ink">Arpit at +91 731 2706500</strong> or email <a href="mailto:arpit@m-adcall.com" class="font-semibold text-cobalt hover:underline">arpit@m-adcall.com</a>.
-            </div>
-          </div>
+        <div class="max-w-3xl">
+          <span class="text-sm font-semibold text-cobalt">Strategic Partnerships &amp; Tie-Ups</span>
+          <h2 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+            Scaled via telecom operators, OEMs &amp; global agencies.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-inkMuted sm:text-base">
+            Carrier billing &amp; operator integrations, smartphone pre-loads, and international agency alliances across India and the Gulf region.
+          </p>
         </div>
 
-        <div id="telcoPartnersGrid" class="mt-8 grid gap-5 lg:grid-cols-3">
-          <!-- Populated by JS with Telecom Operators, Handset Makers (OEMs), and Agency & International -->
+        <div id="telcoPartnersGrid" class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <!-- Populated by JS: Telecom Operators, Pre-Loaded Handset OEMs, Agency & Gulf Alliances -->
         </div>
       </div>
 
-      <!-- Full 30+ Brand Partners Directory Wall -->
+      <!-- 2. Unified Brand Partners & Enterprise Clients Wall -->
       <div class="border-b hairline py-12">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div class="min-w-0">
@@ -1268,13 +1388,13 @@
           </div>
           <span class="text-xs font-medium text-inkMuted">Broadcast · Automotive · FMCG · Tech · Retail · QSR</span>
         </div>
-        <div id="brandPartnersWall" class="mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10">
-          <!-- Populated by JS -->
+        <div id="brandPartnersWall" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
+          <!-- Populated by JS (unified Advertiser Network + additional corporate clients) -->
         </div>
       </div>
 
-      <!-- 15 Verified Case Studies Header & Filters -->
-      <div class="mt-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <!-- 3. 15 Verified Case Studies Header & Scrollable Filters -->
+      <div class="mt-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div class="min-w-0">
           <span class="text-sm font-semibold text-cobalt">Publicly Documented Ad Campaigns</span>
           <h2 class="mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-5xl">
@@ -1282,131 +1402,205 @@
           </h2>
         </div>
 
-        <div class="flex flex-wrap gap-2" id="campaignFilterBar">
-          <button type="button" data-cat="all" class="camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper transition md:min-h-0">All (15)</button>
-          <button type="button" data-cat="entertainment" class="camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Entertainment</button>
-          <button type="button" data-cat="automotive" class="camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Automotive</button>
-          <button type="button" data-cat="retail" class="camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Food &amp; Retail</button>
-          <button type="button" data-cat="tech" class="camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Tech &amp; Travel</button>
-          <button type="button" data-cat="events" class="camp-filter inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">MWC &amp; Film</button>
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 md:flex-wrap md:overflow-visible md:pb-0" id="campaignFilterBar">
+          <button type="button" data-cat="all" class="camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper transition md:min-h-0">All (15)</button>
+          <button type="button" data-cat="entertainment" class="camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Entertainment</button>
+          <button type="button" data-cat="automotive" class="camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Automotive</button>
+          <button type="button" data-cat="retail" class="camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Food &amp; Retail</button>
+          <button type="button" data-cat="tech" class="camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">Tech &amp; Travel</button>
+          <button type="button" data-cat="events" class="camp-filter inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">MWC &amp; Film</button>
         </div>
       </div>
 
-      <!-- Editorial Feature Spread: Mahindra Rexton -->
-      <div class="mt-10 grid overflow-hidden rounded-xl border border-charcoalCard bg-charcoal text-paper shadow-md lg:grid-cols-12">
+      <!-- Dynamic Filter-Synced Spotlight Case Study Card -->
+      <div id="campaignSpotlightCard" class="mt-8 grid overflow-hidden rounded-2xl border border-charcoalCard bg-charcoal text-paper shadow-md lg:grid-cols-12">
         <div class="relative h-56 min-w-0 bg-charcoalCard sm:h-64 lg:col-span-7 lg:h-auto lg:min-h-[340px]">
-          <img src="assets/campaigns/rexton.jpg" alt="Mahindra Rexton HD Mobile Video Campaign" class="h-full w-full object-cover object-center" />
+          <img id="spotPhoto" src="assets/campaigns/rexton.jpg" alt="Mahindra Rexton HD Mobile Video Campaign" class="h-full w-full object-cover object-center" />
           <span class="absolute left-4 top-4 rounded-md bg-tangerine px-3 py-1 text-xs font-semibold text-ink">Spotlight Case Study</span>
         </div>
         <div class="flex min-w-0 flex-col justify-between p-5 sm:p-7 lg:col-span-5 lg:p-10">
           <div>
-            <p class="text-xs font-semibold text-limePulse">Automotive · MAd-PreCall · Age 18+</p>
-            <h3 class="mt-2 font-serif text-2xl font-bold text-paper sm:text-3xl">Mahindra &amp; Mahindra — Rexton</h3>
-            <p class="mt-3 text-sm leading-relaxed text-paper/80">
-              "Revving Up! Mahindra &amp; Mahindra used m-AdCall for promoting Rexton." Showcased full-screen HD automotive visuals to opt-in mobile callers aged 18+ with reward points credited on complete ad viewing.
+            <p id="spotMeta" class="text-xs font-semibold text-limePulse">Automotive · MAd-PreCall · Age 18+</p>
+            <h3 id="spotTitle" class="mt-2 font-serif text-2xl font-bold text-paper sm:text-3xl">Mahindra &amp; Mahindra — Rexton</h3>
+            <p id="spotDesc" class="mt-3 text-sm leading-relaxed text-paper/80">
+              Mobile video ad campaign promoting the flagship Mahindra Rexton SUV on m-AdCall.
             </p>
           </div>
           <div class="mt-6 flex flex-wrap gap-3">
-            <button type="button" data-quick-case="Mahindra &amp; Mahindra — Rexton" class="quick-case-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-surfaceWhite px-4 py-2.5 font-display text-sm font-semibold text-ink transition hover:bg-limePulse sm:w-auto md:min-h-0">
-              <span>Request Full Case Study</span>
+            <button id="spotDossierBtn" type="button" data-open-dossier="rexton" class="dossier-trigger inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-tangerine px-4 py-2.5 font-display text-sm font-semibold text-ink transition hover:bg-limePulse sm:w-auto md:min-h-0">
+              <span>Inspect Dossier</span>
               <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
             </button>
-            <button type="button" data-open-dossier="rexton" class="dossier-trigger inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-4 py-2.5 text-sm font-medium text-paper hover:bg-white/10 sm:w-auto md:min-h-0">
-              <span>Inspect Dossier</span>
+            <button id="spotRequestBtn" type="button" data-quick-case="Mahindra &amp; Mahindra — Rexton SUV" class="quick-case-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-4 py-2.5 text-sm font-medium text-paper transition hover:bg-white/10 sm:w-auto md:min-h-0">
+              <span>Request Full Case Study</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Editorial Campaign Grid (All 15 Case Studies) -->
-      <div id="campaignArchiveGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- 4. Standardized Remaining Campaigns Grid -->
+      <div id="campaignArchiveGrid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <!-- Populated by JS -->
       </div>
 
-      <!-- Additional Featured Advertiser Clients Strip -->
-      <div class="mt-8 rounded-xl border hairline bg-surfaceWhite p-6 card-soft">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-cobalt">Additional Featured Advertiser Clients</span>
-            <p class="mt-1 text-sm text-inkMuted">
-              Documented corporate profile &amp; brand clients where individual campaign metrics are not published:
-            </p>
-          </div>
-          <div id="additionalAdvertisersList" class="flex flex-wrap gap-2">
-            <!-- Populated by JS -->
-          </div>
+      <!-- 5. Section Footer Case Study Desk Callout Banner -->
+      <div class="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border hairline bg-surfaceWhite p-5 card-soft sm:flex-row sm:items-center sm:p-6">
+        <div class="min-w-0">
+          <p class="font-display text-sm font-bold text-ink">Specific Case Study Desk</p>
+          <p class="mt-1 text-xs leading-relaxed text-inkMuted sm:text-sm">
+            Would you like to receive a specific case study from us? Call Arpit at <a href="tel:+917312706500" class="font-semibold text-ink underline decoration-tangerine/60 underline-offset-2 hover:text-cobalt">+91 731 2706500</a> or email <a href="mailto:arpit@m-adcall.com" class="font-semibold text-cobalt hover:underline">arpit@m-adcall.com</a>.
+          </p>
         </div>
+        <button id="partnersFooterRequestBtn" type="button" data-quick-case="Portfolio Case Study Deck" class="quick-case-btn inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-tangerine px-4 py-2.5 font-display text-xs font-semibold text-ink transition hover:bg-charcoal hover:text-paper sm:w-auto md:min-h-0">
+          <span>Request Case Study</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- SECTION 04: ABOUT, ORIGIN TIMELINE, LEADERSHIP & CORPORATE GOVERNANCE -->
   <section id="about" data-page-section="about" class="overflow-x-clip border-b hairline bg-sageAlt py-12 sm:py-16 lg:py-24">
-    <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-      <div class="grid items-start gap-10 lg:grid-cols-12">
-        <div class="min-w-0 lg:col-span-7">
+    <div class="mx-auto max-w-[1400px] space-y-10 px-4 sm:px-6 lg:px-8">
+
+      <!-- 1. Full-Width Story Header + Flush 2-Column Leadership & Visual Metrics Split -->
+      <div>
+        <div class="max-w-3xl">
           <span class="text-sm font-semibold text-cobalt">About, Origin Timeline &amp; Leadership</span>
           <h2 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-5xl">
             Bootstrapped mobile adtech built on customer consent.
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-inkMuted sm:text-base">
-            Co-founded by <strong>Jay Kumar Jain</strong> and <strong>Vijay Kumar Jain</strong>, <strong>M-AdCall Digital Media Private Limited</strong> is an Indore-based mobile video advertising and instant-reward platform that monetized pre-call and pre-app screens through permission-based ("opt-in") commercials. At its 2014–2015 peak, the bootstrapped venture reported over <strong>1 million regular active users</strong>, <strong>7.6 million engaged users</strong>, more than <strong>25 million completed video ads per month</strong>, and over <strong>100 million total HD video ads served</strong> across India.
+            Co-founded by <strong>Jay Kumar Jain</strong> and <strong>Vijay Kumar Jain</strong>, <strong>M-AdCall Digital Media Private Limited</strong> is an Indore-based mobile video advertising and instant-reward platform monetizing pre-call and pre-app screens through permission-based ("opt-in") commercials. Bootstrapped without institutional dilution, it reached <strong>1M+ regular active users</strong>, <strong>7.6M engaged users</strong>, <strong>25M+/mo completed video ads</strong>, and over <strong>100M+ total HD video ads served</strong> across India.
           </p>
-
-          <!-- Timeline Clarification Callout (2003-2005 vs. 2012) -->
-          <div class="mt-5 rounded-xl border hairline border-l-4 border-l-tangerine bg-surfaceWhite p-5 card-soft">
-            <p class="font-display text-sm font-bold text-ink">Origin &amp; Timeline Clarification (2003–2005 vs. 2012)</p>
-            <p class="mt-1.5 text-xs leading-relaxed text-inkMuted sm:text-sm">
-              Corporate filings with the <strong>Registrar of Companies (ROC Gwalior)</strong> confirm formal incorporation on <strong>March 26, 2012</strong>. Earlier 2000s roots trace to the founders' parent mobile VAS company, <strong>Astute Systems Technology Pvt. Ltd.</strong> (Indore; paid-up capital <strong>₹1.35 crore</strong>; began mobile VAS operations in early <strong>2005</strong> under a <strong>1998</strong> corporate registration; built On-Device Portals for <strong>8+ telcos</strong> with <strong>16M registered users</strong> across Tata DoCoMo, MTS, and PT Bakrie), which incubated m-AdCall.
-            </p>
-          </div>
-
-          <div id="peopleCardsGrid" class="mt-7 grid gap-4 sm:grid-cols-2">
-            <!-- Populated by JS with Jay Kumar Jain & Vijay Kumar Jain profiles -->
-          </div>
         </div>
 
-        <div class="min-w-0 lg:col-span-5">
-          <div class="overflow-hidden rounded-xl border border-charcoalCard bg-charcoal p-2 shadow-lg">
-            <img src="assets/banners/about-hero.jpg" alt="m-AdCall Opt-In Mobile User Experience" class="h-[240px] w-full rounded-lg object-cover object-center sm:h-[400px]" />
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 font-mono text-[11px] text-paper/80">
-              <span>INC. MARCH 26, 2012 · INDORE, MP</span>
-              <span class="text-limePulse">SELF-FUNDED / BOOTSTRAPPED</span>
+        <div class="mt-7 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+          <!-- Left Column: Side-by-Side Co-Founder Cards -->
+          <div class="min-w-0 lg:col-span-6">
+            <div id="peopleCardsGrid" class="grid h-full grid-cols-1 gap-4 sm:grid-cols-2">
+              <!-- Populated by JS with Jay Kumar Jain & Vijay Kumar Jain cards + Executive Profile trigger -->
+            </div>
+          </div>
+
+          <!-- Right Column: Constrained Brand Photo Card + Compact 2x2 Metrics Grid -->
+          <div class="flex min-w-0 flex-col justify-between gap-4 lg:col-span-6">
+            <div class="overflow-hidden rounded-xl border border-charcoalCard bg-charcoal p-2 shadow-lg">
+              <img src="assets/banners/about-hero.jpg" alt="m-AdCall Opt-In Mobile User Experience" class="h-48 w-full rounded-lg object-cover object-top sm:h-52" />
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 font-mono text-[11px] text-paper/80">
+                <span>INC. MARCH 26, 2012 · INDORE, MP</span>
+                <span class="text-limePulse">SELF-FUNDED / BOOTSTRAPPED</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="min-w-0 rounded-xl border hairline border-t-[3px] border-t-cobalt bg-surfaceWhite p-3.5 card-soft">
+                <p class="font-display text-lg font-bold text-ink tabular-nums sm:text-xl">7.6M+</p>
+                <p class="mt-0.5 text-xs text-inkMuted">Engaged Users</p>
+              </div>
+              <div class="min-w-0 rounded-xl border hairline border-t-[3px] border-t-limePulse bg-surfaceWhite p-3.5 card-soft">
+                <p class="font-display text-lg font-bold text-ink tabular-nums sm:text-xl">1M+</p>
+                <p class="mt-0.5 text-xs text-inkMuted">Regular Active</p>
+              </div>
+              <div class="min-w-0 rounded-xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-3.5 card-soft">
+                <p class="font-display text-lg font-bold text-ink tabular-nums sm:text-xl">25M+/mo</p>
+                <p class="mt-0.5 text-xs text-inkMuted">Peak Ads</p>
+              </div>
+              <div class="min-w-0 rounded-xl border hairline border-t-[3px] border-t-[#EAB308] bg-surfaceWhite p-3.5 card-soft">
+                <p class="font-display text-lg font-bold text-cobalt tabular-nums sm:text-xl">100M+</p>
+                <p class="mt-0.5 text-xs text-inkMuted">HD Ads Served</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- CORPORATE GOVERNANCE & BOARD OF DIRECTORS (Collapsible Editorial Panel) -->
-      <div id="governance" class="mt-12 overflow-hidden rounded-xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite card-soft">
+      <!-- 2. Origin & Timeline Clarification: Clean 3-Step Strip -->
+      <div>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-cobalt">Origin &amp; Timeline Clarification (2003–2005 vs. 2012)</span>
+          <span class="font-mono text-[11px] text-inkMuted">ROC Gwalior Filings · Three Milestones</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-5 card-soft">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-[#E4F4F8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-cobalt">STAGE 1 · 1998 / EARLY 2005</span>
+              <i data-lucide="layers" class="h-4 w-4 shrink-0 text-cobalt"></i>
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Parent VAS Roots</h3>
+            <p class="mt-2 text-xs leading-relaxed text-inkMuted sm:text-sm">
+              <strong>Astute Systems Technology Pvt. Ltd.</strong> in Indore (<strong>₹1.35 crore</strong> paid-up capital; mobile VAS operations from early <strong>2005</strong> under a <strong>1998</strong> registration) built On-Device Portals for <strong>8+ telcos</strong> with <strong>16M registered users</strong> across Tata DoCoMo, MTS, and PT Bakrie.
+            </p>
+          </div>
+
+          <div class="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-cobalt bg-surfaceWhite p-5 card-soft">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-[#E4F4F8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-cobalt">STAGE 2 · MARCH 26, 2012</span>
+              <i data-lucide="landmark" class="h-4 w-4 shrink-0 text-cobalt"></i>
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Incorporation</h3>
+            <p class="mt-2 text-xs leading-relaxed text-inkMuted sm:text-sm">
+              Formal incorporation of <strong>M-AdCall Digital Media Private Limited</strong> at ROC Gwalior (<span class="font-mono text-xs text-ink">CIN: U74300MP2012PTC028068</span>), incubated from the Astute Systems mobile ecosystem.
+            </p>
+          </div>
+
+          <div class="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-limePulse bg-surfaceWhite p-5 card-soft">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-[#E2F7EE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-cobalt">STAGE 3 · 2014–2015</span>
+              <i data-lucide="award" class="h-4 w-4 shrink-0 text-cobalt"></i>
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-ink">Scale &amp; Recognition</h3>
+            <p class="mt-2 text-xs leading-relaxed text-inkMuted sm:text-sm">
+              Reached <strong>7.6M engaged users</strong> (<strong>1M+ active</strong>), <strong>25M+/mo peak completed ads</strong>, <strong>100M+ HD ads served</strong> across India, and <strong>IAMAI Startup of the Year</strong> honors.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. IAMAI 2015 Award Horizontal Feature Card -->
+      <div class="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-xl border hairline bg-surfaceWhite p-5 card-soft sm:p-7 md:grid-cols-12">
+        <div class="min-w-0 md:col-span-6 lg:col-span-6">
+          <img src="assets/banners/iamai-award.jpg" alt="IAMAI 5th India Digital Awards — Digital Startup of the Year" class="w-full rounded-lg border hairline object-contain" />
+        </div>
+        <div class="min-w-0 md:col-span-6 lg:col-span-6">
+          <span class="inline-block rounded-full border border-[#F3DFA2] bg-[#FEF3C7] px-3 py-0.5 text-xs font-semibold text-ink">IAMAI Recognition · Jan 2015</span>
+          <h3 class="mt-3 font-serif text-2xl font-bold text-ink sm:text-3xl">Digital Startup of the Year — 5th India Digital Awards</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-inkMuted">
+            Awarded top honors during the IAMAI India Digital Summit, where co-founder <strong>Jay Kumar Jain</strong> credited partners Micromax and Tata DoCoMo while reporting <strong>1M+ regular users</strong> and <strong>25M+ monthly completed video ads</strong> (over <strong>100M total HD ads served</strong>).
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a href="https://m.economictimes.com/small-biz/startups/m-adcall-wins-digital-startup-of-the-year-award/articleshow/45967322.cms" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-charcoal px-4 py-2 text-xs font-semibold text-paper transition hover:bg-tangerine hover:text-ink sm:w-auto md:min-h-0">
+              <span>The Economic Times ↗</span>
+            </a>
+            <a href="http://businesswireindia.com/news/news-details/m-adcall-wins-digital-startup-year-atiamais-5th-india-digital-aw/42326" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border hairline bg-sageMain px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal sm:w-auto md:min-h-0">
+              <span>Business Wire India ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. CORPORATE GOVERNANCE & BOARD OF DIRECTORS (Collapsed by Default) -->
+      <div id="governance" class="overflow-hidden rounded-xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite card-soft">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b hairline bg-[#F4F0E6] px-4 py-4 sm:px-8">
           <div class="min-w-0">
             <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">Ministry of Corporate Affairs Filings · ROC Gwalior</span>
             <h3 class="mt-0.5 font-serif text-xl font-bold text-ink sm:text-2xl">Corporate Registry &amp; Board of Directors</h3>
           </div>
-          <button type="button" id="toggleGovernanceBtn" aria-expanded="true" class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">
-            <span id="toggleGovernanceLabel">Collapse Registry</span>
-            <i data-lucide="chevron-up" id="toggleGovernanceIcon" class="h-4 w-4"></i>
+          <button type="button" id="toggleGovernanceBtn" aria-expanded="false" class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border hairline bg-surfaceWhite px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">
+            <span id="toggleGovernanceLabel">Show Registry</span>
+            <i data-lucide="chevron-down" id="toggleGovernanceIcon" class="h-4 w-4 transition-transform"></i>
           </button>
         </div>
 
-        <div id="governanceBody" class="grid gap-8 p-4 sm:p-8 lg:grid-cols-12">
-          <!-- Verified Registry Details -->
-          <div class="min-w-0 lg:col-span-6">
-            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-cobalt">Corporate Registration &amp; Capital</h4>
-            <dl id="registryFieldsList" class="mt-4 divide-y divide-sageBorder border-y hairline text-xs sm:text-sm">
-              <!-- Populated by JS -->
-            </dl>
-          </div>
-
-          <!-- Board of Directors Table -->
-          <div class="min-w-0 lg:col-span-6">
+        <div id="governanceBody" class="hidden p-4 sm:p-8">
+          <div class="min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-cobalt">Board of Directors (6 Members)</h4>
+              <h4 class="font-display text-sm font-bold uppercase tracking-wider text-cobalt">Board of Directors (2 Members)</h4>
               <span class="font-mono text-[11px] text-inkMuted">CIN: U74300MP2012PTC028068</span>
             </div>
             <div class="mt-4 w-full overflow-x-auto rounded-lg border hairline">
-              <table class="w-full min-w-[540px] text-left text-xs sm:text-sm">
+              <table class="w-full min-w-[560px] text-left text-xs sm:text-sm">
                 <thead class="border-b hairline bg-sageMain font-display text-xs uppercase text-inkMuted">
                   <tr>
                     <th class="px-4 py-3 font-semibold">Director Name</th>
@@ -1416,13 +1610,14 @@
                   </tr>
                 </thead>
                 <tbody id="directorsTableBody" class="divide-y divide-sageBorder bg-surfaceWhite text-ink">
-                  <!-- Populated by JS -->
+                  <!-- Populated by JS with Jay Kumar Jain & Vijay Kumar Jain -->
                 </tbody>
               </table>
             </div>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -1430,169 +1625,273 @@
   <section id="press" data-page-section="media" class="overflow-x-clip border-b hairline bg-sageMain py-12 sm:py-16 lg:py-24">
     <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
 
-      <!-- IAMAI & First Report Spotlight Banner -->
-      <div class="grid gap-6 overflow-hidden rounded-xl border hairline bg-surfaceWhite p-4 card-soft sm:p-6 lg:grid-cols-12 lg:items-center lg:p-8">
-        <div class="min-w-0 lg:col-span-7">
-          <img src="assets/banners/iamai-award.jpg" alt="IAMAI 5th India Digital Awards — Start Up of the Year" class="w-full rounded-lg border hairline object-contain" />
-        </div>
-        <div class="min-w-0 lg:col-span-5">
-          <span class="inline-block rounded-full border border-[#F3DFA2] bg-[#FEF3C7] px-3 py-0.5 text-xs font-semibold text-ink">IAMAI Recognition · Jan 2015</span>
-          <h3 class="mt-3 font-serif text-2xl font-bold text-ink">Digital Startup of the Year — 5th India Digital Awards</h3>
-          <p class="mt-2 text-sm leading-relaxed text-inkMuted">
-            Awarded top honors during the IAMAI India Digital Summit, where co-founder Jay Kumar Jain credited partners Micromax and Tata DoCoMo while reporting <strong>1M+ regular users</strong> and <strong>25M+ monthly completed video ads</strong> (over <strong>100M total HD ads</strong> served).
+      <!-- 1. Press Room Section Header (Top of Section) -->
+      <div class="flex flex-col justify-between gap-4 border-b hairline pb-8 md:flex-row md:items-end">
+        <div class="min-w-0 max-w-2xl">
+          <span class="text-sm font-semibold text-cobalt">Press Room</span>
+          <h2 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-5xl">Media Coverage &amp; Milestones</h2>
+          <p class="mt-3 text-sm leading-relaxed text-inkMuted sm:text-base">
+            Sixteen verified national business features, award announcements, carrier launches, and industry interviews documenting m-AdCall’s journey.
           </p>
-          <div class="mt-4 flex flex-wrap gap-2.5">
-            <a href="https://m.economictimes.com/small-biz/startups/m-adcall-wins-digital-startup-of-the-year-award/articleshow/45967322.cms" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper hover:bg-tangerine hover:text-ink sm:w-auto md:min-h-0">
-              <span>The Economic Times ↗</span>
-            </a>
-            <a href="http://businesswireindia.com/news/news-details/m-adcall-wins-digital-startup-year-atiamais-5th-india-digital-aw/42326" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border hairline bg-sageMain px-3.5 py-2 text-xs font-semibold text-ink hover:border-charcoal sm:w-auto md:min-h-0">
-              <span>Business Wire India ↗</span>
-            </a>
-          </div>
+        </div>
+        <div class="flex shrink-0 flex-wrap items-center gap-2 font-mono text-xs text-inkMuted">
+          <span class="rounded-full border hairline bg-surfaceWhite px-3 py-1 font-semibold text-ink">16 Verified Clippings</span>
+          <span class="rounded-full border hairline bg-surfaceWhite px-3 py-1">12 Publications</span>
         </div>
       </div>
 
-      <!-- Featured In Outlets Ribbon -->
-      <div class="mt-8 rounded-xl border hairline bg-surfaceWhite p-4 card-soft sm:p-5">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <span class="shrink-0 text-xs font-semibold uppercase tracking-wider text-cobalt">Featured In</span>
-          <div id="pressOutletsStrip" class="flex flex-wrap gap-2">
+      <!-- 2. Cohesive "Featured In" Outlet Strip -->
+      <div class="mt-8 rounded-2xl border hairline bg-surfaceWhite p-4 card-soft sm:px-6 sm:py-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <span class="shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-cobalt">Featured In</span>
+          <div id="pressOutletsStrip" class="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <!-- Populated by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Press Clippings Index -->
-      <div class="mt-12">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div class="min-w-0">
-            <span class="text-sm font-semibold text-cobalt">Press Room</span>
-            <h2 class="mt-1 font-serif text-3xl font-bold text-ink sm:text-4xl">Media Coverage &amp; Milestones</h2>
-          </div>
-          <div class="flex flex-wrap gap-2" id="pressFilterBar">
-            <button type="button" data-press="all" class="press-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2 text-xs font-semibold text-paper md:min-h-0">All (16)</button>
-            <button type="button" data-press="awards" class="press-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0">Awards</button>
-            <button type="button" data-press="milestones" class="press-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0">Milestones</button>
-            <button type="button" data-press="industry" class="press-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0">Industry</button>
-          </div>
+      <!-- 3. Single-Row Scrollable Filter Tabs + Standardized Cards Grid -->
+      <div class="mt-8">
+        <div class="mb-7 flex items-center gap-2 overflow-x-auto border-b hairline pb-3 whitespace-nowrap" id="pressFilterBar">
+          <button type="button" data-press="all" class="press-btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-charcoal bg-charcoal px-4 py-2 text-xs font-semibold text-paper shadow-xs transition md:min-h-0">
+            <span>All</span>
+            <span class="press-count rounded-full bg-limePulse px-2 py-0.5 font-mono text-[10px] font-bold text-ink">16</span>
+          </button>
+          <button type="button" data-press="awards" class="press-btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border hairline bg-surfaceWhite px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">
+            <span>Awards</span>
+            <span class="press-count rounded-full bg-sageMain px-2 py-0.5 font-mono text-[10px] font-bold text-inkMuted">3</span>
+          </button>
+          <button type="button" data-press="milestones" class="press-btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border hairline bg-surfaceWhite px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">
+            <span>Milestones</span>
+            <span class="press-count rounded-full bg-sageMain px-2 py-0.5 font-mono text-[10px] font-bold text-inkMuted">7</span>
+          </button>
+          <button type="button" data-press="industry" class="press-btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border hairline bg-surfaceWhite px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal md:min-h-0">
+            <span>Industry</span>
+            <span class="press-count rounded-full bg-sageMain px-2 py-0.5 font-mono text-[10px] font-bold text-inkMuted">6</span>
+          </button>
         </div>
 
-        <div id="pressList" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="pressList" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <!-- Populated by JS -->
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- SECTION 06: MWC 2015 BARCELONA SHOWCASE (/mad-comes-to-mwc-15/) -->
   <section id="mwc" data-page-section="mwc" class="studio-dark-wash overflow-x-clip border-b border-charcoalCard py-12 text-paper sm:py-16 lg:py-20">
     <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 overflow-hidden rounded-xl border border-white/15 bg-surfaceWhite p-2 shadow-lg sm:p-3">
-        <img src="assets/banners/mwc-banner.png" alt="MWC 2015 Barcelona — m-AdCall Hall 8 Booth D25" class="w-full rounded-lg object-contain" />
+
+      <!-- 1. Full-Width Balanced Section Header (Zero Orphan Words) -->
+      <div class="mb-7 max-w-5xl">
+        <span class="text-sm font-semibold text-teal-400">Mobile World Congress 2015 · Barcelona</span>
+        <h2 class="mt-2 font-serif text-2xl font-bold leading-tight text-paper sm:text-4xl" style="text-wrap: balance;">
+          Mobile World Congress 2015 — Gulf &amp; UAE Expansion
+        </h2>
       </div>
 
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div class="min-w-0 lg:col-span-7">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="rounded-full bg-tangerine px-3 py-1 font-mono text-xs font-bold text-ink">2–5 March 2015</span>
-            <span class="rounded-full border border-limePulse/40 bg-limePulse/15 px-3 py-1 font-mono text-xs font-semibold text-limePulse">Barcelona · Hall 8, Booth D25</span>
+      <!-- 2. Symmetric 2-Column Stretch Layout -->
+      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+
+        <!-- Left Column: Integrated Showcase Card + Elevated Dark-Glass Milestone Strip -->
+        <div class="flex min-w-0 flex-col justify-between gap-4 lg:col-span-5">
+          <div class="flex flex-1 flex-col justify-between rounded-2xl border border-teal-400/20 bg-[#0d2227] p-4 shadow-xl">
+            <div class="overflow-hidden rounded-xl bg-white/95 p-3 shadow-inner">
+              <img src="assets/banners/mwc-banner.png" alt="MWC 2015 Barcelona — m-AdCall Hall 8 Booth D25" class="w-full rounded-lg object-contain" />
+            </div>
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="font-mono text-[11px] text-paper/80">2–5 March 2015 · Fiera Gran Via, Barcelona</span>
+              <span class="rounded-full border border-teal-400/30 bg-teal-400/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-300">Hall 8 · Booth D25</span>
+            </div>
           </div>
-          <h2 class="mt-4 font-serif text-3xl font-bold text-paper sm:text-4xl">
-            Mobile World Congress 2015 · Gulf &amp; UAE Expansion
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-paper/80 sm:text-base">
-            Exhibited in Barcelona at <strong>Hall 8, Booth D25</strong> (March 2015) after winning IAMAI Digital Startup of the Year, announcing Gulf and UAE market expansion via Saudi Arabia’s <strong>Alquiyadia Advertising Group</strong>—citing <strong>3 million users</strong> and <strong>45 million monthly ad views</strong> at the event. <a href="https://m.eyeofriyadh.com/news/details/m-adcalldigitalco-agreed-to-a-partnership-with-alquiyadia-advertising-group-coto-enter-gulf-markets" target="_blank" rel="noopener noreferrer" class="text-limePulse underline hover:text-tangerine">Read MWC / Eye of Riyadh Report ↗</a>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="min-w-0 rounded-xl border border-white/10 border-t-2 border-t-teal-400/60 bg-[#10262b] p-3 text-left sm:p-4">
+              <p class="font-display text-base font-bold text-teal-300 tabular-nums sm:text-xl">3M+</p>
+              <p class="mt-1 text-[11px] leading-tight text-paper/75">Users Cited</p>
+            </div>
+            <div class="min-w-0 rounded-xl border border-white/10 border-t-2 border-t-teal-400/60 bg-[#10262b] p-3 text-left sm:p-4">
+              <p class="font-display text-base font-bold text-tangerine tabular-nums sm:text-xl">45M/mo</p>
+              <p class="mt-1 text-[11px] leading-tight text-paper/75">Monthly Ad Views</p>
+            </div>
+            <div class="min-w-0 rounded-xl border border-white/10 border-t-2 border-t-teal-400/60 bg-[#10262b] p-3 text-left sm:p-4">
+              <p class="break-words font-display text-sm font-bold text-white sm:text-lg">GCC &amp; UAE</p>
+              <p class="mt-1 text-[11px] leading-tight text-paper/75">Alquiyadia Alliance</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Elevated Narrative Card + Symmetric Executive Desk Cards -->
+        <div class="flex min-w-0 flex-col justify-between gap-5 lg:col-span-7">
+          <div class="rounded-2xl border border-white/10 bg-[#10262b]/80 p-5 sm:p-6">
+            <p class="text-sm leading-relaxed text-paper/85 sm:text-base">
+              Exhibited in Barcelona at <strong>Hall 8, Booth D25</strong> (March 2015) after winning IAMAI Digital Startup of the Year, announcing Gulf and UAE market expansion via Saudi Arabia’s <strong>Alquiyadia Advertising Group</strong>—citing <strong>3 million users</strong> and <strong>45 million monthly ad views</strong> at the event.
+            </p>
+            <div class="mt-4">
+              <a href="https://m.eyeofriyadh.com/news/details/m-adcalldigitalco-agreed-to-a-partnership-with-alquiyadia-advertising-group-coto-enter-gulf-markets" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-teal-400/35 bg-teal-400/10 px-4 py-2 text-xs font-semibold text-teal-300 transition hover:bg-teal-400 hover:text-slate-950 sm:w-auto md:min-h-0">
+                <span>Read MWC / Eye of Riyadh Report ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid flex-1 grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
+            <!-- Executive Desk Card 1: Jay Jain -->
+            <div class="flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-[#10262b] p-5 transition hover:border-teal-400/35">
+              <div>
+                <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-teal-400">FOUNDER DESK · MWC 2015</p>
+                <div class="mt-3 flex items-center gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-400/30 bg-teal-500/15 font-display text-xs font-bold text-teal-300">JJ</span>
+                  <div class="min-w-0">
+                    <h3 class="truncate font-display text-base font-bold text-white">Jay Jain</h3>
+                    <p class="text-xs text-paper/70">Co-Founder &amp; CEO</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 space-y-2 border-t border-white/10 pt-3.5 text-xs text-paper/85">
+                <a href="tel:+34634195004" class="flex min-h-[32px] items-center gap-2 transition hover:text-teal-300">
+                  <i data-lucide="phone" class="h-3.5 w-3.5 shrink-0 text-teal-400"></i>
+                  <span>+34 634 195 004</span>
+                </a>
+                <a href="mailto:Jay@m-adcall.com" class="flex min-h-[32px] items-center gap-2 break-all transition hover:text-teal-300">
+                  <i data-lucide="mail" class="h-3.5 w-3.5 shrink-0 text-teal-400"></i>
+                  <span class="underline decoration-teal-400/45 underline-offset-2">Jay@m-adcall.com</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Executive Desk Card 2: Vijay Jain -->
+            <div class="flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-[#10262b] p-5 transition hover:border-teal-400/35">
+              <div>
+                <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-teal-400">PRODUCT &amp; TECH DESK · MWC 2015</p>
+                <div class="mt-3 flex items-center gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-400/30 bg-teal-500/15 font-display text-xs font-bold text-teal-300">VJ</span>
+                  <div class="min-w-0">
+                    <h3 class="truncate font-display text-base font-bold text-white">Vijay Jain</h3>
+                    <p class="text-xs text-paper/70">Co-Founder &amp; CTO</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 space-y-2 border-t border-white/10 pt-3.5 text-xs text-paper/85">
+                <a href="tel:+34634195002" class="flex min-h-[32px] items-center gap-2 transition hover:text-teal-300">
+                  <i data-lucide="phone" class="h-3.5 w-3.5 shrink-0 text-teal-400"></i>
+                  <span>+34 634 195 002</span>
+                </a>
+                <div class="flex min-h-[32px] items-center gap-2 text-paper/80">
+                  <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-teal-400"></i>
+                  <span>Hall 8, Booth D25 · Barcelona</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3. Full-Width Bottom Partnerships Callout Bar -->
+      <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-teal-400/25 bg-gradient-to-r from-[#102a30] to-[#0d2126] p-5 sm:flex-row sm:items-center">
+        <div class="min-w-0">
+          <h3 class="font-display text-base font-bold text-white">Interested in Telco, OEM, or Regional Partnerships?</h3>
+          <p class="mt-1 text-xs leading-relaxed text-paper/75">
+            Connect directly with our carrier billing, OEM pre-load, and global alliance desk.
           </p>
-
-          <div class="mt-6 grid gap-4 sm:grid-cols-2">
-            <div class="min-w-0 rounded-xl border border-white/12 bg-charcoalCard p-5">
-              <p class="font-mono text-[11px] text-limePulse">FOUNDER DESK · BARCELONA</p>
-              <h3 class="mt-1 font-display text-lg font-bold text-white">Jay Jain</h3>
-              <p class="mt-1 text-xs text-paper/75">Phone: +34 634 195 004</p>
-              <p class="text-xs text-paper/75 break-words">Email: <a href="mailto:Jay@m-adcall.com" class="text-tangerine underline">Jay@m-adcall.com</a></p>
-            </div>
-            <div class="min-w-0 rounded-xl border border-white/12 bg-charcoalCard p-5">
-              <p class="font-mono text-[11px] text-limePulse">PRODUCT &amp; TECH DESK · BARCELONA</p>
-              <h3 class="mt-1 font-display text-lg font-bold text-white">Vijay Jain</h3>
-              <p class="mt-1 text-xs text-paper/75">Phone: +34 634 195 002</p>
-              <p class="text-xs text-paper/75">Booth: Hall 8, Stand D25</p>
-            </div>
-          </div>
         </div>
-
-        <div class="min-w-0 lg:col-span-5">
-          <form id="mwcMeetingForm" class="rounded-xl border border-white/15 bg-surfaceWhite p-5 text-ink shadow-xl sm:p-6">
-            <span class="text-xs font-semibold uppercase tracking-wider text-cobalt">Schedule Executive Meeting</span>
-            <h3 class="mt-1 font-display text-xl font-bold text-ink">Book Hall 8, Booth D25</h3>
-            <p class="mt-1 text-xs text-inkMuted">Reserve a 1-on-1 demo slot for mobile operators, OEMs, or agency partnerships.</p>
-
-            <div class="mt-4 space-y-3">
-              <div>
-                <label for="mwcDate" class="block text-xs font-semibold text-ink">Select Date</label>
-                <select id="mwcDate" class="mt-1 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3 py-2 text-sm text-ink md:min-h-0">
-                  <option value="2 March 2015">2 March 2015 (Day 1)</option>
-                  <option value="3 March 2015">3 March 2015 (Day 2)</option>
-                  <option value="4 March 2015">4 March 2015 (Day 3)</option>
-                  <option value="5 March 2015">5 March 2015 (Day 4)</option>
-                </select>
-              </div>
-              <div>
-                <label for="mwcName" class="block text-xs font-semibold text-ink">Name &amp; Organization *</label>
-                <input id="mwcName" type="text" required placeholder="Your name &amp; operator / brand" class="mt-1 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3 py-2 text-sm text-ink md:min-h-0" />
-              </div>
-              <div>
-                <label for="mwcEmail" class="block text-xs font-semibold text-ink">Work Email *</label>
-                <input id="mwcEmail" type="email" required placeholder="name@operator.com" class="mt-1 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3 py-2 text-sm text-ink md:min-h-0" />
-              </div>
-            </div>
-            <button type="submit" class="mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-tangerine py-2.5 font-display text-sm font-semibold text-ink transition hover:bg-charcoal hover:text-paper">
-              <span>Confirm Booth Slot</span>
-              <i data-lucide="calendar" class="h-4 w-4"></i>
-            </button>
-          </form>
-        </div>
+        <button id="mwcPartnershipBtn" type="button"
+          class="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-teal-400 px-5 py-2.5 font-display text-xs font-semibold text-slate-950 transition hover:bg-teal-300 sm:w-auto md:min-h-0">
+          <span>Connect with Partnerships Desk ↓</span>
+        </button>
       </div>
+
     </div>
   </section>
 
   <!-- SECTION 07: GLOBAL OFFICES, MAP & CAMPAIGN INQUIRY / THANK YOU STATE -->
-  <section id="contact" data-page-section="contact" class="relative overflow-hidden bg-sageAlt py-12 sm:py-16 lg:py-24">
+  <section id="contact" data-page-section="contact" class="relative overflow-x-clip bg-sageAlt py-12 sm:py-16 lg:py-24">
     <div class="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-10 lg:grid-cols-12">
 
-        <!-- Left Global Directory & Indore Coordinates -->
-        <div class="min-w-0 lg:col-span-5">
-          <span class="text-sm font-semibold text-cobalt">Contact Us · Global Offices</span>
-          <h2 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
-            Reach our brand &amp; partnerships desk.
-          </h2>
-          <p class="mt-3 text-sm text-inkMuted break-words">
-            Marketing &amp; Brand Queries: <a href="mailto:support@m-adcall.com" class="font-semibold text-ink underline decoration-tangerine underline-offset-4">support@m-adcall.com</a><br />
-            Specific Case Studies: Arpit at <strong class="text-ink">+91 731 2706500</strong> (<a href="mailto:arpit@m-adcall.com" class="font-semibold text-cobalt hover:underline">arpit@m-adcall.com</a>)
-          </p>
+      <!-- 1. Full-Width Section Header -->
+      <div class="mb-7 max-w-3xl">
+        <span class="text-sm font-semibold text-cobalt">Contact Us · Global Offices</span>
+        <h2 class="mt-2 font-serif text-3xl font-bold text-ink sm:text-4xl">
+          Reach our brand &amp; partnerships desk.
+        </h2>
+      </div>
 
-          <div class="mt-6 grid grid-cols-2 gap-2.5" id="officeTabs">
-            <button type="button" data-office="indore" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border border-charcoal bg-charcoal px-3.5 py-2.5 text-xs font-semibold text-paper md:min-h-0">Indore HQ</button>
-            <button type="button" data-office="mumbai" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2.5 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0">Mumbai Sales</button>
-            <button type="button" data-office="riyadh" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2.5 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0">Riyadh KSA</button>
-            <button type="button" data-office="dubai" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg border hairline bg-surfaceWhite px-3.5 py-2.5 text-xs font-semibold text-ink hover:border-charcoal md:min-h-0">Dubai UAE</button>
+      <!-- Balanced 2-Column Split -->
+      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+
+        <!-- Left Column: Quick-Contact Cards + Unified Office Tabs + Location Card -->
+        <div class="flex min-w-0 flex-col justify-between gap-4 lg:col-span-5">
+          <!-- 2. Quick-Contact Cards Row -->
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="flex min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-4 card-soft card-soft-hover">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E4F4F8] text-cobalt">
+                  <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+                </span>
+                <span class="text-xs font-semibold text-inkMuted">Marketing &amp; Brand Queries</span>
+              </div>
+              <a href="mailto:support@m-adcall.com" class="mt-2.5 inline-flex min-h-[32px] items-center break-all font-display text-xs font-bold text-ink underline decoration-tangerine underline-offset-4 hover:text-cobalt">
+                support@m-adcall.com
+              </a>
+            </div>
+
+            <div class="flex min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-4 card-soft card-soft-hover">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E2F7EE] text-cobalt">
+                  <i data-lucide="phone-call" class="h-3.5 w-3.5"></i>
+                </span>
+                <span class="text-xs font-semibold text-inkMuted">Specific Case Studies · Arpit</span>
+              </div>
+              <div class="mt-2 space-y-0.5">
+                <a href="tel:+917312706500" class="block font-display text-xs font-bold text-ink hover:text-cobalt">+91 731 2706500</a>
+                <a href="mailto:arpit@m-adcall.com" class="block break-all text-xs font-semibold text-cobalt hover:underline">arpit@m-adcall.com</a>
+              </div>
+            </div>
           </div>
 
-          <div class="mt-4 rounded-xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-5 card-soft sm:p-6">
-            <span id="offTag" class="inline-block rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-2.5 py-0.5 text-xs font-semibold text-cobalt">Registered &amp; Head Office · India</span>
-            <h3 id="offName" class="mt-2 font-display text-lg font-bold text-ink">M-AdCall Digital Media Private Limited</h3>
-            <p id="offAddr" class="mt-2 text-sm leading-relaxed text-inkMuted">First Floor, 88, Jaora Compound, Indore, Madhya Pradesh – 452001</p>
-            <div class="mt-4 space-y-1.5 border-t hairline pt-4 text-xs font-medium text-ink break-words">
-              <p id="offPhone">Phone: +91 731 2706500 · +91 731 2705900</p>
-              <p id="offMail">Email: support@m-adcall.com · CIN: U74300MP2012PTC028068</p>
+          <!-- 3. Segmented Office Tabs Bar -->
+          <div class="grid grid-cols-2 gap-1.5 rounded-xl border hairline bg-[#E8E3D5] p-1.5 sm:grid-cols-4" id="officeTabs">
+            <button type="button" data-office="indore" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-charcoal px-2.5 py-2 text-xs font-semibold text-paper shadow-xs transition md:min-h-0">Indore HQ</button>
+            <button type="button" data-office="mumbai" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-transparent px-2.5 py-2 text-xs font-semibold text-ink transition hover:bg-surfaceWhite/75 md:min-h-0">Mumbai Sales</button>
+            <button type="button" data-office="riyadh" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-transparent px-2.5 py-2 text-xs font-semibold text-ink transition hover:bg-surfaceWhite/75 md:min-h-0">Riyadh KSA</button>
+            <button type="button" data-office="dubai" class="office-btn inline-flex min-h-[44px] items-center justify-center rounded-lg bg-transparent px-2.5 py-2 text-xs font-semibold text-ink transition hover:bg-surfaceWhite/75 md:min-h-0">Dubai UAE</button>
+          </div>
+
+          <!-- Active Location Details Card -->
+          <div class="flex flex-1 flex-col justify-between rounded-2xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-6 card-soft">
+            <div>
+              <span id="offTag" class="inline-block rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-2.5 py-0.5 text-xs font-semibold text-cobalt">Registered &amp; Head Office · India</span>
+              <h3 id="offName" class="mt-2.5 font-display text-lg font-bold text-ink">M-AdCall Digital Media Private Limited</h3>
+              <p id="offAddr" class="mt-2 text-sm leading-relaxed text-inkMuted">First Floor, 88, Jaora Compound, Indore, Madhya Pradesh – 452001</p>
+
+              <div class="mt-5 space-y-2.5 border-t hairline pt-4 text-xs font-medium text-ink">
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="phone" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt"></i>
+                  <span id="offPhone" class="break-words">+91 731 2706500 · +91 731 2705900</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="mail" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt"></i>
+                  <a id="offMailLink" href="mailto:support@m-adcall.com" class="break-all font-semibold text-cobalt hover:underline">support@m-adcall.com</a>
+                </div>
+                <div id="offCinRow">
+                  <div class="flex items-start gap-2.5">
+                    <i data-lucide="building-2" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt"></i>
+                    <span id="offCin" class="break-words font-mono text-[11px] text-inkMuted">CIN: U74300MP2012PTC028068</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div id="indoreMapCard" class="mt-4 rounded-lg border hairline bg-sageMain p-3.5 text-xs">
-              <div class="flex flex-col items-start justify-between gap-2.5 sm:flex-row sm:items-center">
+
+            <div id="indoreMapCard" class="mt-5 border-t hairline pt-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="min-w-0">
                   <span class="font-mono text-[10px] font-semibold uppercase text-cobalt">HQ Coordinates</span>
                   <p class="mt-0.5 font-mono text-[11px] font-semibold text-ink">22.71178° N, 75.87525° E · Indore, MP</p>
                 </div>
-                <a href="https://www.google.com/maps?q=22.71178,75.87525" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-md border hairline bg-surfaceWhite px-2.5 py-1.5 text-[11px] font-semibold text-cobalt hover:border-charcoal sm:w-auto md:min-h-0">
+                <a href="https://www.google.com/maps?q=22.71178,75.87525" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full border border-cobalt/35 bg-[#E4F4F8] px-3.5 py-1.5 text-[11px] font-semibold text-cobalt transition hover:bg-cobalt hover:text-white sm:w-auto md:min-h-0">
                   <span>Open Maps ↗</span>
                 </a>
               </div>
@@ -1600,73 +1899,82 @@
           </div>
         </div>
 
-        <!-- Right Inquiry Form + Redesigned /thank-you/ State -->
+        <!-- Right Column: Campaign Brief Form & Equal-Height Confirmation State -->
         <div class="min-w-0 lg:col-span-7">
-          <form id="inquiryForm" class="rounded-xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite p-5 sm:p-8 card-soft" novalidate>
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-4">
-              <h3 class="font-display text-xl font-bold text-ink">Campaign Brief &amp; Case Study Desk</h3>
-              <span class="text-xs text-inkMuted">* Required fields</span>
-            </div>
+          <form id="inquiryForm" class="h-full rounded-2xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite p-6 card-soft sm:p-8" novalidate>
+            <div class="flex h-full flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-4">
+                  <h3 class="font-display text-xl font-bold text-ink">Campaign Brief &amp; Case Study Desk</h3>
+                  <span class="rounded-full border hairline bg-sageMain px-2.5 py-0.5 text-xs text-inkMuted">* Required fields</span>
+                </div>
 
-            <div class="mt-6 grid gap-4 sm:grid-cols-2">
-              <div class="min-w-0">
-                <label for="fName" class="block text-xs font-semibold text-ink">Name *</label>
-                <input id="fName" type="text" required placeholder="Your full name" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
+                <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div class="min-w-0">
+                    <label for="fName" class="block text-xs font-semibold text-ink">Name *</label>
+                    <input id="fName" type="text" required placeholder="Your full name" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
+                  </div>
+                  <div class="min-w-0">
+                    <label for="fEmail" class="block text-xs font-semibold text-ink">Email *</label>
+                    <input id="fEmail" type="email" required placeholder="you@brand.com" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
+                  </div>
+                </div>
+
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div class="min-w-0">
+                    <label for="fCompany" class="block text-xs font-semibold text-ink">Company Name *</label>
+                    <input id="fCompany" type="text" required placeholder="Brand or agency" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
+                  </div>
+                  <div class="min-w-0">
+                    <label for="fPhone" class="block text-xs font-semibold text-ink">Contact No *</label>
+                    <input id="fPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label for="fArea" class="block text-xs font-semibold text-ink">Area of Interest</label>
+                  <select id="fArea" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0">
+                    <option value="MAd-PreCall Brand Campaign">MAd-PreCall Brand Campaign</option>
+                    <option value="MAd-PreApp / m-AdCall App">MAd-PreApp / m-AdCall App</option>
+                    <option value="Ad Cart Media Spec">M-AdCall Ad Cart (CPV / CPVV / CPC / Rewards)</option>
+                    <option value="Specific Case Study Request">Request Specific Case Study</option>
+                    <option value="Telco / OEM Partnership">Telco / OEM Partnership</option>
+                  </select>
+                </div>
+
+                <div class="mt-4">
+                  <label for="fBrief" class="block text-xs font-semibold text-ink">Brief / Notes</label>
+                  <textarea id="fBrief" rows="3" placeholder="Share your campaign goals, target cities, or requested case study..." class="mt-1.5 min-h-[88px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none"></textarea>
+                </div>
               </div>
-              <div class="min-w-0">
-                <label for="fEmail" class="block text-xs font-semibold text-ink">Email *</label>
-                <input id="fEmail" type="email" required placeholder="you@brand.com" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
-              </div>
-              <div class="min-w-0">
-                <label for="fCompany" class="block text-xs font-semibold text-ink">Company Name *</label>
-                <input id="fCompany" type="text" required placeholder="Brand or agency" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
-              </div>
-              <div class="min-w-0">
-                <label for="fPhone" class="block text-xs font-semibold text-ink">Contact No *</label>
-                <input id="fPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0" />
+
+              <div class="mt-6">
+                <p id="fError" class="mb-3 hidden font-mono text-xs font-bold text-red-600"></p>
+                <button type="submit" class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-charcoal px-4 py-3 font-display text-sm font-semibold text-paper transition hover:bg-tangerine hover:text-ink">
+                  <span>Dispatch Campaign Brief →</span>
+                </button>
               </div>
             </div>
-
-            <div class="mt-4">
-              <label for="fArea" class="block text-xs font-semibold text-ink">Area of Interest</label>
-              <select id="fArea" class="mt-1.5 min-h-[44px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none md:min-h-0">
-                <option value="MAd-PreCall Brand Campaign">MAd-PreCall Brand Campaign</option>
-                <option value="MAd-PreApp / m-AdCall App">MAd-PreApp / m-AdCall App</option>
-                <option value="Ad Cart Media Spec">M-AdCall Ad Cart (CPV / CPVV / CPC / Rewards)</option>
-                <option value="Specific Case Study Request">Request Specific Case Study</option>
-                <option value="Telco / OEM Partnership">Telco / OEM Partnership</option>
-              </select>
-            </div>
-
-            <div class="mt-4">
-              <label for="fBrief" class="block text-xs font-semibold text-ink">Brief / Notes</label>
-              <textarea id="fBrief" rows="3" placeholder="Share your campaign goals, target cities, or requested case study..." class="mt-1.5 min-h-[88px] w-full rounded-lg border hairline bg-sageMain px-3.5 py-2.5 text-sm text-ink placeholder-inkMuted/60 focus:border-cobalt focus:ring-2 focus:ring-tangerine/40 focus:bg-white focus:outline-none"></textarea>
-            </div>
-
-            <p id="fError" class="mt-3 hidden font-mono text-xs font-bold text-red-600"></p>
-
-            <button type="submit" class="mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-charcoal py-3.5 font-display text-sm font-semibold text-paper transition hover:bg-tangerine hover:text-ink">
-              <span>Dispatch Campaign Brief</span>
-              <i data-lucide="send" class="h-3.5 w-3.5"></i>
-            </button>
           </form>
 
-          <!-- Redesigned /thank-you/ Confirmation View -->
-          <div id="thankYouPanel" class="hidden rounded-xl border hairline border-t-4 border-t-limePulse bg-surfaceWhite p-5 text-ink card-soft sm:p-10">
-            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-limePulse text-ink">
-              <i data-lucide="check" class="h-6 w-6"></i>
+          <!-- Equal-Height /thank-you/ Confirmation View -->
+          <div id="thankYouPanel" class="hidden h-full rounded-2xl border hairline border-t-4 border-t-limePulse bg-surfaceWhite p-6 text-ink card-soft sm:p-8">
+            <div class="flex h-full flex-col justify-center">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-limePulse text-ink">
+                <i data-lucide="check" class="h-6 w-6"></i>
+              </div>
+              <span class="mt-5 inline-block self-start rounded-full border border-[#B7DFD1] bg-[#E2F7EE] px-3 py-0.5 text-xs font-semibold text-cobalt">Inquiry Received</span>
+              <h3 class="mt-3 font-serif text-3xl font-bold text-ink">Thank you for sharing.</h3>
+              <p id="thankYouSummary" class="mt-3 text-sm leading-relaxed text-inkMuted sm:text-base">
+                Someone from the m-AdCall team will be in touch shortly with specific answers to your query.
+              </p>
+              <div class="mt-6 rounded-xl border hairline bg-sageMain p-4 text-xs text-inkMuted">
+                Direct Urgent Desk: <a href="tel:+917312706500" class="font-semibold text-ink hover:text-cobalt">+91 731 2706500</a> (Arpit) · <a href="mailto:support@m-adcall.com" class="font-semibold text-cobalt hover:underline">support@m-adcall.com</a>
+              </div>
+              <button id="thankYouResetBtn" type="button" class="mt-6 inline-flex min-h-[44px] w-full self-start items-center justify-center gap-2 rounded-xl border border-charcoal bg-charcoal px-5 py-2.5 font-display text-sm font-semibold text-paper transition hover:bg-tangerine hover:border-tangerine hover:text-ink sm:w-auto md:min-h-0">
+                <span>Send Another Brief</span>
+              </button>
             </div>
-            <span class="mt-5 inline-block rounded-full border border-[#B7DFD1] bg-[#E2F7EE] px-3 py-0.5 text-xs font-semibold text-cobalt">Inquiry Received</span>
-            <h3 class="mt-3 font-serif text-3xl font-bold text-ink">Thank you for sharing.</h3>
-            <p id="thankYouSummary" class="mt-3 text-sm leading-relaxed text-inkMuted sm:text-base">
-              Someone from the m-AdCall team will be in touch shortly with specific answers to your query.
-            </p>
-            <div class="mt-6 rounded-xl bg-sageMain p-4 text-xs text-inkMuted">
-              Direct Urgent Desk: <strong class="text-ink">+91 731 2706500</strong> (Arpit) · <a href="mailto:support@m-adcall.com" class="font-semibold text-cobalt hover:underline">support@m-adcall.com</a>
-            </div>
-            <button id="thankYouResetBtn" type="button" class="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-charcoal bg-charcoal px-5 py-2.5 font-display text-sm font-semibold text-paper hover:bg-tangerine hover:border-tangerine hover:text-ink sm:w-auto md:min-h-0">
-              <span>Send Another Brief</span>
-            </button>
           </div>
         </div>
 
@@ -1719,13 +2027,8 @@
           </button>
         </div>
 
-        <div id="dosViewSwitch" class="mt-4 flex flex-wrap gap-2">
-          <button type="button" id="dosViewPhotoBtn" class="min-h-[44px] rounded-lg border border-charcoal bg-charcoal px-3 py-1.5 text-xs font-semibold text-paper sm:min-h-0">Editorial View</button>
-          <button type="button" id="dosViewPosterBtn" class="min-h-[44px] rounded-lg border hairline bg-sageMain px-3 py-1.5 text-xs font-semibold text-ink hover:border-charcoal sm:min-h-0">Original Campaign Artwork</button>
-        </div>
-
-        <div id="dosPhotoWrap" class="mt-3 overflow-hidden rounded-xl border hairline bg-charcoal">
-          <img id="dosPhoto" src="" alt="Campaign visual" class="aspect-[16/9] w-full object-cover object-center" />
+        <div id="dosPhotoWrap" class="mt-4 overflow-hidden rounded-xl border hairline bg-charcoal">
+          <img id="dosPhoto" src="" alt="Original campaign artwork" class="aspect-[16/9] w-full bg-charcoal object-contain p-1" />
         </div>
 
         <p id="dosMeta" class="mt-4 text-xs font-semibold text-cobalt"></p>
