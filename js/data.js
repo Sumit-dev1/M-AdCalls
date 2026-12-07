@@ -146,8 +146,6 @@ window.M_ADCALL_DATA = {
       tag: 'Flagship Format · 7-Step Flow',
       title: 'MAd-PreCall',
       desc: 'When an opted-in user dials a number, the platform prompts them to watch a short video ad before the call connects. Upon viewing, reward points or free talktime (such as 1 minute free for a 30-second ad) are credited immediately, followed by a post-call interactive brand landing page.',
-      diagram: 'assets/banners/product-precall.jpg',
-      diagramCaption: 'MAd-PreCall — Opt-in call prompt, pre-cached HD video & post-call brand landing page',
       bullets: [
         'Frequency capped at 3–5 ads per day to avoid caller intrusion',
         'Supports instant rewards like 1 min free talktime for a 30-sec ad or reward points',
@@ -161,23 +159,21 @@ window.M_ADCALL_DATA = {
         { label: 'Star Movies FF6', cid: 'ff6' },
         { label: 'Sony Pix RoboCop', cid: 'robocop' }
       ],
-      flowTitle: 'MAd-PreCall — The 7-Step Flow',
-      steps: [
-        'Opted-in customer dials an outgoing number as usual.',
-        'Before the call connects, the platform prompts them to watch a short video ad.',
-        'Once consented, the full-screen video ad plays seamlessly (even on congested 2G).',
-        'Reward points or free talktime (e.g., 1 min for a 30s ad) credit immediately.',
-        'Call completes normally with zero call-quality impact.',
-        'Post-call interactive brand landing page enables clicks, reminders & e-commerce actions.',
-        'Respectful frequency cap restricts exposure to 3–5 ads per day.'
+      flowTitle: 'MAd-PreCall — 7-Step Interactive Flow',
+      stepItems: [
+        { title: 'Dial Any Number', detail: 'Opted-in subscriber opens their mobile dialer and dials an outgoing number as usual.' },
+        { title: 'Opt-In Prompt', detail: 'Before the call connects, a clean bottom sheet offers rewards for watching a short HD ad.' },
+        { title: 'HD Video Ad (2G Ready)', detail: 'Consented commercial streams full-screen smoothly even on congested 2G networks, with a 10s Skip control.' },
+        { title: 'Reward Credited', detail: 'Instant +25 Reward Points or free talktime (e.g., 1 min for a 30s ad) credit straight into wallet.' },
+        { title: 'Call Connects', detail: 'Voice call connects immediately with crisp caller UI, live timer, and full call controls.' },
+        { title: 'Call Ends', detail: 'Brief post-call toast banner confirms the earned points are safely added to the wallet.' },
+        { title: 'Post-Call Brand Page (CPVV)', detail: 'Interactive mini landing page invites the caller to explore the offer or tap Claim / Book Now.' }
       ]
     },
     preapp: {
       tag: 'Leisure-Moment Format · 5-Step Flow',
       title: 'MAd-PreApp / m-Ad App Touch',
       desc: 'Users select which apps, games, or social widgets to "ad-layer." Opening a chosen app triggers a full-screen video or display ad, crediting reward points before the app launches seamlessly.',
-      diagram: 'assets/banners/flow-preapp.jpg',
-      diagramCaption: 'm-Ad App Touch — Consensual app-layered full-screen ad before seamless app launch',
       bullets: [
         'Consumers opt in and choose exactly which apps, games, or social widgets carry ads',
         'Triggers a crisp full-screen video or display ad right when a chosen app opens',
@@ -188,21 +184,19 @@ window.M_ADCALL_DATA = {
         { label: 'Reliance Trends', cid: 'trends' },
         { label: 'Goibibo App Install', cid: 'goibibo' }
       ],
-      flowTitle: 'MAd-PreApp / m-Ad App Touch — The 5-Step Flow',
-      steps: [
-        'Customer selects which apps, games, or social widgets to ad-layer.',
-        'Customer taps to open any chosen app or game from their phone.',
-        'A full-screen video or display ad triggers cleanly.',
-        'Reward points are credited automatically to the consumer account.',
-        'Chosen app or game launches seamlessly without disruption.'
+      flowTitle: 'MAd-PreApp — 5-Step Interactive Flow',
+      stepItems: [
+        { title: 'Tap Chosen App/Game', detail: 'User taps a favorite game, travel, or utility app they consented to ad-layer on their home screen.' },
+        { title: 'Pre-App Opt-In', detail: 'Clean consent card invites a 15s HD brand ad view to unlock rewards before launching.' },
+        { title: 'Full-Screen Pre-App Ad', detail: 'High-impact video ad plays cleanly with mute control and live countdown timer.' },
+        { title: 'Instant Reward Drop', detail: 'Bonus reward points or brand discount voucher drops immediately into the user’s wallet.' },
+        { title: 'App Launches Seamlessly', detail: 'Selected app opens smoothly for immediate use topped with a subtle reward confirmation pill.' }
       ]
     },
     inapp: {
-      tag: 'App & Hub Ecosystem',
+      tag: 'App & Hub Ecosystem · 4-Step Flow',
       title: 'm-AdCall App, MAd-InApp & Ad Cart',
       desc: 'Standalone mobile application (co-branded as GET on Tata DoCoMo and MAD on Micromax), in-app ad inventory (MAd-InApp), and reward redemption hub for consumers to track and redeem earned benefits.',
-      diagram: 'assets/banners/product-inapp.jpg',
-      diagramCaption: 'm-AdCall App / MAd-InApp — Track rewards, browse sponsored content & redeem benefits',
       bullets: [
         'Standalone mobile consumer hub to track wallet balance and redeem earned talktime, VAS & gifts',
         'MAd-InApp inventory natively integrated inside partner experiences (e.g., Tata DoCoMo GET & Micromax)',
@@ -217,12 +211,12 @@ window.M_ADCALL_DATA = {
         { label: 'MWC 2015 Exhibition', cid: 'mwc' },
         { label: 'Goibibo App Drive', cid: 'goibibo' }
       ],
-      flowTitle: 'Consumer Rewards & In-App Inventory Flow',
-      steps: [
-        'Consumer opens the standalone m-AdCall App / Tata DoCoMo GET / Micromax hub.',
-        'Views live balance of earned talktime, VAS credits, and reward points.',
-        'Engages voluntarily with MAd-InApp sponsored videos and interactive cards.',
-        'Redeems accumulated benefits toward talktime, VAS, coupons, and partner gifts.'
+      flowTitle: 'm-AdCall App & Ad Cart — 4-Step Ecosystem',
+      stepItems: [
+        { title: 'Daily Rewards Hub (m-AdCall App)', detail: 'Dashboard displays wallet balance, daily ad cap progress (2 / 5 today), and featured brand video cards.' },
+        { title: 'Native In-App Placement (MAd-InApp)', detail: 'Partner apps seamlessly embed sponsored video cards directly inside their content feeds.' },
+        { title: 'Instant Redemption Catalog', detail: 'Users redeem accumulated balance for Free Talktime, Discount Coupons, Brand Gifts & Free Trials.' },
+        { title: 'Brand Analytics & Ad Cart', detail: 'Advertisers buy via CPV / CPVV / CPC models and monitor recall, impressions, geo & age splits.' }
       ]
     }
   },
