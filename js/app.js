@@ -19,7 +19,12 @@
     MODEL_NAMES
   } = DATA;
 
-  const VALID_PAGES = new Set(['home', 'products', 'adcart', 'partners', 'about', 'media', 'mwc', 'contact']);
+  const VALID_PAGES = new Set(['home', 'products', 'adcart', 'partners', 'about', 'whats-new', 'media', 'mwc', 'contact']);
+  function normalizeRouteKey(raw) {
+    const clean = String(raw || '').replace(/^#/, '').replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (clean === 'whats-new' || clean === 'whatsnew' || clean === 'zerva' || clean === 'zerva-ai') return 'whats-new';
+    return VALID_PAGES.has(clean) ? clean : '';
+  }
   let currentPage = 'home';
   let activeBrand = 'rexton';
   let poorNet = false;
@@ -32,6 +37,7 @@
   let campFilter = 'all';
   let pressFilter = 'all';
   let activeDossier = null;
+  let activeWnStep = 0;
   let toastTimeout = null;
 
   function notify(title, msg) {
@@ -64,17 +70,21 @@
     // Update desktop nav active indicators
     document.querySelectorAll('.page-nav-btn').forEach(btn => {
       const p = btn.dataset.page;
-      const isProductsBtn = p === 'products' && btn.querySelector('svg, [data-lucide]');
-      const active = p === currentPage;
-      const baseLayout = isProductsBtn ? ' inline-flex items-center gap-1' : '';
+      const groupList = (btn.dataset.navGroup || p || '').split(',').map(x => x.trim());
+      const hasChevron = Boolean(btn.querySelector('svg, [data-lucide]'));
+      const hasDot = Boolean(btn.querySelector('[data-nav-dot]'));
+      const active = groupList.includes(currentPage);
+      const baseLayout = hasChevron
+        ? ' inline-flex items-center gap-1'
+        : (hasDot ? ' inline-flex items-center gap-1.5' : '');
       btn.className = active
-        ? `page-nav-btn${baseLayout} border-b-2 border-tangerine pb-1 font-semibold text-ink transition-colors`
+        ? `page-nav-btn${baseLayout} border-b-2 border-cobalt pb-1 font-semibold text-ink transition-colors`
         : `page-nav-btn${baseLayout} border-b-2 border-transparent pb-1 hover:text-cobalt transition-colors`;
     });
 
     // Update mobile nav highlight
     document.querySelectorAll('.mobile-page-btn').forEach(btn => {
-      if (btn.dataset.page === 'contact') return;
+      if (btn.dataset.page === 'contact' || btn.dataset.page === 'partners' && btn.classList.contains('bg-tangerine')) return;
       const active = btn.dataset.page === currentPage;
       btn.classList.toggle('text-cobalt', active);
     });
@@ -82,6 +92,9 @@
     // Stop playing ad video or product stepper auto-play if navigating away
     if (currentPage !== 'home') stopAdMedia();
     if (currentPage !== 'products' && typeof stopProdAutoPlay === 'function') stopProdAutoPlay();
+    if (currentPage === 'whats-new' && typeof syncAllScaledIframes === 'function') {
+      requestAnimationFrame(syncAllScaledIframes);
+    }
 
     if (opts.scrollToId) {
       const target = document.getElementById(opts.scrollToId);
@@ -540,8 +553,9 @@
     }, 50);
   }
 
-  // ---- HOME HIGHLIGHTS CAROUSEL ----
+  // ---- HOME HIGHLIGHTS CAROUSEL (Legacy Guard) ----
   function renderSlide(idx) {
+    if (!document.getElementById('slideBadge')) return;
     slideIdx = (idx + HOME_BANNERS.length) % HOME_BANNERS.length;
     const s = HOME_BANNERS[slideIdx];
     document.getElementById('slideBadge').textContent = s.badge;
@@ -1012,8 +1026,8 @@
           <div class="prod-screen-enter flex flex-1 flex-col justify-between rounded-2xl bg-surfaceWhite p-3 text-ink">
             <div>
               <div class="flex items-center justify-between border-b hairline pb-2">
-                <span class="font-display text-xs font-bold text-ink">Ad Cart Analytics</span>
-                <span class="rounded bg-charcoal px-2 py-0.5 font-mono text-[8px] font-bold text-limePulse">LIVE SPEC</span>
+                <span class="font-display text-xs font-bold text-ink">Architecture Analytics</span>
+                <span class="rounded bg-charcoal px-2 py-0.5 font-mono text-[8px] font-bold text-limePulse">SYSTEM LOG</span>
               </div>
               <div class="mt-2.5 flex flex-wrap gap-1">
                 <span class="rounded bg-sageMain px-1.5 py-0.5 font-mono text-[8px] text-inkMuted">CPV</span>
@@ -1043,7 +1057,7 @@
                 </div>
               </div>
             </div>
-            <p class="text-center font-mono text-[8.5px] text-inkMuted">Pre-Buy &amp; Post-Campaign Insights</p>
+            <p class="text-center font-mono text-[8.5px] text-inkMuted">Historical &amp; Post-Campaign Insights</p>
           </div>`;
     }
   }
@@ -1301,6 +1315,7 @@
       const ecosystemCards = [
         {
           title: 'Telecom Operators',
+          era: '2012–2015 Carrier Rollouts',
           icon: 'radio',
           accent: 'border-t-cobalt',
           iconBg: 'bg-[#E4F4F8] text-cobalt',
@@ -1312,6 +1327,7 @@
         },
         {
           title: 'Pre-Loaded Handset OEMs',
+          era: 'Engineered for Pre-4G India',
           icon: 'smartphone',
           accent: 'border-t-tangerine',
           iconBg: 'bg-[#E4F4F8] text-cobalt',
@@ -1323,6 +1339,7 @@
         },
         {
           title: 'Agency & Gulf Alliances',
+          era: '2012–2015 Archive',
           icon: 'globe',
           accent: 'border-t-limePulse',
           iconBg: 'bg-[#E2F7EE] text-cobalt',
@@ -1335,11 +1352,14 @@
 
       partnerGrid.innerHTML = ecosystemCards.map(card => `
         <div class="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${card.accent} bg-surfaceWhite p-5 card-soft card-soft-hover">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${card.iconBg}">
-              <i data-lucide="${card.icon}" class="h-4 w-4"></i>
-            </span>
-            <h3 class="font-display text-base font-bold text-ink">${card.title}</h3>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${card.iconBg}">
+                <i data-lucide="${card.icon}" class="h-4 w-4"></i>
+              </span>
+              <h3 class="font-display text-base font-bold text-ink">${card.title}</h3>
+            </div>
+            <span class="shrink-0 rounded-full border hairline bg-sageMain px-2 py-0.5 font-mono text-[9.5px] font-medium text-cobalt">${card.era}</span>
           </div>
           <div class="mt-4 flex flex-wrap gap-2">
             ${card.pills.map(pill => `<span class="max-w-full break-words rounded-lg border hairline bg-sageMain px-3 py-1 text-xs font-medium text-ink">${pill}</span>`).join('')}
@@ -1790,6 +1810,408 @@
     });
   }
 
+  // ---- WHAT'S NEW (CHAPTER II: ZERVA AI) ----
+  function escHtml(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const DESKTOP_PREVIEW_W = 1280;
+  const DESKTOP_PREVIEW_H = 800;
+  let scaledFrameObserver = null;
+
+  /** Updates transform scale for all responsive 1280px desktop preview wrappers. */
+  function syncScaledWrap(wrap) {
+    if (!wrap) return;
+    const w = wrap.clientWidth || (wrap.getBoundingClientRect && wrap.getBoundingClientRect().width) || 0;
+    if (w <= 0) return;
+    const iframe = wrap.querySelector('[data-scaled-iframe]');
+    if (!iframe) return;
+    const scale = w / DESKTOP_PREVIEW_W;
+    iframe.style.transform = `scale(${scale})`;
+  }
+
+  function syncAllScaledIframes() {
+    document.querySelectorAll('[data-scaled-frame-wrap]').forEach(syncScaledWrap);
+  }
+
+  function observeScaledFrames() {
+    if (typeof ResizeObserver === 'function') {
+      if (!scaledFrameObserver) {
+        scaledFrameObserver = new ResizeObserver(entries => {
+          entries.forEach(entry => syncScaledWrap(entry.target));
+        });
+      }
+      scaledFrameObserver.disconnect();
+      document.querySelectorAll('[data-scaled-frame-wrap]').forEach(wrap => {
+        scaledFrameObserver.observe(wrap);
+        syncScaledWrap(wrap);
+      });
+    } else {
+      syncAllScaledIframes();
+    }
+  }
+
+  function syncInteractToggleUI(btn, iframeEl, unlocked) {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(unlocked));
+    btn.className = unlocked
+      ? 'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#0E7490] bg-[#0E7490] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white transition hover:bg-charcoal'
+      : 'inline-flex shrink-0 items-center gap-1.5 rounded-full border hairline bg-surfaceWhite px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink transition hover:border-[#0E7490] hover:text-[#0E7490]';
+    btn.innerHTML = unlocked ? '<span>Lock Scroll</span>' : '<span>Enable Live Interaction</span>';
+
+    if (iframeEl) {
+      iframeEl.classList.toggle('pointer-events-auto', unlocked);
+      iframeEl.classList.toggle('pointer-events-none', !unlocked);
+    }
+  }
+
+  /** Builds a scaled 1280px iframe viewport layered cleanly over a fallback card or screenshot. */
+  function renderScaledIframeViewport(hostEl, { iframeId, targetUrl, title, fallbackImgUrl, fallbackTitle, fallbackSubtitle, ctaLabel }) {
+    if (!hostEl) return;
+    const url = targetUrl || 'https://zerva-ai.pages.dev';
+    const fallbackBg = fallbackImgUrl
+      ? `
+        <img src="${escHtml(fallbackImgUrl)}" alt="${escHtml(title || 'Zerva AI')}" class="h-full w-full object-cover object-top" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 right-3 z-20">
+          <a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-surfaceWhite/95 px-3 py-1.5 font-display text-xs font-semibold text-[#0E7490] shadow-md transition hover:bg-[#0E7490] hover:text-white">
+            <span>${escHtml(ctaLabel || 'Launch zerva-ai.pages.dev')} ↗</span>
+          </a>
+        </div>
+      `
+      : `
+        <div class="flex h-full w-full flex-col items-center justify-center bg-[#F7F4EC] p-6 text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3 py-1 font-mono text-[10.5px] font-semibold text-[#0E7490]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#0E7490]"></span>
+            ${escHtml(fallbackTitle || 'Zerva AI Live Preview')}
+          </span>
+          <p class="mt-2.5 max-w-sm text-xs leading-relaxed text-inkMuted sm:text-sm">${escHtml(fallbackSubtitle || url)}</p>
+          <a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer"
+            class="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0E7490] px-4 py-2 font-display text-xs font-semibold text-white transition hover:bg-charcoal">
+            <span>${escHtml(ctaLabel || 'Launch zerva-ai.pages.dev')} ↗</span>
+          </a>
+        </div>
+      `;
+
+    hostEl.innerHTML = `
+      <div data-scaled-frame-wrap class="relative w-full overflow-hidden bg-[#F7F4EC]" style="aspect-ratio: 16 / 10;">
+        <div class="absolute inset-0 z-0">
+          ${fallbackBg}
+        </div>
+        <iframe id="${escHtml(iframeId)}" data-scaled-iframe src="${escHtml(url)}" title="${escHtml(title || 'Zerva AI Preview')}"
+          loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+          class="pointer-events-none absolute top-0 left-0 z-10 border-0 bg-transparent"
+          style="width: ${DESKTOP_PREVIEW_W}px; height: ${DESKTOP_PREVIEW_H}px; transform-origin: top left; transform: scale(0.45);"></iframe>
+      </div>
+    `;
+    observeScaledFrames();
+  }
+
+  function renderHeroProductFrame(cfg) {
+    const hp = cfg.heroPreview || {};
+    const liveUrl = hp.targetUrl || cfg.liveUrl || 'https://zerva-ai.pages.dev';
+    const urlPill = document.getElementById('wnHeroUrlPill');
+    const statusText = document.getElementById('wnHeroStatusText');
+    const frameBody = document.getElementById('wnHeroFrameBody');
+    const interactBtn = document.getElementById('wnHeroInteractBtn');
+
+    if (urlPill) {
+      urlPill.textContent = hp.urlLabel || 'zerva-ai.pages.dev';
+      urlPill.href = liveUrl;
+    }
+    if (statusText) statusText.textContent = hp.statusText || 'LIVE';
+
+    renderScaledIframeViewport(frameBody, {
+      iframeId: 'wnHeroIframe',
+      targetUrl: liveUrl,
+      title: `${cfg.projectName || 'Zerva AI'} Live Desktop Preview`,
+      fallbackImgUrl: hp.screenshotUrl || '',
+      fallbackTitle: hp.fallbackTitle || 'Zerva AI Web Workspace',
+      fallbackSubtitle: hp.fallbackSubtitle || 'Streaming live view from zerva-ai.pages.dev',
+      ctaLabel: 'Launch zerva-ai.pages.dev'
+    });
+
+    if (interactBtn && !interactBtn.dataset.bound) {
+      interactBtn.dataset.bound = 'true';
+      interactBtn.addEventListener('click', () => {
+        const nextUnlocked = interactBtn.getAttribute('aria-pressed') !== 'true';
+        syncInteractToggleUI(interactBtn, document.getElementById('wnHeroIframe'), nextUnlocked);
+      });
+    }
+    syncInteractToggleUI(interactBtn, document.getElementById('wnHeroIframe'), false);
+  }
+
+  function renderWhatsNewWorkflowStep(stepIdx) {
+    const cfg = window.ZERVA_CONTENT;
+    const steps = cfg && (cfg.workflowSteps || cfg.workflowPreview);
+    if (!cfg || !Array.isArray(steps) || !steps.length) return;
+    activeWnStep = ((stepIdx % steps.length) + steps.length) % steps.length;
+    const step = steps[activeWnStep];
+
+    const tabsEl = document.getElementById('wnWorkflowTabs');
+    if (tabsEl) {
+      tabsEl.innerHTML = steps.map((s, i) => {
+        const isSel = i === activeWnStep;
+        const stepIdxLabel = s.index || s.stepNumber || String(i + 1).padStart(2, '0');
+        const stepTitle = s.title || s.label || '';
+        return `
+          <button type="button" role="tab" aria-selected="${isSel}" data-wn-step="${i}"
+            class="wn-step-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-xl border p-4 text-left transition ${isSel
+              ? 'border-[#0E7490] border-l-4 bg-surfaceWhite shadow-md'
+              : 'hairline bg-surfaceWhite/75 hover:border-[#0E7490]/50 hover:bg-surfaceWhite'}">
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${isSel
+              ? 'bg-[#0E7490] text-white'
+              : 'bg-sageMain text-[#0E7490]'}">${escHtml(stepIdxLabel)}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-display text-sm font-bold text-ink">${escHtml(stepTitle)}</span>
+              <span class="mt-1 line-clamp-2 block text-xs leading-relaxed text-inkMuted">${escHtml(s.summary)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('.wn-step-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderWhatsNewWorkflowStep(Number(btn.dataset.wnStep));
+        });
+      });
+    }
+
+    const stepNum = step.index || step.stepNumber || String(activeWnStep + 1).padStart(2, '0');
+    const stepTitle = step.title || step.label || '';
+    const hasStepUrl = Boolean(step.targetUrl);
+    const stepUrl = step.targetUrl || step.ctaUrl || cfg.liveUrl || 'https://zerva-ai.pages.dev';
+    const imgUrl = step.screenshotUrl || (hasStepUrl ? cfg.defaultScreenshotUrl : '') || '';
+    const isEditorialOverview = !hasStepUrl && !imgUrl;
+
+    const stepPillEl = document.getElementById('wnPreviewStepPill');
+    const headerEl = document.getElementById('wnPreviewHeader');
+    const openLinkEl = document.getElementById('wnPreviewOpenLink');
+    const captionBarEl = document.getElementById('wnWorkflowCaptionBar');
+    const badgeEl = document.getElementById('wnPreviewBadge');
+    const targetTextEl = document.getElementById('wnPreviewTargetText');
+    const summaryEl = document.getElementById('wnPreviewSummary');
+    const frameHostEl = document.getElementById('wnWorkflowFrameBody');
+    const interactBtn = document.getElementById('wnWorkflowInteractBtn');
+    const animBodyEl = document.getElementById('wnWorkflowPreviewBody');
+
+    if (stepPillEl) stepPillEl.textContent = stepNum;
+    if (headerEl) headerEl.textContent = stepTitle;
+
+    if (frameHostEl) {
+      if (isEditorialOverview) {
+        if (interactBtn) interactBtn.classList.add('hidden');
+        if (openLinkEl) openLinkEl.classList.add('hidden');
+        if (captionBarEl) captionBarEl.classList.add('hidden');
+
+        const highlights = Array.isArray(step.highlights) ? step.highlights : [];
+        frameHostEl.innerHTML = `
+          <div class="bg-surfaceWhite p-5 sm:p-7">
+            <span class="inline-block rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0E7490]">
+              ${escHtml(step.badge || `${stepNum} · OVERVIEW`)}
+            </span>
+            <h4 class="mt-3 font-serif text-2xl font-bold text-ink sm:text-[1.65rem]">
+              ${escHtml(stepTitle)}
+            </h4>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkMuted">
+              ${escHtml(step.summary || '')}
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              ${highlights.map((item, idx) => `
+                <div class="flex min-w-0 flex-col justify-between rounded-xl border hairline bg-sageMain/75 p-4">
+                  <div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0E7490]">
+                      ${String(idx + 1).padStart(2, '0')} · ${escHtml(item.label || 'Capability')}
+                    </span>
+                    <p class="mt-1 font-display text-sm font-bold text-ink">${escHtml(item.title)}</p>
+                    <p class="mt-1 text-xs leading-relaxed text-inkMuted">${escHtml(item.detail)}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-5">
+              <span class="font-mono text-[11px] text-inkMuted">Full live workspace previewed above in the Hero showcase</span>
+              <a href="${escHtml(stepUrl)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0E7490] px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-charcoal sm:w-auto md:min-h-0">
+                <span>${escHtml(step.ctaLabel || 'Open Zerva AI')}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        `;
+      } else {
+        if (openLinkEl) {
+          openLinkEl.classList.remove('hidden');
+          openLinkEl.href = stepUrl;
+        }
+        if (captionBarEl) captionBarEl.classList.remove('hidden');
+        if (badgeEl) badgeEl.textContent = step.badge || '';
+        if (targetTextEl) targetTextEl.textContent = imgUrl ? 'Local Screenshot Capture' : stepUrl.replace(/^https?:\/\//, '');
+        if (summaryEl) summaryEl.textContent = step.summary || '';
+
+        if (imgUrl) {
+          if (interactBtn) interactBtn.classList.add('hidden');
+          frameHostEl.innerHTML = `
+            <div class="relative w-full overflow-hidden bg-[#F7F4EC]" style="aspect-ratio: 16 / 10;">
+              <img src="${escHtml(imgUrl)}" alt="${escHtml(cfg.projectName || 'Zerva AI')} — ${escHtml(stepTitle)}"
+                class="h-full w-full object-cover object-top" />
+            </div>
+          `;
+        } else {
+          if (interactBtn) interactBtn.classList.remove('hidden');
+          renderScaledIframeViewport(frameHostEl, {
+            iframeId: 'wnWorkflowIframe',
+            targetUrl: stepUrl,
+            title: `${cfg.projectName || 'Zerva AI'} — ${stepTitle}`,
+            fallbackImgUrl: '',
+            fallbackTitle: `${step.badge || 'Section'} · Live Frame`,
+            fallbackSubtitle: `Loading ${stepUrl}`,
+            ctaLabel: 'Open Section in Zerva AI'
+          });
+
+          if (interactBtn && !interactBtn.dataset.bound) {
+            interactBtn.dataset.bound = 'true';
+            interactBtn.addEventListener('click', () => {
+              const nextUnlocked = interactBtn.getAttribute('aria-pressed') !== 'true';
+              syncInteractToggleUI(interactBtn, document.getElementById('wnWorkflowIframe'), nextUnlocked);
+            });
+          }
+          syncInteractToggleUI(interactBtn, document.getElementById('wnWorkflowIframe'), false);
+        }
+      }
+    }
+
+    if (animBodyEl) {
+      animBodyEl.classList.remove('prod-screen-enter');
+      void animBodyEl.offsetWidth;
+      animBodyEl.classList.add('prod-screen-enter');
+    }
+  }
+
+  function renderWhatsNew() {
+    const cfg = window.ZERVA_CONTENT;
+    if (!cfg) return;
+
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el && value != null) el.textContent = value;
+    };
+
+    setText('wnHeroEyebrow', cfg.eyebrow);
+    const badgeEl = document.getElementById('wnStatusBadge');
+    if (badgeEl && cfg.statusBadge) {
+      badgeEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-[#0E7490]"></span><span>${escHtml(cfg.statusBadge)}</span>`;
+    }
+
+    const headlineEl = document.getElementById('wnHeadline');
+    if (headlineEl) {
+      headlineEl.innerHTML = `${escHtml(cfg.headlinePrefix)}<span class="whitespace-nowrap"><span class="text-[#0E7490]">${escHtml(cfg.headlineHighlight)}</span>${escHtml(cfg.headlineSuffix)}</span>`;
+    }
+
+    setText('wnSubcopy', cfg.subcopy);
+    setText('wnPrimaryCtaLabel', cfg.primaryCtaLabel);
+    setText('wnSecondaryCtaLabel', cfg.secondaryCtaLabel);
+
+    const primaryCta = document.getElementById('wnPrimaryCta');
+    if (primaryCta && cfg.liveUrl) primaryCta.href = cfg.liveUrl;
+
+    renderHeroProductFrame(cfg);
+
+    // Capabilities Grid
+    setText('wnCapabilitiesEyebrow', cfg.capabilitiesEyebrow);
+    setText('wnCapabilitiesTitle', cfg.capabilitiesTitle);
+    setText('wnCapabilitiesIntro', cfg.capabilitiesIntro);
+
+    const capGrid = document.getElementById('wnCapabilitiesGrid');
+    if (capGrid && Array.isArray(cfg.capabilities)) {
+      capGrid.innerHTML = cfg.capabilities.map(cap => `
+        <article class="flex min-w-0 flex-col justify-between rounded-2xl border hairline border-t-[3px] border-t-[#0E7490] bg-surfaceWhite p-6 card-soft card-soft-hover">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0E7490]">${escHtml(cap.index)}</span>
+              <span class="rounded-full border hairline bg-sageMain px-2.5 py-0.5 font-mono text-[10px] font-medium text-inkMuted">${escHtml(cap.tag)}</span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-bold text-ink sm:text-2xl">${escHtml(cap.title)}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-inkMuted">${escHtml(cap.description)}</p>
+          </div>
+          <div class="mt-5 border-t hairline pt-3.5 font-mono text-xs font-semibold text-[#0E7490]">
+            ${escHtml(cap.highlightMetric)}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Workflow / Section-by-Section Spotlight
+    setText('wnWorkflowEyebrow', cfg.workflowEyebrow);
+    setText('wnWorkflowTitle', cfg.workflowTitle);
+    setText('wnWorkflowSubtitle', cfg.workflowSubtitle);
+    setText('wnWorkflowBadge', cfg.workflowBadge);
+    renderWhatsNewWorkflowStep(activeWnStep);
+
+    // Continuity Comparison (2012 -> Today)
+    setText('wnContinuityEyebrow', cfg.continuityEyebrow);
+    setText('wnContinuityTitle', cfg.continuityTitle);
+    setText('wnContinuityIntro', cfg.continuityIntro);
+
+    const contEl = document.getElementById('wnContinuityCards');
+    const comp = cfg.continuityComparison;
+    if (contEl && comp) {
+      contEl.innerHTML = `
+        <div class="flex min-w-0 flex-col justify-between rounded-2xl border hairline border-t-[3px] border-t-charcoal bg-sageAlt/60 p-6 card-soft">
+          <div>
+            <span class="rounded-full border hairline bg-surfaceWhite px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-inkMuted">2012–2015 Archive</span>
+            <h3 class="mt-3 font-serif text-2xl font-bold text-ink">${escHtml(comp.legacyTitle)}</h3>
+            <p class="mt-1 text-xs font-semibold text-[#0E7490]">${escHtml(comp.legacySubtitle)}</p>
+            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-inkMuted">
+              ${(comp.legacyPoints || []).map(pt => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-charcoal"></span>
+                  <span>${escHtml(pt)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex min-w-0 flex-col justify-between rounded-2xl border border-[#B9E2EC] border-t-[3px] border-t-[#0E7490] bg-surfaceWhite p-6 card-soft">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0E7490]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#0E7490]"></span>
+              Today
+            </span>
+            <h3 class="mt-3 font-serif text-2xl font-bold text-ink">${escHtml(comp.currentTitle)}</h3>
+            <p class="mt-1 text-xs font-semibold text-[#0E7490]">${escHtml(comp.currentSubtitle)}</p>
+            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink">
+              ${(comp.currentPoints || []).map(pt => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E7490]"></span>
+                  <span>${escHtml(pt)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // Closing Strip
+    setText('wnClosingEyebrow', cfg.closingEyebrow);
+    setText('wnClosingTitle', cfg.closingTitle);
+    setText('wnClosingCopy', cfg.closingCopy);
+    setText('wnClosingPrimaryLabel', cfg.closingPrimaryCta);
+    setText('wnClosingSecondaryLabel', cfg.closingSecondaryCta);
+
+    const closingPrimary = document.getElementById('wnClosingPrimaryBtn');
+    if (closingPrimary && cfg.liveUrl) closingPrimary.href = cfg.liveUrl;
+  }
+
   // ---- BOOTSTRAP ----
   document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) lucide.createIcons();
@@ -1825,8 +2247,8 @@
       });
     });
 
-    document.getElementById('headerBookMediaBtn').addEventListener('click', () => navigateToSection('contact', 'contact'));
-    document.getElementById('heroAdCartBtn').addEventListener('click', () => navigateToSection('adcart', 'ad-cart'));
+    document.getElementById('headerBookMediaBtn').addEventListener('click', () => navigateToSection('partners', 'campaigns'));
+    document.getElementById('heroAdCartBtn').addEventListener('click', () => navigateToSection('partners', 'campaigns'));
     document.getElementById('mwcMetricCardBtn').addEventListener('click', () => navigateToSection('mwc', 'mwc'));
     const iamaiBtn = document.getElementById('iamaiMetricCardBtn');
     if (iamaiBtn) iamaiBtn.addEventListener('click', () => navigateToSection('media', 'press'));
@@ -1843,8 +2265,14 @@
       });
     }
 
-    // External Demo Quick Trigger (outside non-touch LCD screen)
-    document.getElementById('heroQuickRunBtn').addEventListener('click', () => { stopAdMedia(); syncSimBrand(); showScreen('screenConsent'); });
+    // External Demo Quick Trigger (scrolls to Nokia S40 Exhibit & opens opt-in screen)
+    document.getElementById('heroQuickRunBtn').addEventListener('click', () => {
+      const exhibitEl = document.getElementById('s40Exhibit');
+      if (exhibitEl) exhibitEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      stopAdMedia();
+      syncSimBrand();
+      showScreen('screenConsent');
+    });
 
     // Physical Feature-Phone Keypad Controls (Non-Touch LCD operated strictly via Hardware Buttons)
     const hwLeft = document.getElementById('hwLeftSoftBtn');
@@ -1918,17 +2346,20 @@
       });
     });
 
-    // Home Highlight Slide Action
-    document.getElementById('slideActionBtn').addEventListener('click', () => {
-      const s = HOME_BANNERS[slideIdx];
-      if (s.actionLane) {
-        renderLane(s.actionLane);
-        navigateToSection('products', 'touchpoints');
-      } else if (s.actionPage) {
-        const mapId = { media: 'press', partners: 'campaigns' };
-        navigateToSection(s.actionPage, mapId[s.actionPage] || 'stage');
-      }
-    });
+    // Home Highlight Slide Action (guarded if legacy banner slot absent)
+    const slideBtn = document.getElementById('slideActionBtn');
+    if (slideBtn) {
+      slideBtn.addEventListener('click', () => {
+        const s = HOME_BANNERS[slideIdx];
+        if (s.actionLane) {
+          renderLane(s.actionLane);
+          navigateToSection('products', 'touchpoints');
+        } else if (s.actionPage) {
+          const mapId = { media: 'press', partners: 'campaigns' };
+          navigateToSection(s.actionPage, mapId[s.actionPage] || 'stage');
+        }
+      });
+    }
 
     // Explainer Video Modal
     document.getElementById('openExplainerModalBtn').addEventListener('click', openExplainerModal);
@@ -1976,29 +2407,29 @@
       const areaSelect = document.getElementById('fArea');
       if (areaSelect) {
         const matchOpt = Array.from(areaSelect.options).find(
-          o => o.value === 'Ad Cart Media Spec' || o.text.includes('M-AdCall Ad Cart')
+          o => o.value === 'Ad & Reward Architecture Spec' || o.text.includes('Architecture')
         );
-        areaSelect.value = matchOpt ? matchOpt.value : 'Ad Cart Media Spec';
+        areaSelect.value = matchOpt ? matchOpt.value : areaSelect.options[0].value;
       }
 
       document.getElementById('fBrief').value =
-        'Buying Model: ' + MODEL_NAMES[activeModel] +
-        '\nSelected Inventory (' + p.length + '): ' + (p.join(', ') || 'Custom Selection') +
-        '\nBundled Intelligence (' + a.length + '): ' + (a.join(', ') || 'Standard Delivery');
+        'Settlement Model: ' + MODEL_NAMES[activeModel] +
+        '\nTouchpoints Modeled (' + p.length + '): ' + (p.join(', ') || 'Custom Selection') +
+        '\nTelemetry & Benchmarks (' + a.length + '): ' + (a.join(', ') || 'Standard Delivery');
 
       if (btn) {
         btn.className = 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-limePulse px-4 py-3 font-display text-sm font-semibold text-ink transition';
-        btn.innerHTML = '<span>Spec transferred ✓</span>';
+        btn.innerHTML = '<span>Architecture spec loaded ✓</span>';
         if (ticketConfirmTimer) clearTimeout(ticketConfirmTimer);
         ticketConfirmTimer = setTimeout(() => {
           btn.className = 'mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-tangerine px-4 py-3 font-display text-sm font-semibold text-ink transition hover:bg-limePulse';
-          btn.innerHTML = '<span>Transfer Spec to Inquiry Form</span><i data-lucide="arrow-down-right" class="h-4 w-4 shrink-0"></i>';
+          btn.innerHTML = '<span>Inspect Spec in Licensing Desk</span><i data-lucide="arrow-down-right" class="h-4 w-4 shrink-0"></i>';
           if (window.lucide) lucide.createIcons();
         }, 2200);
       }
 
       navigateToSection('contact', 'contact');
-      notify('Spec transferred ✓', 'Your Ad Cart configuration is ready in the Contact inquiry form.');
+      notify('Architecture Spec Loaded ✓', 'Your Ad & Reward Architecture configuration is ready in the Licensing & Contact form.');
     });
 
     // Delegated Dossier triggers (works across dynamic Product lane pills & Spotlight buttons)
@@ -2105,8 +2536,6 @@
     syncSimBrand();
     syncNetUI();
     showScreen('screenDial');
-    renderSlide(0);
-    slideInterval = setInterval(() => renderSlide(slideIdx + 1), 6500);
     renderLane('precall');
     syncAdCart();
     renderPartners();
@@ -2114,13 +2543,38 @@
     renderPeople();
     renderPress();
     renderOffice('indore');
+    renderWhatsNew();
 
-    const initialHash = (window.location.hash || '').replace('#', '').toLowerCase();
-    switchPage(VALID_PAGES.has(initialHash) ? initialHash : 'home', { skipScroll: true });
+    // What's New CTAs
+    const wnSecCta = document.getElementById('wnSecondaryCta');
+    if (wnSecCta) {
+      wnSecCta.addEventListener('click', () => {
+        const wfEl = document.getElementById('wnWorkflow');
+        if (wfEl) wfEl.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+    const wnContactBtn = document.getElementById('wnClosingContactBtn');
+    if (wnContactBtn) {
+      wnContactBtn.addEventListener('click', () => {
+        document.getElementById('thankYouPanel')?.classList.add('hidden');
+        document.getElementById('inquiryForm')?.classList.remove('hidden');
+        const areaSelect = document.getElementById('fArea');
+        if (areaSelect) {
+          const zOpt = Array.from(areaSelect.options).find(o => o.value.includes('Zerva'));
+          if (zOpt) areaSelect.value = zOpt.value;
+        }
+        navigateToSection('contact', 'contact');
+        notify('Zerva AI Desk', 'Inquiry form set to Chapter II — Zerva AI Collaborations.');
+      });
+    }
+
+    const initialHash = normalizeRouteKey(window.location.hash);
+    const initialPath = normalizeRouteKey(window.location.pathname);
+    switchPage(initialHash || initialPath || 'home', { skipScroll: true });
 
     window.addEventListener('hashchange', () => {
-      const next = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (VALID_PAGES.has(next) && next !== currentPage) {
+      const next = normalizeRouteKey(window.location.hash);
+      if (next && next !== currentPage) {
         switchPage(next);
       }
     });

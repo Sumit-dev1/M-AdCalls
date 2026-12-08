@@ -109,7 +109,7 @@ window.M_ADCALL_DATA = {
 
   EXPLAINER_VIDEO: {
     title: 'Get mobile. Get ahead.',
-    subtitle: 'Simple. Easy to use. This video says it all.',
+    subtitle: 'Original 2014–2015 platform film demonstrating opt-in pre-call HD video delivery, subscriber profiling, and instant rewards.',
     embedUrl: 'https://www.youtube.com/embed/aqWhvwUXo1k?wmode=transparent',
     watchUrl: 'https://www.youtube.com/watch?v=aqWhvwUXo1k',
     pillars: [
@@ -121,7 +121,7 @@ window.M_ADCALL_DATA = {
   },
 
   PRODUCTS_OVERVIEW: {
-    eyebrow: 'Business Model, Products & Technology',
+    eyebrow: 'System Architecture, Touchpoints & Engineering',
     headline: 'Permission-based mobile video engineered even for congested 2G networks.',
     copy: 'm-AdCall operates an opt-in mobile video advertising model designed to subsidize mobile services through sponsored commercials. Its technology runs across smartphones and low-end feature phones (Android, Symbian, BlackBerry, and Java devices), engineered to play full-screen HD video ads smoothly even on congested 2G networks.',
     devices: ['Android', 'Symbian', 'BlackBerry', 'Java Feature Phones'],
@@ -195,12 +195,12 @@ window.M_ADCALL_DATA = {
     },
     inapp: {
       tag: 'App & Hub Ecosystem · 4-Step Flow',
-      title: 'm-AdCall App, MAd-InApp & Ad Cart',
+      title: 'm-AdCall App, MAd-InApp & Architecture',
       desc: 'Standalone mobile application (co-branded as GET on Tata DoCoMo and MAD on Micromax), in-app ad inventory (MAd-InApp), and reward redemption hub for consumers to track and redeem earned benefits.',
       bullets: [
         'Standalone mobile consumer hub to track wallet balance and redeem earned talktime, VAS & gifts',
         'MAd-InApp inventory natively integrated inside partner experiences (e.g., Tata DoCoMo GET & Micromax)',
-        'Paired with m-AdCall Ad Cart for simple brand media buying across CPV, CPVV, CPC & Rewards'
+        'Paired with Ad & Reward Architecture modeling CPV, CPVV, CPC & Rewards settlement'
       ],
       appBadges: [
         { name: 'GET (Tata DoCoMo)', icon: 'assets/logos/get-app.png' },
@@ -211,12 +211,12 @@ window.M_ADCALL_DATA = {
         { label: 'MWC 2015 Exhibition', cid: 'mwc' },
         { label: 'Goibibo App Drive', cid: 'goibibo' }
       ],
-      flowTitle: 'm-AdCall App & Ad Cart — 4-Step Ecosystem',
+      flowTitle: 'm-AdCall App & Architecture — 4-Step Ecosystem',
       stepItems: [
         { title: 'Daily Rewards Hub (m-AdCall App)', detail: 'Dashboard displays wallet balance, daily ad cap progress (2 / 5 today), and featured brand video cards.' },
         { title: 'Native In-App Placement (MAd-InApp)', detail: 'Partner apps seamlessly embed sponsored video cards directly inside their content feeds.' },
         { title: 'Instant Redemption Catalog', detail: 'Users redeem accumulated balance for Free Talktime, Discount Coupons, Brand Gifts & Free Trials.' },
-        { title: 'Brand Analytics & Ad Cart', detail: 'Advertisers buy via CPV / CPVV / CPC models and monitor recall, impressions, geo & age splits.' }
+        { title: 'Architecture Analytics & Outcomes', detail: 'Historical campaigns structured via CPV / CPVV / CPC models with verified recall, impressions, geo & age splits.' }
       ]
     }
   },
