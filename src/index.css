@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #FAF8F4;
+  color: #0C1A24;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline {
+  border-color: #DDD7CA;
+}
+
+.card-soft {
+  box-shadow: 0 1px 2px rgba(20, 34, 43, 0.04), 0 8px 24px -10px rgba(20, 34, 43, 0.09);
+}
+
+.card-soft-hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-soft-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 34, 43, 0.07), 0 16px 30px -10px rgba(20, 34, 43, 0.14);
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.scan-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: scanSweep 2.2s linear infinite;
+}
+
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-sky-wash {
+  background-color: #FAF8F4;
+  background-image: radial-gradient(circle at 84% 12%, rgba(245, 158, 11, 0.10), transparent 42%),
+    radial-gradient(circle at 14% 85%, rgba(14, 116, 144, 0.09), transparent 40%);
+}
+
+.studio-dark-wash {
+  background-color: #14222B;
+  background-image: radial-gradient(circle at 86% 16%, rgba(14, 116, 144, 0.26), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.10), transparent 36%);
+}
+
+.cyan-glow-btn {
+  box-shadow: 0 2px 6px rgba(14, 116, 144, 0.18), 0 8px 18px -6px rgba(14, 116, 144, 0.28);
+}
+
+.cyan-glow-btn:hover {
+  box-shadow: 0 4px 10px rgba(14, 116, 144, 0.24), 0 12px 22px -6px rgba(14, 116, 144, 0.34);
+}
+
+/* 2003-2006 Candybar Feature Phone Hardware Tokens */
+.nokia-chassis {
+  background: linear-gradient(155deg, #2d333c 0%, #1f242b 52%, #15191f 100%);
+  box-shadow:
+    0 26px 48px -14px rgba(12, 26, 36, 0.55),
+    0 8px 18px -6px rgba(12, 26, 36, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65);
+}
+
+.nokia-chrome-bezel {
+  background: linear-gradient(180deg, #9ba4b2 0%, #545d6b 45%, #7f8998 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.nokia-lcd-scanlines {
+  background-image: repeating-linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px);
+}
+
+.segmented-fill {
+  background-image: repeating-linear-gradient(90deg,
+      #5EDBB1 0px,
+      #5EDBB1 5px,
+      #0a151c 5px,
+      #0a151c 7px);
+}
+
+.nokia-dome-key {
+  background: linear-gradient(180deg, #323944 0%, #21262e 100%);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(190, 224, 255, 0.16);
+}
+
+.nokia-dome-key:hover {
+  background: linear-gradient(180deg, #3d4654 0%, #272d37 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 0 8px rgba(111, 200, 218, 0.22),
+    inset 0 1px 0 rgba(190, 224, 255, 0.28);
+}
+
+.nokia-dpad-ring {
+  background: linear-gradient(155deg, #aeb6c2 0%, #596370 50%, #86909e 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes prodScreenEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.prod-screen-enter {
+  animation: prodScreenEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
