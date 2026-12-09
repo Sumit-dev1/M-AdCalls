@@ -58,53 +58,51 @@ export function FloatingActionDock({ onPlayDemo, onNavigate }: FloatingActionDoc
   return (
     <nav
       aria-label="Quick Action Dock"
-      style={{ bottom: 'max(1.25rem, calc(env(safe-area-inset-bottom) + 0.5rem))' }}
-      className={`fixed bottom-5 left-1/2 z-40 max-w-[94vw] -translate-x-1/2 transition-all duration-300 ${
+      style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+      className={`fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-0.5 rounded-full border border-stone-200 bg-white/95 px-1.5 py-1.5 shadow-lg backdrop-blur-md transition-all duration-300 sm:gap-1.5 sm:px-2 ${
         isVisible ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
-      <div className="flex items-center gap-1 rounded-full border border-stone-200 bg-white/90 px-2 py-1.5 shadow-lg backdrop-blur-xl sm:gap-1.5">
-        {/* Primary Deep Editorial Teal Pill: Build with Zerva */}
-        <a
-          href="https://zerva-ai.pages.dev"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[36px] shrink-0 items-center justify-center rounded-full bg-[#126B72] px-2.5 py-1.5 font-display text-[11px] font-bold text-white transition hover:bg-[#0D555B] sm:px-3.5 sm:text-xs"
-        >
-          <span className="sm:hidden">⚡ Zerva</span>
-          <span className="hidden sm:inline">⚡ Build with Zerva</span>
-        </a>
+      {/* Primary Deep Editorial Teal Pill: Build with Zerva */}
+      <a
+        href="https://zerva-ai.pages.dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#126B72] px-2 py-1.5 font-display text-[10.5px] font-bold text-white transition hover:bg-[#0D555B] sm:px-3.5 sm:text-xs"
+      >
+        <span className="sm:hidden">⚡ Zerva</span>
+        <span className="hidden sm:inline">⚡ Build with Zerva</span>
+      </a>
 
-        {/* Play 2G Demo */}
-        <button
-          type="button"
-          onClick={onPlayDemo}
-          className="inline-flex min-h-[36px] shrink-0 items-center justify-center rounded-full px-2.5 py-1.5 font-display text-[11px] font-semibold text-[#111A1D] transition hover:bg-[#F7F6F2] hover:text-[#126B72] sm:px-3 sm:text-xs"
-        >
-          <span className="sm:hidden">📱 Demo</span>
-          <span className="hidden sm:inline">📱 Play 2G Demo</span>
-        </button>
+      {/* Play 2G Demo */}
+      <button
+        type="button"
+        onClick={onPlayDemo}
+        className="inline-flex min-h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2 py-1.5 font-display text-[10.5px] font-medium text-[#111A1D] transition hover:bg-[#F7F6F2] hover:text-[#126B72] sm:px-3.5 sm:text-xs"
+      >
+        <span className="sm:hidden">📱 Demo</span>
+        <span className="hidden sm:inline">📱 Play 2G Demo</span>
+      </button>
 
-        {/* 15 Campaigns */}
-        <button
-          type="button"
-          onClick={() => onNavigate('partners')}
-          className="inline-flex min-h-[36px] shrink-0 items-center justify-center rounded-full px-2.5 py-1.5 font-display text-[11px] font-semibold text-[#111A1D] transition hover:bg-[#F7F6F2] hover:text-[#126B72] sm:px-3 sm:text-xs"
-        >
-          <span className="sm:hidden">🏆 Cases</span>
-          <span className="hidden sm:inline">🏆 15 Campaigns</span>
-        </button>
+      {/* 15 Campaigns */}
+      <button
+        type="button"
+        onClick={() => onNavigate('partners')}
+        className="inline-flex min-h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2 py-1.5 font-display text-[10.5px] font-medium text-[#111A1D] transition hover:bg-[#F7F6F2] hover:text-[#126B72] sm:px-3.5 sm:text-xs"
+      >
+        <span className="sm:hidden">🏆 Cases</span>
+        <span className="hidden sm:inline">🏆 15 Campaigns</span>
+      </button>
 
-        {/* Talk to Founders */}
-        <button
-          type="button"
-          onClick={() => onNavigate('contact')}
-          className="inline-flex min-h-[36px] shrink-0 items-center justify-center rounded-full px-2.5 py-1.5 font-display text-[11px] font-semibold text-[#111A1D] transition hover:bg-[#F7F6F2] hover:text-[#126B72] sm:px-3 sm:text-xs"
-        >
-          <span className="sm:hidden">💬 Founders</span>
-          <span className="hidden sm:inline">💬 Talk to Founders</span>
-        </button>
-      </div>
+      {/* Talk to Founders */}
+      <button
+        type="button"
+        onClick={() => onNavigate('contact')}
+        className="inline-flex min-h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2 py-1.5 font-display text-[10.5px] font-medium text-[#111A1D] transition hover:bg-[#F7F6F2] hover:text-[#126B72] sm:px-3.5 sm:text-xs"
+      >
+        <span className="sm:hidden">💬 Founders</span>
+        <span className="hidden sm:inline">💬 Talk to Founders</span>
+      </button>
     </nav>
   );
 }

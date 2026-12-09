@@ -12,6 +12,7 @@ interface NokiaSimulatorProps {
   onContactZerva?: () => void;
   onNotify: (title: string, msg: string) => void;
   darkTheme?: boolean;
+  embedded?: boolean;
 }
 
 const PRECALL_STEPS = [
@@ -46,6 +47,7 @@ export function NokiaSimulator({
   onContactZerva,
   onNotify,
   darkTheme = false,
+  embedded = false,
 }: NokiaSimulatorProps) {
   const [activeBrand, setActiveBrand] = useState<SimBrandKey>('rexton');
   const [poorNet, setPoorNet] = useState(false);
@@ -392,9 +394,13 @@ export function NokiaSimulator({
   return (
     <div
       id="s40Exhibit"
-      className={`grid gap-8 border-b py-7 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-9 ${
-        darkTheme ? 'border-white/10' : 'border-[#E6E3DC]'
-      }`}
+      className={
+        embedded
+          ? 'grid gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-7'
+          : `grid gap-8 border-b py-7 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-9 ${
+              darkTheme ? 'border-white/10' : 'border-[#E6E3DC]'
+            }`
+      }
     >
       {/* COL 1: ARCHIVED CAMPAIGN SELECTOR & 2G NETWORK SIMULATION */}
       <div className="flex min-w-0 flex-col lg:col-span-6">
@@ -508,35 +514,48 @@ export function NokiaSimulator({
         <div
           className={
             darkTheme
-              ? 'mt-5 rounded-xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur-md'
-              : 'mt-5 rounded-xl border border-[#E6E3DC] bg-white p-4 shadow-xs'
+              ? 'relative z-10 mt-5 rounded-xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur-md'
+              : poorNet
+              ? 'relative z-10 mt-5 rounded-xl border border-[#126B72] bg-[#EAF6F9] p-4 shadow-xs transition-colors'
+              : 'relative z-10 mt-5 rounded-xl border border-[#E6E3DC] bg-white p-4 shadow-xs transition-colors'
           }
         >
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <p className={`text-xs font-medium ${darkTheme ? 'text-white/60' : 'text-[#526066]'}`}>
                   Network Simulation
                 </p>
                 <span
                   className={`rounded px-1.5 py-0.5 font-mono text-[9.5px] font-semibold ${
-                    darkTheme ? 'bg-[#00F5D4]/15 text-[#00F5D4]' : 'bg-[#F7F6F2] text-[#126B72]'
+                    darkTheme
+                      ? 'bg-[#00F5D4]/15 text-[#00F5D4]'
+                      : poorNet
+                      ? 'bg-[#126B72] text-white'
+                      : 'bg-[#F7F6F2] text-[#126B72]'
                   }`}
                 >
-                  Symbian · Java · S40
+                  {poorNet ? '2G EDGE ACTIVE' : 'Symbian · Java · S40'}
                 </span>
               </div>
-              <p className={`mt-0.5 font-display text-sm font-semibold ${darkTheme ? 'text-white' : 'text-[#111A1D]'}`}>
+              <p
+                className={`mt-0.5 font-display text-sm font-semibold ${
+                  darkTheme ? 'text-white' : poorNet ? 'text-[#126B72]' : 'text-[#111A1D]'
+                }`}
+              >
                 {poorNet ? '2G Poor Signal — Low Bandwidth Mode' : '4G LTE — Standard Network'}
               </p>
             </div>
             <button
               type="button"
+              aria-pressed={poorNet}
               onClick={() => setPoorNet((prev) => !prev)}
               className={
                 darkTheme
-                  ? 'min-h-[44px] w-full shrink-0 rounded-lg border border-white/20 bg-white/[0.07] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white sm:w-auto md:min-h-0'
-                  : 'min-h-[44px] w-full shrink-0 rounded-lg border border-[#E6E3DC] bg-[#F7F6F2] px-3.5 py-2 text-xs font-semibold text-[#111A1D] transition hover:border-[#126B72] hover:bg-[#126B72] hover:text-white sm:w-auto md:min-h-0'
+                  ? 'relative z-10 min-h-[44px] w-full shrink-0 cursor-pointer touch-manipulation rounded-lg border border-white/20 bg-white/[0.07] px-3.5 py-2 text-xs font-semibold text-white transition active:scale-[0.98] hover:border-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white sm:w-auto md:min-h-0'
+                  : poorNet
+                  ? 'relative z-10 min-h-[44px] w-full shrink-0 cursor-pointer touch-manipulation rounded-lg bg-[#126B72] px-3.5 py-2 text-xs font-bold text-white transition active:scale-[0.98] hover:bg-[#0D555B] sm:w-auto md:min-h-0'
+                  : 'relative z-10 min-h-[44px] w-full shrink-0 cursor-pointer touch-manipulation rounded-lg border border-[#E6E3DC] bg-[#F7F6F2] px-3.5 py-2 text-xs font-semibold text-[#111A1D] transition active:scale-[0.98] hover:border-[#126B72] hover:bg-[#126B72] hover:text-white sm:w-auto md:min-h-0'
               }
             >
               {poorNet ? 'Switch to 4G' : 'Switch to 2G'}
