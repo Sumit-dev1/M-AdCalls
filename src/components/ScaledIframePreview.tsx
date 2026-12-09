@@ -11,6 +11,7 @@ interface ScaledIframePreviewProps {
   fallbackSubtitle: string;
   ctaLabel: string;
   interactive: boolean;
+  onLockScroll?: () => void;
 }
 
 export function ScaledIframePreview({
@@ -21,9 +22,15 @@ export function ScaledIframePreview({
   fallbackSubtitle,
   ctaLabel,
   interactive,
+  onLockScroll,
 }: ScaledIframePreviewProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.45);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+
+  useEffect(() => {
+    setIframeLoaded(false);
+  }, [targetUrl]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -44,15 +51,43 @@ export function ScaledIframePreview({
     return () => window.removeEventListener('resize', measure);
   }, [targetUrl]);
 
+  // On mobile / touch viewports (< 768px), automatically release scroll-capture once the preview scrolls out of view.
+  useEffect(() => {
+    if (!interactive || !onLockScroll) return;
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver !== 'function') return;
+
+    const isMobileOrTouch =
+      window.matchMedia('(max-width: 767px)').matches || window.matchMedia('(pointer: coarse)').matches;
+    if (!isMobileOrTouch) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            onLockScroll();
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [interactive, onLockScroll]);
+
   return (
-    <div ref={wrapRef} className="relative w-full overflow-hidden bg-[#F7F4EC]" style={{ aspectRatio: '16 / 10' }}>
+    <div
+      ref={wrapRef}
+      className="relative w-full overflow-hidden bg-[#F7F4EC] touch-pan-y"
+      style={{ aspectRatio: '16 / 10' }}
+    >
       {/* Editorial Fallback / Poster Layer */}
       <div className="absolute inset-0 z-0">
         {fallbackImgUrl ? (
           <>
             <img src={fallbackImgUrl} alt={title} className="h-full w-full object-cover object-top" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent" />
-            <div className="absolute bottom-3 right-3 z-20">
+            <div className={`bottom-3 right-3 ${iframeLoaded ? 'pointer-events-none opacity-0' : 'absolute z-30'}`}>
               <a
                 href={targetUrl}
                 target="_blank"
@@ -74,7 +109,9 @@ export function ScaledIframePreview({
               href={targetUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0E7490] px-4 py-2 font-display text-xs font-semibold text-white transition hover:bg-charcoal"
+              className={`mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0E7490] px-4 py-2 font-display text-xs font-semibold text-white transition hover:bg-charcoal ${
+                iframeLoaded ? 'pointer-events-none' : 'relative z-30'
+              }`}
             >
               <span>{ctaLabel} ↗</span>
             </a>
@@ -88,6 +125,8 @@ export function ScaledIframePreview({
         src={targetUrl}
         title={title}
         loading="lazy"
+        tabIndex={interactive ? 0 : -1}
+        onLoad={() => setIframeLoaded(true)}
         referrerPolicy="no-referrer-when-downgrade"
         className={`absolute top-0 left-0 z-10 border-0 bg-transparent ${
           interactive ? 'pointer-events-auto' : 'pointer-events-none'
@@ -99,6 +138,37 @@ export function ScaledIframePreview({
           transform: `scale(${scale})`,
         }}
       />
+
+      {/* Touch-Scroll Shield: preserves native vertical page swipe across the frame while interaction is locked */}
+      {!interactive && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-20 pointer-events-auto touch-pan-y bg-transparent"
+        />
+      )}
+
+      {/* Mobile-only edge escape rails & quick scroll-release pill while live interaction is active (< 768px) */}
+      {interactive && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-auto absolute inset-y-0 left-0 z-30 w-4 touch-pan-y bg-transparent md:hidden"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-auto absolute inset-y-0 right-0 z-30 w-4 touch-pan-y bg-transparent md:hidden"
+          />
+          {onLockScroll && (
+            <button
+              type="button"
+              onClick={onLockScroll}
+              className="absolute bottom-2.5 right-2.5 z-30 inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/25 bg-charcoal/90 px-3 py-1 font-mono text-[10.5px] font-semibold text-white shadow-md backdrop-blur-xs transition active:scale-95 md:hidden"
+            >
+              <span>Lock Scroll · Resume Page</span>
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 }

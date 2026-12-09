@@ -9,6 +9,13 @@ import {
   Users,
 } from 'lucide-react';
 import { NokiaSimulator } from '../components/NokiaSimulator';
+import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MOBILE_CAROUSEL_TRACK_CLASS,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
 import { EXPLAINER_VIDEO } from '../data/productsData';
 import type { PageKey } from '../data/types';
 
@@ -26,6 +33,8 @@ export function HomeSection({
   onNotify,
 }: HomeSectionProps) {
   const [consentTriggerTick, setConsentTriggerTick] = useState(0);
+  const timelineCarousel = useMobileCarousel<HTMLOListElement>(6);
+  const directoryCarousel = useMobileCarousel<HTMLDivElement>(4);
 
   const handleTryDemo = () => {
     const exhibitEl = document.getElementById('s40Exhibit');
@@ -196,9 +205,13 @@ export function HomeSection({
                   </span>
                 </div>
 
-                <ol className="mt-4 divide-y divide-sageBorder">
-                  <li className="flex items-start gap-3.5 py-2.5">
-                    <span className="mt-0.5 shrink-0 rounded bg-sageMain px-2 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
+                <ol
+                  ref={timelineCarousel.trackRef}
+                  onScroll={timelineCarousel.handleScroll}
+                  className={`mt-4 ${MOBILE_CAROUSEL_TRACK_CLASS} md:block md:space-y-0 md:divide-y md:divide-sageBorder`}
+                >
+                  <li className="flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col gap-2.5 rounded-xl border hairline bg-sageMain/55 p-4 md:w-auto md:max-w-none md:shrink md:flex-row md:items-start md:gap-3.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:py-2.5">
+                    <span className="mt-0.5 w-fit shrink-0 rounded bg-sageMain px-2 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
                       2005–2011
                     </span>
                     <div className="min-w-0">
@@ -209,8 +222,8 @@ export function HomeSection({
                       </p>
                     </div>
                   </li>
-                  <li className="flex items-start gap-3.5 py-2.5">
-                    <span className="mt-0.5 shrink-0 rounded bg-[#E4F4F8] px-2 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
+                  <li className="flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col gap-2.5 rounded-xl border hairline bg-sageMain/55 p-4 md:w-auto md:max-w-none md:shrink md:flex-row md:items-start md:gap-3.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:py-2.5">
+                    <span className="mt-0.5 w-fit shrink-0 rounded bg-[#E4F4F8] px-2 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
                       MAR 2012
                     </span>
                     <div className="min-w-0">
@@ -221,8 +234,8 @@ export function HomeSection({
                       </p>
                     </div>
                   </li>
-                  <li className="flex items-start gap-3.5 py-2.5">
-                    <span className="mt-0.5 shrink-0 rounded bg-[#E2F7EE] px-2 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
+                  <li className="flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col gap-2.5 rounded-xl border hairline bg-sageMain/55 p-4 md:w-auto md:max-w-none md:shrink md:flex-row md:items-start md:gap-3.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:py-2.5">
+                    <span className="mt-0.5 w-fit shrink-0 rounded bg-[#E2F7EE] px-2 py-0.5 font-mono text-[10.5px] font-bold text-cobalt">
                       2012–2014
                     </span>
                     <div className="min-w-0">
@@ -233,8 +246,8 @@ export function HomeSection({
                       </p>
                     </div>
                   </li>
-                  <li className="flex items-start gap-3.5 py-2.5">
-                    <span className="mt-0.5 shrink-0 rounded bg-[#FEF3C7] px-2 py-0.5 font-mono text-[10.5px] font-bold text-ink">
+                  <li className="flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col gap-2.5 rounded-xl border hairline bg-sageMain/55 p-4 md:w-auto md:max-w-none md:shrink md:flex-row md:items-start md:gap-3.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:py-2.5">
+                    <span className="mt-0.5 w-fit shrink-0 rounded bg-[#FEF3C7] px-2 py-0.5 font-mono text-[10.5px] font-bold text-ink">
                       JAN 2015
                     </span>
                     <div className="min-w-0">
@@ -247,8 +260,8 @@ export function HomeSection({
                       </p>
                     </div>
                   </li>
-                  <li className="flex items-start gap-3.5 py-2.5">
-                    <span className="mt-0.5 shrink-0 rounded bg-charcoal px-2 py-0.5 font-mono text-[10.5px] font-bold text-limePulse">
+                  <li className="flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col gap-2.5 rounded-xl border hairline bg-sageMain/55 p-4 md:w-auto md:max-w-none md:shrink md:flex-row md:items-start md:gap-3.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:py-2.5">
+                    <span className="mt-0.5 w-fit shrink-0 rounded bg-charcoal px-2 py-0.5 font-mono text-[10.5px] font-bold text-limePulse">
                       MAR 2015
                     </span>
                     <div className="min-w-0">
@@ -261,8 +274,8 @@ export function HomeSection({
                       </p>
                     </div>
                   </li>
-                  <li className="flex items-start justify-between gap-3 pt-2.5">
-                    <div className="flex min-w-0 items-start gap-3.5">
+                  <li className="flex w-[82vw] max-w-[320px] shrink-0 snap-center flex-col justify-between gap-3 rounded-xl border border-[#B9E2EC] bg-[#F2FAFC] p-4 md:w-auto md:max-w-none md:shrink md:flex-row md:items-start md:justify-between md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pt-2.5">
+                    <div className="flex min-w-0 flex-col items-start gap-2.5 md:flex-row md:gap-3.5">
                       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded border border-[#B9E2EC] bg-[#E4F4F8] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[#0E7490]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#0E7490]" />
                         CURRENT
@@ -277,13 +290,19 @@ export function HomeSection({
                     <button
                       type="button"
                       onClick={() => onNavigate('whats-new')}
-                      className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#0E7490]/30 bg-[#E4F4F8] px-2.5 py-1.5 font-display text-xs font-semibold text-[#0E7490] transition hover:bg-[#0E7490] hover:text-white"
+                      className="mt-0.5 inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-[#0E7490]/30 bg-[#E4F4F8] px-2.5 py-1.5 font-display text-xs font-semibold text-[#0E7490] transition hover:bg-[#0E7490] hover:text-white"
                     >
                       <span>What’s New</span>
                       <ArrowRight className="h-3 w-3" />
                     </button>
                   </li>
                 </ol>
+                <MobileCarouselDots
+                  count={6}
+                  activeIndex={timelineCarousel.activeIndex}
+                  onSelect={timelineCarousel.scrollToIndex}
+                  ariaLabel="Origin timeline milestone dots"
+                />
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-4">
@@ -350,11 +369,15 @@ export function HomeSection({
 
         {/* Bottom 4-Card Platform Directory Strip */}
         <div className="border-t hairline py-10">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            ref={directoryCarousel.trackRef}
+            onScroll={directoryCarousel.handleScroll}
+            className={`${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4`}
+          >
             <button
               type="button"
               onClick={() => onNavigate('products')}
-              className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover"
+              className={`group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
             >
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt">
@@ -375,7 +398,7 @@ export function HomeSection({
             <button
               type="button"
               onClick={() => onNavigate('adcart')}
-              className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover"
+              className={`group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
             >
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt">
@@ -396,7 +419,7 @@ export function HomeSection({
             <button
               type="button"
               onClick={() => onNavigate('partners')}
-              className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover"
+              className={`group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
             >
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt">
@@ -417,7 +440,7 @@ export function HomeSection({
             <button
               type="button"
               onClick={() => onNavigate('about')}
-              className="group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover"
+              className={`group flex min-h-[44px] min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-5 text-left card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
             >
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt">
@@ -435,6 +458,13 @@ export function HomeSection({
               </span>
             </button>
           </div>
+          <MobileCarouselDots
+            count={4}
+            activeIndex={directoryCarousel.activeIndex}
+            onSelect={directoryCarousel.scrollToIndex}
+            itemLabel="card"
+            ariaLabel="Overview directory pagination"
+          />
         </div>
       </div>
     </section>

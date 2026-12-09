@@ -5,14 +5,19 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background-color: #FAF8F4;
   color: #0C1A24;
   font-family: 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
   overflow-x: clip;
+}
+
+.mobile-nav-drawer {
+  max-height: calc(100vh - 4.5rem);
+  max-height: calc(100dvh - 4.5rem);
 }
 
 .tabular-nums {

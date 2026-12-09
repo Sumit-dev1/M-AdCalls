@@ -1,4 +1,10 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
+import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
 import { MWC_DATA } from '../data/companyData';
 
 interface MwcSectionProps {
@@ -6,6 +12,8 @@ interface MwcSectionProps {
 }
 
 export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
+  const mwcContactsCarousel = useMobileCarousel<HTMLDivElement>(MWC_DATA.contacts.length);
+
   return (
     <section
       id="mwc"
@@ -82,51 +90,65 @@ export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
               </div>
             </div>
 
-            <div className="grid flex-1 grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
-              {MWC_DATA.contacts.map((c) => (
-                <div
-                  key={c.name}
-                  className="flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-[#10262b] p-5 transition hover:border-teal-400/35"
-                >
-                  <div>
-                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-teal-400">
-                      {c.deskLabel}
-                    </p>
-                    <div className="mt-3 flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-400/30 bg-teal-500/15 font-display text-xs font-bold text-teal-300">
-                        {c.initials}
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="truncate font-display text-base font-bold text-white">{c.name}</h3>
-                        <p className="text-xs text-paper/70">{c.role}</p>
+            <div className="flex flex-1 flex-col">
+              <div
+                ref={mwcContactsCarousel.trackRef}
+                onScroll={mwcContactsCarousel.handleScroll}
+                className={`flex-1 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:items-stretch md:gap-4`}
+              >
+                {MWC_DATA.contacts.map((c) => (
+                  <div
+                    key={c.name}
+                    className={`flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-[#10262b] p-5 transition hover:border-teal-400/35 ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
+                  >
+                    <div>
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-teal-400">
+                        {c.deskLabel}
+                      </p>
+                      <div className="mt-3 flex items-center gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-400/30 bg-teal-500/15 font-display text-xs font-bold text-teal-300">
+                          {c.initials}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="truncate font-display text-base font-bold text-white">{c.name}</h3>
+                          <p className="text-xs text-paper/70">{c.role}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="mt-4 space-y-2 border-t border-white/10 pt-3.5 text-xs text-paper/85">
-                    <a
-                      href={c.phoneHref}
-                      className="flex min-h-[32px] items-center gap-2 transition hover:text-teal-300"
-                    >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-                      <span>{c.phone}</span>
-                    </a>
-                    {c.email && c.emailHref ? (
+                    <div className="mt-4 space-y-2 border-t border-white/10 pt-3.5 text-xs text-paper/85">
                       <a
-                        href={c.emailHref}
-                        className="flex min-h-[32px] items-center gap-2 break-all transition hover:text-teal-300"
+                        href={c.phoneHref}
+                        className="flex min-h-[32px] items-center gap-2 transition hover:text-teal-300"
                       >
-                        <Mail className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-                        <span className="underline decoration-teal-400/45 underline-offset-2">{c.email}</span>
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                        <span>{c.phone}</span>
                       </a>
-                    ) : (
-                      <div className="flex min-h-[32px] items-center gap-2 text-paper/80">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-                        <span>{c.venue}</span>
-                      </div>
-                    )}
+                      {c.email && c.emailHref ? (
+                        <a
+                          href={c.emailHref}
+                          className="flex min-h-[32px] items-center gap-2 break-all transition hover:text-teal-300"
+                        >
+                          <Mail className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                          <span className="underline decoration-teal-400/45 underline-offset-2">{c.email}</span>
+                        </a>
+                      ) : (
+                        <div className="flex min-h-[32px] items-center gap-2 text-paper/80">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                          <span>{c.venue}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+              <MobileCarouselDots
+                count={MWC_DATA.contacts.length}
+                activeIndex={mwcContactsCarousel.activeIndex}
+                onSelect={mwcContactsCarousel.scrollToIndex}
+                variant="dark"
+                itemLabel="contact card"
+                ariaLabel="MWC desk contacts pagination"
+              />
             </div>
           </div>
         </div>

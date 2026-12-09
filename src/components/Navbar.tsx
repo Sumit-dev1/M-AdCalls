@@ -194,7 +194,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
       {/* Mobile Nav Drawer */}
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t hairline bg-sageMain px-4 py-3 lg:hidden">
+        <div className="mobile-nav-drawer overflow-y-auto overscroll-contain border-t hairline bg-sageMain px-4 py-3 lg:hidden">
           <div className="flex flex-col divide-y divide-sageBorder font-display text-sm font-semibold">
             <button
               type="button"

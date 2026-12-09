@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Gift, Pause, PhoneCall, Play, Radio, Smartphone } from 'lucide-react';
 import { ProductPhoneMockup } from '../components/ProductPhoneMockup';
+import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MOBILE_CAROUSEL_TRACK_CLASS,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
 import { LANE_ORDER, LANES, TOUCHPOINT_CARDS } from '../data/productsData';
 import type { LaneKey, PageKey } from '../data/types';
 
@@ -25,6 +32,8 @@ export function ProductsSection({
   const lane = LANES[activeLaneKey];
   const totalSteps = lane.stepItems.length;
   const normalizedStepIdx = ((activeStepIdx % totalSteps) + totalSteps) % totalSteps;
+  const stepCarousel = useMobileCarousel<HTMLOListElement>(totalSteps, activeLaneKey);
+  const touchpointCarousel = useMobileCarousel<HTMLDivElement>(TOUCHPOINT_CARDS.length);
 
   useEffect(() => {
     setActiveStepIdx(0);
@@ -44,8 +53,12 @@ export function ProductsSection({
   }, [autoPlaying, totalSteps]);
 
   const stopAutoPlayAndSetStep = (nextIdx: number) => {
+    const resolved = ((nextIdx % totalSteps) + totalSteps) % totalSteps;
     setAutoPlaying(false);
-    setActiveStepIdx(((nextIdx % totalSteps) + totalSteps) % totalSteps);
+    setActiveStepIdx(resolved);
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      stepCarousel.scrollToIndex(resolved);
+    }
   };
 
   return (
@@ -78,14 +91,18 @@ export function ProductsSection({
             </span>
             <span className="hidden text-xs text-inkMuted sm:inline">11 Native Opt-In Placements</span>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div
+            ref={touchpointCarousel.trackRef}
+            onScroll={touchpointCarousel.handleScroll}
+            className={`${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-3 md:gap-4`}
+          >
             {TOUCHPOINT_CARDS.map((card) => {
               const Icon =
                 card.icon === 'phone-call' ? PhoneCall : card.icon === 'radio' ? Radio : Smartphone;
               return (
                 <div
                   key={card.title}
-                  className={`min-w-0 rounded-xl border hairline border-t-[3px] ${card.accentClass} bg-surfaceWhite p-5 sm:p-6 card-soft card-soft-hover`}
+                  className={`flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${card.accentClass} bg-surfaceWhite p-5 sm:p-6 card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
                 >
                   <div className="flex items-center gap-3">
                     <span
@@ -109,6 +126,13 @@ export function ProductsSection({
               );
             })}
           </div>
+          <MobileCarouselDots
+            count={TOUCHPOINT_CARDS.length}
+            activeIndex={touchpointCarousel.activeIndex}
+            onSelect={touchpointCarousel.scrollToIndex}
+            itemLabel="touchpoint category"
+            ariaLabel="Telecom touchpoint cards pagination"
+          />
         </div>
 
         {/* 3. Segmented Tab Switcher Connected to Product Detail Container */}
@@ -205,12 +229,21 @@ export function ProductsSection({
 
               <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div className="min-w-0 lg:col-span-6">
-                  <ol className="space-y-2.5" role="tablist" aria-label="Interactive Product Flow Steps">
+                  <ol
+                    ref={stepCarousel.trackRef}
+                    onScroll={stepCarousel.handleScroll}
+                    className={`${MOBILE_CAROUSEL_TRACK_CLASS} md:block md:space-y-2.5`}
+                    role="tablist"
+                    aria-label="Interactive Product Flow Steps"
+                  >
                     {lane.stepItems.map((s, i) => {
                       const isSelected = i === normalizedStepIdx;
                       const num = String(i + 1).padStart(2, '0');
                       return (
-                        <li key={s.title}>
+                        <li
+                          key={s.title}
+                          className="flex w-[82vw] max-w-[320px] shrink-0 snap-center md:block md:w-auto md:max-w-none md:shrink"
+                        >
                           <button
                             type="button"
                             role="tab"
@@ -218,8 +251,8 @@ export function ProductsSection({
                             onClick={() => stopAutoPlayAndSetStep(i)}
                             className={
                               isSelected
-                                ? 'flex w-full items-start gap-3.5 rounded-xl border border-cobalt border-l-4 border-l-cobalt bg-[#EAF6F9] p-3.5 text-left shadow-xs transition'
-                                : 'flex w-full items-start gap-3.5 rounded-xl border hairline bg-sageMain/60 p-3.5 text-left transition hover:border-charcoal/40 hover:bg-surfaceWhite'
+                                ? 'flex h-full w-full items-start gap-3.5 rounded-xl border border-cobalt border-l-4 border-l-cobalt bg-[#EAF6F9] p-3.5 text-left shadow-xs transition md:h-auto'
+                                : 'flex h-full w-full items-start gap-3.5 rounded-xl border hairline bg-sageMain/60 p-3.5 text-left transition hover:border-charcoal/40 hover:bg-surfaceWhite md:h-auto'
                             }
                           >
                             <span
@@ -246,6 +279,12 @@ export function ProductsSection({
                       );
                     })}
                   </ol>
+                  <MobileCarouselDots
+                    count={totalSteps}
+                    activeIndex={stepCarousel.activeIndex}
+                    onSelect={stopAutoPlayAndSetStep}
+                    ariaLabel="Product flow step pagination"
+                  />
                 </div>
 
                 <div className="flex min-w-0 flex-col items-center lg:col-span-6">

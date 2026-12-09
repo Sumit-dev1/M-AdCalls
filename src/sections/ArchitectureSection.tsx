@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, Check } from 'lucide-react';
 import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
+import {
   AD_CART_PORTFOLIO_EXAMPLES,
   BUYING_MODELS,
   INVENTORY_PLACEMENTS,
@@ -23,6 +29,7 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
     TELEMETRY_BUNDLES.filter((o) => o.defaultChecked).map((o) => o.value)
   );
   const [specConfirmed, setSpecConfirmed] = useState(false);
+  const settlementCarousel = useMobileCarousel<HTMLDivElement>(BUYING_MODELS.length);
 
   useEffect(() => {
     if (!specConfirmed) return;
@@ -75,7 +82,11 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div
+                ref={settlementCarousel.trackRef}
+                onScroll={settlementCarousel.handleScroll}
+                className={`${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:gap-4`}
+              >
                 {BUYING_MODELS.map((m) => {
                   const sel = m.key === activeModel;
                   return (
@@ -85,8 +96,8 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
                       onClick={() => setActiveModel(m.key)}
                       className={
                         sel
-                          ? 'flex min-w-0 flex-col justify-between rounded-xl border-2 border-limePulse bg-[#1B3B48] p-5 text-left shadow-md ring-1 ring-limePulse/30 transition'
-                          : 'flex min-w-0 flex-col justify-between rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard'
+                          ? `flex min-w-0 flex-col justify-between rounded-xl border-2 border-limePulse bg-[#1B3B48] p-5 text-left shadow-md ring-1 ring-limePulse/30 transition ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`
+                          : `flex min-w-0 flex-col justify-between rounded-xl border border-white/12 bg-charcoalCard/85 p-5 text-left transition hover:border-white/30 hover:bg-charcoalCard ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`
                       }
                     >
                       <div>
@@ -135,6 +146,14 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
                   );
                 })}
               </div>
+              <MobileCarouselDots
+                count={BUYING_MODELS.length}
+                activeIndex={settlementCarousel.activeIndex}
+                onSelect={settlementCarousel.scrollToIndex}
+                variant="dark"
+                itemLabel="settlement model"
+                ariaLabel="Settlement model cards pagination"
+              />
             </div>
 
             {/* Step 02 & Step 03 */}

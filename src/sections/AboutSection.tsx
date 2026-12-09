@@ -1,5 +1,10 @@
 import { useState } from 'react';
 import { Award, ChevronDown, Facebook, Landmark, Layers, Linkedin } from 'lucide-react';
+import {
+  MOBILE_CAROUSEL_TRACK_CLASS,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
 import { FOUNDER_DIRECTORS, PEOPLE_DATA } from '../data/companyData';
 import type { PersonProfile } from '../data/types';
 
@@ -9,6 +14,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ onOpenProfile }: AboutSectionProps) {
   const [showGovernance, setShowGovernance] = useState(false);
+  const stageCarousel = useMobileCarousel<HTMLDivElement>(3);
 
   return (
     <section id="about" className="overflow-x-clip border-b hairline bg-sageAlt py-12 sm:py-16 lg:py-24">
@@ -135,8 +141,12 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
             <span className="font-mono text-[11px] text-inkMuted">ROC Gwalior Filings · Three Milestones</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-5 card-soft">
+          <div
+            ref={stageCarousel.trackRef}
+            onScroll={stageCarousel.handleScroll}
+            className={`${MOBILE_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-3 md:gap-4`}
+          >
+            <div className="flex w-[82vw] max-w-[320px] shrink-0 snap-center min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-5 card-soft md:w-auto md:max-w-none md:shrink">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-md bg-[#E4F4F8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-cobalt">
                   STAGE 1 · 1998 / EARLY 2005
@@ -152,7 +162,7 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
               </p>
             </div>
 
-            <div className="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-cobalt bg-surfaceWhite p-5 card-soft">
+            <div className="flex w-[82vw] max-w-[320px] shrink-0 snap-center min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-cobalt bg-surfaceWhite p-5 card-soft md:w-auto md:max-w-none md:shrink">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-md bg-[#E4F4F8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-cobalt">
                   STAGE 2 · MARCH 26, 2012
@@ -167,7 +177,7 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
               </p>
             </div>
 
-            <div className="flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-limePulse bg-surfaceWhite p-5 card-soft">
+            <div className="flex w-[82vw] max-w-[320px] shrink-0 snap-center min-w-0 flex-col rounded-xl border hairline border-t-[3px] border-t-limePulse bg-surfaceWhite p-5 card-soft md:w-auto md:max-w-none md:shrink">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-md bg-[#E2F7EE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-cobalt">
                   STAGE 3 · 2014–2015
@@ -182,6 +192,12 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
               </p>
             </div>
           </div>
+          <MobileCarouselDots
+            count={3}
+            activeIndex={stageCarousel.activeIndex}
+            onSelect={stageCarousel.scrollToIndex}
+            ariaLabel="Origin stages pagination"
+          />
         </div>
 
         {/* 3. IAMAI 2015 Award Feature Card */}

@@ -1,4 +1,10 @@
 import { useState } from 'react';
+import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MobileCarouselCounterControls,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
 import { PRESS_FILTERS, PRESS_ITEMS, PRESS_OUTLETS_STRIP } from '../data/pressData';
 import type { PressTag } from '../data/types';
 
@@ -11,6 +17,7 @@ const PRESS_STYLE = {
 export function MediaSection() {
   const [pressFilter, setPressFilter] = useState<PressTag>('all');
   const items = pressFilter === 'all' ? PRESS_ITEMS : PRESS_ITEMS.filter((p) => p.tag === pressFilter);
+  const pressCarousel = useMobileCarousel<HTMLDivElement>(items.length, pressFilter);
 
   return (
     <section id="press" className="overflow-x-clip border-b hairline bg-sageMain py-12 sm:py-16 lg:py-24">
@@ -37,11 +44,11 @@ export function MediaSection() {
         <div className="mt-8 rounded-2xl border hairline bg-surfaceWhite p-4 card-soft sm:px-6 sm:py-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <span className="shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-cobalt">Featured In</span>
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-nowrap items-center gap-2.5 overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:gap-3 md:overflow-visible md:pb-0">
               {PRESS_OUTLETS_STRIP.map((outlet) => (
                 <span
                   key={outlet}
-                  className="rounded-lg border hairline bg-sageMain/75 px-3 py-1.5 text-xs font-medium text-inkMuted transition hover:border-cobalt hover:bg-[#E4F4F8] hover:text-cobalt"
+                  className="shrink-0 rounded-lg border hairline bg-sageMain/75 px-3 py-1.5 text-xs font-medium text-inkMuted transition hover:border-cobalt hover:bg-[#E4F4F8] hover:text-cobalt"
                 >
                   {outlet}
                 </span>
@@ -81,7 +88,11 @@ export function MediaSection() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            ref={pressCarousel.trackRef}
+            onScroll={pressCarousel.handleScroll}
+            className={`${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-3`}
+          >
             {items.map((p, idx) => {
               const st = PRESS_STYLE[p.tag] || PRESS_STYLE.industry;
               const isFeaturedLead = pressFilter === 'all' && idx === 0;
@@ -92,7 +103,7 @@ export function MediaSection() {
               return (
                 <article
                   key={`${p.outlet}-${p.headline}`}
-                  className={`flex h-full min-w-0 flex-col justify-between rounded-2xl border p-5 card-soft card-soft-hover transition ${cardBorder}`}
+                  className={`flex min-w-0 flex-col justify-between rounded-2xl border p-5 card-soft card-soft-hover transition md:h-full ${cardBorder} ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -139,6 +150,13 @@ export function MediaSection() {
               );
             })}
           </div>
+          <MobileCarouselCounterControls
+            count={items.length}
+            activeIndex={pressCarousel.activeIndex}
+            onSelect={pressCarousel.scrollToIndex}
+            itemLabel="press article"
+            ariaLabel="Press coverage carousel navigation"
+          />
         </div>
       </div>
     </section>

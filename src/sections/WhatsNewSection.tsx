@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ScaledIframePreview } from '../components/ScaledIframePreview';
+import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MOBILE_CAROUSEL_TRACK_CLASS,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
 import { ZERVA_CONTENT } from '../data/whatsNewContent';
 
 interface WhatsNewSectionProps {
@@ -14,6 +21,16 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
 
   const steps = ZERVA_CONTENT.workflowSteps;
   const activeStep = steps[activeStepIdx] || steps[0];
+  const workflowStepCarousel = useMobileCarousel<HTMLDivElement>(steps.length);
+  const capabilitiesCarousel = useMobileCarousel<HTMLDivElement>(ZERVA_CONTENT.capabilities.length);
+  const overviewHighlightCarousel = useMobileCarousel<HTMLDivElement>((activeStep.highlights || []).length, activeStep.id);
+
+  const handleSelectWorkflowStep = (idx: number) => {
+    setActiveStepIdx(idx);
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      workflowStepCarousel.scrollToIndex(idx);
+    }
+  };
   const hasStepUrl = Boolean(activeStep.targetUrl);
   const stepUrl = activeStep.targetUrl || activeStep.ctaUrl || ZERVA_CONTENT.liveUrl;
   const imgUrl = activeStep.screenshotUrl || (hasStepUrl ? ZERVA_CONTENT.defaultScreenshotUrl : '') || '';
@@ -22,6 +39,21 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
   useEffect(() => {
     setWorkflowInteractive(false);
   }, [activeStepIdx]);
+
+  useEffect(() => {
+    const resetOnHide = () => {
+      if (document.hidden) {
+        setHeroInteractive(false);
+        setWorkflowInteractive(false);
+      }
+    };
+    document.addEventListener('visibilitychange', resetOnHide);
+    return () => {
+      document.removeEventListener('visibilitychange', resetOnHide);
+      setHeroInteractive(false);
+      setWorkflowInteractive(false);
+    };
+  }, []);
 
   return (
     <section id="whats-new" className="overflow-x-clip border-b hairline bg-sageMain py-12 sm:py-16 lg:py-24">
@@ -119,6 +151,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                   fallbackSubtitle={ZERVA_CONTENT.heroPreview.fallbackSubtitle}
                   ctaLabel="Launch zerva-ai.pages.dev"
                   interactive={heroInteractive}
+                  onLockScroll={() => setHeroInteractive(false)}
                 />
               </div>
             </div>
@@ -126,7 +159,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
         </div>
 
         {/* 2. Core Capabilities Grid (2x2) */}
-        <div id="wnCapabilities">
+        <div id="wnCapabilities" className="scroll-mt-20">
           <div className="max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">
               {ZERVA_CONTENT.capabilitiesEyebrow}
@@ -137,11 +170,15 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
             <p className="mt-3 text-sm leading-relaxed text-inkMuted sm:text-base">{ZERVA_CONTENT.capabilitiesIntro}</p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div
+            ref={capabilitiesCarousel.trackRef}
+            onScroll={capabilitiesCarousel.handleScroll}
+            className={`mt-8 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:gap-5`}
+          >
             {ZERVA_CONTENT.capabilities.map((cap) => (
               <article
                 key={cap.index}
-                className="flex min-w-0 flex-col justify-between rounded-2xl border hairline border-t-[3px] border-t-[#0E7490] bg-surfaceWhite p-6 card-soft card-soft-hover"
+                className={`flex min-w-0 flex-col justify-between rounded-2xl border hairline border-t-[3px] border-t-[#0E7490] bg-surfaceWhite p-6 card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -161,10 +198,17 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
               </article>
             ))}
           </div>
+          <MobileCarouselDots
+            count={ZERVA_CONTENT.capabilities.length}
+            activeIndex={capabilitiesCarousel.activeIndex}
+            onSelect={capabilitiesCarousel.scrollToIndex}
+            itemLabel="capability"
+            ariaLabel="Zerva AI capabilities pagination"
+          />
         </div>
 
         {/* 3. Interactive Section-by-Section Showcase */}
-        <div id="wnWorkflow" className="rounded-2xl border hairline bg-sageAlt/65 p-5 sm:p-8 lg:p-10">
+        <div id="wnWorkflow" className="scroll-mt-20 rounded-2xl border hairline bg-sageAlt/65 p-5 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">
@@ -181,7 +225,13 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             {/* Left Selector Column */}
             <div className="min-w-0 lg:col-span-5">
-              <div className="space-y-3" role="tablist" aria-label="Zerva AI Workflow Steps">
+              <div
+                ref={workflowStepCarousel.trackRef}
+                onScroll={workflowStepCarousel.handleScroll}
+                className={`${MOBILE_CAROUSEL_TRACK_CLASS} md:block md:space-y-3`}
+                role="tablist"
+                aria-label="Zerva AI Workflow Steps"
+              >
                 {steps.map((s, i) => {
                   const isSel = i === activeStepIdx;
                   return (
@@ -190,11 +240,11 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                       type="button"
                       role="tab"
                       aria-selected={isSel}
-                      onClick={() => setActiveStepIdx(i)}
+                      onClick={() => handleSelectWorkflowStep(i)}
                       className={
                         isSel
-                          ? 'flex min-h-[44px] w-full items-start gap-3.5 rounded-xl border border-[#0E7490] border-l-4 bg-surfaceWhite p-4 text-left shadow-md transition'
-                          : 'flex min-h-[44px] w-full items-start gap-3.5 rounded-xl border hairline bg-surfaceWhite/75 p-4 text-left transition hover:border-[#0E7490]/50 hover:bg-surfaceWhite'
+                          ? 'flex min-h-[44px] w-[82vw] max-w-[320px] shrink-0 snap-center items-start gap-3.5 rounded-xl border border-[#0E7490] border-l-4 bg-surfaceWhite p-4 text-left shadow-md transition md:w-full md:max-w-none md:shrink'
+                          : 'flex min-h-[44px] w-[82vw] max-w-[320px] shrink-0 snap-center items-start gap-3.5 rounded-xl border hairline bg-surfaceWhite/75 p-4 text-left transition hover:border-[#0E7490]/50 hover:bg-surfaceWhite md:w-full md:max-w-none md:shrink'
                       }
                     >
                       <span
@@ -212,6 +262,12 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                   );
                 })}
               </div>
+              <MobileCarouselDots
+                count={steps.length}
+                activeIndex={workflowStepCarousel.activeIndex}
+                onSelect={handleSelectWorkflowStep}
+                ariaLabel="Zerva AI workflow step dots"
+              />
             </div>
 
             {/* Right Dynamic Preview Card */}
@@ -283,11 +339,15 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                       </h4>
                       <p className="mt-2.5 text-sm leading-relaxed text-inkMuted">{activeStep.summary}</p>
 
-                      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div
+                        ref={overviewHighlightCarousel.trackRef}
+                        onScroll={overviewHighlightCarousel.handleScroll}
+                        className={`mt-5 ${MOBILE_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:gap-3`}
+                      >
                         {(activeStep.highlights || []).map((item, idx) => (
                           <div
                             key={item.title}
-                            className="flex min-w-0 flex-col justify-between rounded-xl border hairline bg-sageMain/75 p-4"
+                            className="flex w-[82vw] max-w-[320px] shrink-0 snap-center min-w-0 flex-col justify-between rounded-xl border hairline bg-sageMain/75 p-4 md:w-auto md:max-w-none md:shrink"
                           >
                             <div>
                               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0E7490]">
@@ -299,6 +359,12 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                           </div>
                         ))}
                       </div>
+                      <MobileCarouselDots
+                        count={(activeStep.highlights || []).length}
+                        activeIndex={overviewHighlightCarousel.activeIndex}
+                        onSelect={overviewHighlightCarousel.scrollToIndex}
+                        ariaLabel="Overview highlight pagination"
+                      />
 
                       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-5">
                         <span className="font-mono text-[11px] text-inkMuted">
@@ -331,6 +397,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                       fallbackSubtitle={`Loading ${stepUrl}`}
                       ctaLabel="Open Section in Zerva AI"
                       interactive={workflowInteractive}
+                      onLockScroll={() => setWorkflowInteractive(false)}
                     />
                   )}
                 </div>
@@ -340,7 +407,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
         </div>
 
         {/* 4. Engineering Continuity (2012 -> Today) */}
-        <div id="wnContinuity">
+        <div id="wnContinuity" className="scroll-mt-20">
           <div className="max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">
               {ZERVA_CONTENT.continuityEyebrow}

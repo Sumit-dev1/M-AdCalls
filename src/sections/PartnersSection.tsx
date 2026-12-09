@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { ArrowUpRight, Globe, Radio, Smartphone } from 'lucide-react';
 import {
+  MOBILE_CARD_CAROUSEL_ITEM_CLASS,
+  MOBILE_CARD_CAROUSEL_TRACK_CLASS,
+  MOBILE_LOGO_CAROUSEL_ITEM_CLASS,
+  MobileCarouselCounterControls,
+  MobileCarouselDots,
+  useMobileCarousel,
+} from '../components/MobileCarouselControls';
+import {
   CAMPAIGN_CATEGORY_ACCENTS,
   CAMPAIGN_CATEGORY_LABELS,
   CAMPAIGN_FILTER_OPTIONS,
@@ -24,6 +32,10 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
   const spotlight = CAMPAIGNS.find((c) => c.id === SPOTLIGHT_BY_CATEGORY[campFilter]) || items[0] || CAMPAIGNS[0];
   const remaining = items.filter((c) => !spotlight || c.id !== spotlight.id);
 
+  const partnerEcosystemCarousel = useMobileCarousel<HTMLDivElement>(STRATEGIC_PARTNER_ECOSYSTEM.length);
+  const brandPartnersCarousel = useMobileCarousel<HTMLDivElement>(UNIFIED_BRAND_PARTNERS.length);
+  const campaignsCarousel = useMobileCarousel<HTMLDivElement>(remaining.length, campFilter);
+
   return (
     <section id="campaigns" className="overflow-x-clip border-b hairline bg-sageMain py-12 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -45,13 +57,17 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div
+            ref={partnerEcosystemCarousel.trackRef}
+            onScroll={partnerEcosystemCarousel.handleScroll}
+            className={`mt-7 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-3 md:gap-4`}
+          >
             {STRATEGIC_PARTNER_ECOSYSTEM.map((card) => {
               const Icon = card.icon === 'radio' ? Radio : card.icon === 'smartphone' ? Smartphone : Globe;
               return (
                 <div
                   key={card.title}
-                  className={`flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${card.accent} bg-surfaceWhite p-5 card-soft card-soft-hover`}
+                  className={`flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${card.accent} bg-surfaceWhite p-5 card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
@@ -78,6 +94,13 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
               );
             })}
           </div>
+          <MobileCarouselDots
+            count={STRATEGIC_PARTNER_ECOSYSTEM.length}
+            activeIndex={partnerEcosystemCarousel.activeIndex}
+            onSelect={partnerEcosystemCarousel.scrollToIndex}
+            itemLabel="partner category"
+            ariaLabel="Strategic partners carousel pagination"
+          />
         </div>
 
         {/* 2. Unified Brand Partners & Enterprise Clients Wall */}
@@ -92,12 +115,16 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
             <span className="text-xs font-medium text-inkMuted">Broadcast · Automotive · FMCG · Tech · Retail · QSR</span>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
+          <div
+            ref={brandPartnersCarousel.trackRef}
+            onScroll={brandPartnersCarousel.handleScroll}
+            className={`mt-6 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-5 md:gap-3 lg:grid-cols-6`}
+          >
             {UNIFIED_BRAND_PARTNERS.map((bp) => (
               <div
                 key={bp.name}
                 title={`${bp.name} · ${bp.cat}`}
-                className="group flex min-w-0 flex-col items-center justify-between rounded-xl border hairline bg-surfaceWhite p-3.5 text-center card-soft card-soft-hover"
+                className={`group flex min-w-0 flex-col items-center justify-between rounded-xl border hairline bg-surfaceWhite p-3.5 text-center card-soft card-soft-hover ${MOBILE_LOGO_CAROUSEL_ITEM_CLASS}`}
               >
                 <div className="flex h-11 w-full items-center justify-center">
                   {bp.logo ? (
@@ -122,6 +149,13 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
               </div>
             ))}
           </div>
+          <MobileCarouselCounterControls
+            count={UNIFIED_BRAND_PARTNERS.length}
+            activeIndex={brandPartnersCarousel.activeIndex}
+            onSelect={brandPartnersCarousel.scrollToIndex}
+            itemLabel="brand partner"
+            ariaLabel="Brand partners carousel navigation"
+          />
         </div>
 
         {/* 3. 15 Verified Case Studies Header & Filters */}
@@ -201,64 +235,77 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
 
         {/* 4. Remaining Campaigns Archive Grid */}
         {remaining.length > 0 && (
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {remaining.map((c) => (
-              <article
-                key={c.id}
-                onClick={() => onOpenDossier(c.id)}
-                className={`group flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border hairline border-t-[3px] ${
-                  CAMPAIGN_CATEGORY_ACCENTS[c.cat] || 'border-t-cobalt'
-                } bg-surfaceWhite text-ink card-soft card-soft-hover`}
-              >
-                <div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b hairline bg-charcoal">
-                    <img
-                      src={c.photo}
-                      alt={`${c.brand} — ${c.title}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-md bg-charcoal/80 px-2 py-0.5 font-mono text-[10px] font-bold text-limePulse backdrop-blur-xs">
-                      {c.num}
-                    </span>
-                    <span className="absolute top-3 right-3 rounded-full bg-surfaceWhite/95 px-2.5 py-0.5 text-[10px] font-semibold text-ink shadow-xs backdrop-blur-xs">
-                      {CAMPAIGN_CATEGORY_LABELS[c.cat] || c.cat}
-                    </span>
-                    {c.logo && (
-                      <div className="absolute bottom-3 left-3 flex h-9 max-w-[110px] items-center justify-center rounded-lg bg-surfaceWhite/95 px-2.5 py-1 shadow-md backdrop-blur-xs">
-                        <img
-                          src={c.logo}
-                          alt={`${c.brand} logo`}
-                          loading="lazy"
-                          className="max-h-6 max-w-full w-auto object-contain"
-                        />
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-5 pb-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs font-semibold text-cobalt">{c.brand}</p>
-                      <span
-                        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold text-ink ${
-                          PRODUCT_BADGE_CLASSES[c.product] || 'border-sageBorder bg-sageAccent'
-                        }`}
-                      >
-                        {c.product}
+          <div>
+            <div
+              ref={campaignsCarousel.trackRef}
+              onScroll={campaignsCarousel.handleScroll}
+              className={`mt-8 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-3`}
+            >
+              {remaining.map((c) => (
+                <article
+                  key={c.id}
+                  onClick={() => onOpenDossier(c.id)}
+                  className={`group flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-xl border hairline border-t-[3px] ${
+                    CAMPAIGN_CATEGORY_ACCENTS[c.cat] || 'border-t-cobalt'
+                  } bg-surfaceWhite text-ink card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
+                >
+                  <div>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b hairline bg-charcoal">
+                      <img
+                        src={c.photo}
+                        alt={`${c.brand} — ${c.title}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      <span className="absolute top-3 left-3 rounded-md bg-charcoal/80 px-2 py-0.5 font-mono text-[10px] font-bold text-limePulse backdrop-blur-xs">
+                        {c.num}
                       </span>
+                      <span className="absolute top-3 right-3 rounded-full bg-surfaceWhite/95 px-2.5 py-0.5 text-[10px] font-semibold text-ink shadow-xs backdrop-blur-xs">
+                        {CAMPAIGN_CATEGORY_LABELS[c.cat] || c.cat}
+                      </span>
+                      {c.logo && (
+                        <div className="absolute bottom-3 left-3 flex h-9 max-w-[110px] items-center justify-center rounded-lg bg-surfaceWhite/95 px-2.5 py-1 shadow-md backdrop-blur-xs">
+                          <img
+                            src={c.logo}
+                            alt={`${c.brand} logo`}
+                            loading="lazy"
+                            className="max-h-6 max-w-full w-auto object-contain"
+                          />
+                        </div>
+                      )}
                     </div>
-                    <h3 className="mt-2 font-display text-lg font-bold text-ink">{c.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-inkMuted">{c.summary}</p>
+                    <div className="p-5 pb-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-xs font-semibold text-cobalt">{c.brand}</p>
+                        <span
+                          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold text-ink ${
+                            PRODUCT_BADGE_CLASSES[c.product] || 'border-sageBorder bg-sageAccent'
+                          }`}
+                        >
+                          {c.product}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-display text-lg font-bold text-ink">{c.title}</h3>
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-inkMuted">{c.summary}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="p-5 pt-4">
-                  <div className="flex items-center justify-between border-t hairline pt-3.5 text-xs font-semibold text-ink group-hover:text-cobalt">
-                    <span>Inspect Dossier →</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <div className="p-5 pt-4">
+                    <div className="flex items-center justify-between border-t hairline pt-3.5 text-xs font-semibold text-ink group-hover:text-cobalt">
+                      <span>Inspect Dossier →</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
+            <MobileCarouselCounterControls
+              count={remaining.length}
+              activeIndex={campaignsCarousel.activeIndex}
+              onSelect={campaignsCarousel.scrollToIndex}
+              itemLabel="campaign"
+              ariaLabel="Documented campaigns carousel navigation"
+            />
           </div>
         )}
 
