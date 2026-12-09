@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import {
   MOBILE_CARD_CAROUSEL_ITEM_CLASS,
   MOBILE_CARD_CAROUSEL_TRACK_CLASS,
@@ -10,6 +10,13 @@ import { MWC_DATA } from '../data/companyData';
 interface MwcSectionProps {
   onConnectPartnershipsDesk: () => void;
 }
+
+const MWC_HIGHLIGHTS = [
+  { label: 'Booth Location', value: 'Hall 8 · Booth D25' },
+  { label: 'Reach Cited', value: '3M+ Users' },
+  { label: 'Monthly Volume', value: '45M/mo Views' },
+  { label: 'GCC Expansion', value: 'Alquiyadia Alliance' },
+];
 
 export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
   const mwcContactsCarousel = useMobileCarousel<HTMLDivElement>(MWC_DATA.contacts.length);
@@ -33,11 +40,11 @@ export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
           </h2>
         </div>
 
-        {/* 2. Symmetric 2-Column Stretch Layout */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        {/* 2. Aligned 2-Column Layout (Zero Empty Dark Void) */}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Left Column */}
-          <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-5">
-            <div className="flex flex-1 flex-col justify-between rounded-2xl border border-teal-400/20 bg-[#0d2227] p-4 shadow-xl">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
+            <div className="rounded-2xl border border-teal-400/20 bg-[#0d2227] p-4 shadow-xl">
               <div className="overflow-hidden rounded-xl bg-white/95 p-3 shadow-inner">
                 <img
                   src={MWC_DATA.banner}
@@ -51,6 +58,16 @@ export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
                 <span className="rounded-full border border-teal-400/30 bg-teal-400/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-300">
                   {MWC_DATA.boothPill}
                 </span>
+              </div>
+
+              {/* Booth Highlights Strip Beneath Banner */}
+              <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
+                {MWC_HIGHLIGHTS.map((hl) => (
+                  <div key={hl.label} className="rounded-lg border border-white/10 bg-[#102930] px-3 py-2">
+                    <p className="font-mono text-[9.5px] uppercase tracking-wider text-teal-300/80">{hl.label}</p>
+                    <p className="mt-0.5 font-display text-xs font-bold text-white">{hl.value}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -102,9 +119,11 @@ export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
                     className={`flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 bg-[#10262b] p-5 transition hover:border-teal-400/35 ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
                   >
                     <div>
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-teal-400">
-                        {c.deskLabel}
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <p className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-teal-400">
+                          {c.deskLabel}
+                        </p>
+                      </div>
                       <div className="mt-3 flex items-center gap-3">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-teal-400/30 bg-teal-500/15 font-display text-xs font-bold text-teal-300">
                           {c.initials}
@@ -115,14 +134,18 @@ export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
                         </div>
                       </div>
                     </div>
+
                     <div className="mt-4 space-y-2 border-t border-white/10 pt-3.5 text-xs text-paper/85">
-                      <a
-                        href={c.phoneHref}
-                        className="flex min-h-[32px] items-center gap-2 transition hover:text-teal-300"
-                      >
-                        <Phone className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-                        <span>{c.phone}</span>
-                      </a>
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2 text-paper/75">
+                          <Phone className="h-3.5 w-3.5 shrink-0 text-teal-400/70" />
+                          <span className="font-mono">{c.phone}</span>
+                        </div>
+                        <span className="inline-block rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[9.5px] text-paper/60">
+                          Archived 2015 Conference Contact
+                        </span>
+                      </div>
+
                       {c.email && c.emailHref ? (
                         <a
                           href={c.emailHref}
@@ -168,7 +191,8 @@ export function MwcSection({ onConnectPartnershipsDesk }: MwcSectionProps) {
             onClick={onConnectPartnershipsDesk}
             className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-teal-400 px-5 py-2.5 font-display text-xs font-semibold text-slate-950 transition hover:bg-teal-300 sm:w-auto md:min-h-0"
           >
-            <span>Contact Founder &amp; IP Desk ↓</span>
+            <span>Contact Founder &amp; IP Desk</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

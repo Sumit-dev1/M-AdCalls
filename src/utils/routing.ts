@@ -97,6 +97,7 @@ const ALIAS_TO_PAGE: Record<string, PageKey> = {
   partners: 'partners',
   campaigns: 'partners',
   about: 'about',
+  'mca-registry': 'about',
   governance: 'about',
   'whats-new': 'whats-new',
   whatsnew: 'whats-new',
@@ -126,7 +127,7 @@ export function resolveCurrentRoute(pathname: string, hash: string): PageKey {
   return 'not-found';
 }
 
-export function syncBrowserUrlAndMeta(page: PageKey): void {
+export function syncBrowserUrlAndMeta(page: PageKey, explicitHash?: string): void {
   if (page === 'not-found') {
     document.title = 'Page Not Found (404) · m-AdCall';
     return;
@@ -145,8 +146,12 @@ export function syncBrowserUrlAndMeta(page: PageKey): void {
   if (ogDesc) ogDesc.setAttribute('content', meta.description);
 
   try {
-    if (window.location.protocol !== 'file:' && window.location.pathname !== meta.path) {
-      window.history.pushState(null, '', meta.path);
+    const cleanExplicit = explicitHash ? `#${explicitHash.replace(/^#/, '')}` : '';
+    const preservedHash =
+      cleanExplicit || (window.location.pathname === meta.path && window.location.hash ? window.location.hash : '');
+    const nextUrl = `${meta.path}${preservedHash}`;
+    if (window.location.protocol !== 'file:' && `${window.location.pathname}${window.location.hash}` !== nextUrl) {
+      window.history.pushState(null, '', nextUrl);
     }
   } catch {
     // Ignore history restriction on file:// origins

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { DossierDrawer } from './components/DossierDrawer';
 import { ExplainerModal } from './components/ExplainerModal';
 import { Footer } from './components/Footer';
@@ -30,6 +30,10 @@ export function App() {
   const [explainerOpen, setExplainerOpen] = useState(false);
   const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
   const [toast, setToast] = useState<{ title: string; msg: string } | null>(null);
+  const [mcaRegistryTrigger, setMcaRegistryTrigger] = useState(0);
+  const pendingHashRef = useRef<string | null>(
+    typeof window !== 'undefined' && window.location.hash ? window.location.hash : null
+  );
 
   const notify = useCallback((title: string, msg: string) => {
     setToast({ title, msg });
@@ -42,11 +46,14 @@ export function App() {
   }, [toast]);
 
   useEffect(() => {
-    syncBrowserUrlAndMeta(currentPage);
+    const hashToSync = pendingHashRef.current || undefined;
+    pendingHashRef.current = null;
+    syncBrowserUrlAndMeta(currentPage, hashToSync);
   }, [currentPage]);
 
   useEffect(() => {
     const syncFromLocation = () => {
+      pendingHashRef.current = window.location.hash || null;
       setCurrentPage(resolveCurrentRoute(window.location.pathname, window.location.hash));
     };
     window.addEventListener('popstate', syncFromLocation);
@@ -58,20 +65,31 @@ export function App() {
   }, []);
 
   const navigate = useCallback(
-    (page: PageKey, opts?: { scrollToId?: string; lane?: LaneKey; skipScroll?: boolean }) => {
+    (page: PageKey, opts?: { scrollToId?: string; lane?: LaneKey; skipScroll?: boolean; hash?: string }) => {
       if (opts?.lane) setActiveLaneKey(opts.lane);
-      setCurrentPage(page);
+      pendingHashRef.current = opts?.hash ? `#${opts.hash.replace(/^#/, '')}` : null;
+
+      if (page === 'about' && opts?.hash === 'mca-registry') {
+        setMcaRegistryTrigger((n) => n + 1);
+      }
+
+      if (page === currentPage) {
+        syncBrowserUrlAndMeta(page, pendingHashRef.current || undefined);
+        pendingHashRef.current = null;
+      } else {
+        setCurrentPage(page);
+      }
 
       if (opts?.scrollToId) {
         window.requestAnimationFrame(() => {
           const el = document.getElementById(opts.scrollToId!);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       } else if (!opts?.skipScroll) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    []
+    [currentPage]
   );
 
   const handleOpenDossier = useCallback((campaignId: string) => {
@@ -137,6 +155,8 @@ export function App() {
             isActivePage
             onNavigate={navigate}
             onOpenExplainer={() => setExplainerOpen(true)}
+            onOpenDossier={handleOpenDossier}
+            onContactZerva={handleContactZervaFounders}
             onNotify={notify}
           />
         )}
@@ -161,15 +181,34 @@ export function App() {
             onRequestCaseStudy={handleRequestCaseStudy}
           />
         )}
-        {currentPage === 'about' && <AboutSection onOpenProfile={setActiveProfile} />}
+        {currentPage === 'about' && (
+          <AboutSection
+            onOpenProfile={setActiveProfile}
+            onNavigate={(page) => navigate(page)}
+            mcaRegistryTrigger={mcaRegistryTrigger}
+          />
+        )}
         {currentPage === 'whats-new' && <WhatsNewSection onContactFounders={handleContactZervaFounders} />}
-        {currentPage === 'media' && <MediaSection />}
+        {currentPage === 'media' && (
+          <MediaSection
+            onNavigate={navigate}
+            onContactPressDesk={() => {
+              setContactPrefill({
+                area: 'Press & Archival Materials Request',
+                brief: 'Hi Arpit & m-AdCall team, requesting press kit / archival clipping details.',
+                nonce: Date.now(),
+              });
+              navigate('contact', { scrollToId: 'contact' });
+              notify('Press & Archive Desk', 'Inquiry form set to Media & Archival Materials.');
+            }}
+          />
+        )}
         {currentPage === 'mwc' && <MwcSection onConnectPartnershipsDesk={handleConnectPartnershipsDesk} />}
         {currentPage === 'contact' && <ContactSection prefill={contactPrefill} onNotify={notify} />}
         {currentPage === 'not-found' && <NotFoundPage onNavigate={navigate} />}
       </main>
 
-      <Footer onNavigate={(page) => navigate(page)} />
+      <Footer onNavigate={(page, opts) => navigate(page, opts)} />
 
       <DossierDrawer
         campaign={activeDossier}

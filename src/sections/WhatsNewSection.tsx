@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { ScaledIframePreview } from '../components/ScaledIframePreview';
+import { useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Layers, Sparkles, Wand2 } from 'lucide-react';
+import { ZervaPipelineCard } from '../components/ZervaPipelineCard';
 import {
   MOBILE_CARD_CAROUSEL_ITEM_CLASS,
   MOBILE_CARD_CAROUSEL_TRACK_CLASS,
@@ -14,10 +14,53 @@ interface WhatsNewSectionProps {
   onContactFounders: () => void;
 }
 
+const STEP_PREVIEW_MOCKUPS: Record<
+  string,
+  {
+    eyebrow: string;
+    promptTitle: string;
+    promptDetail: string;
+    chips: string[];
+    cards: Array<{ tag: string; title: string; meta: string }>;
+  }
+> = {
+  features: {
+    eyebrow: 'Zerva Agent + Brand Brain Active',
+    promptTitle: 'Brief Parsed · Zero Surprise Spend',
+    promptDetail: 'Plan previews 3 reels + 4 feed tiles (24 Credits) enforcing logo placement, palette & label QA.',
+    chips: ['Logo & Palette Locked', 'Claim QA Passed', 'English & Hinglish'],
+    cards: [
+      { tag: 'AGENT PLAN', title: 'Tool Sequence Preview', meta: 'Approve steps before execution' },
+      { tag: 'QUALITY GATE', title: 'Packaging & Text QA', meta: 'Catches distortion before render' },
+      { tag: 'BRAND RULE', title: 'Tone & Price Guardrails', meta: 'Saved once across campaigns' },
+    ],
+  },
+  workflow: {
+    eyebrow: '20 Ad Formats · 16 AI Creators',
+    promptTitle: 'Cast Creators & Localized Ad Formats',
+    promptDetail: 'Pick from 16 synthetic creators speaking 20+ languages with synced voiceovers & burned captions.',
+    chips: ['10s & 15s HD Reels', 'ASCI AI Disclosure', 'No Watermark'],
+    cards: [
+      { tag: 'UGC HOOKS', title: 'Street Interview & Unboxing', meta: 'Hindi, Hinglish & 18+ locales' },
+      { tag: 'PRODUCT FILM', title: '3D Macro & ASMR Reveals', meta: 'Built from 1 product photo' },
+      { tag: 'FACE SWAP', title: 'Founder Consent Pipeline', meta: 'Explicit permission verified' },
+    ],
+  },
+  access: {
+    eyebrow: 'Instant Web Access · Zero Subscriptions',
+    promptTitle: 'Paste URL → Launch Full Campaign Kit',
+    promptDetail: 'Generate 5 ad variations directly in browser or request 48-hour done-for-you packs at zerva-ai.pages.dev.',
+    chips: ['Pay-Per-Ad Studio', '9:16 · 4:5 · 1:1 · 16:9', '48h Ad Packs Available'],
+    cards: [
+      { tag: 'STARTER CREDITS', title: 'Instant Browser Trial', meta: 'No monthly SaaS lock-in' },
+      { tag: 'URL IMPORT', title: 'Auto Product Ingestion', meta: 'Pulls specs, imagery & USP' },
+      { tag: 'MULTI-EXPORT', title: 'Meta, Shorts & Amazon', meta: 'All aspect ratios bundled' },
+    ],
+  },
+};
+
 export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
-  const [heroInteractive, setHeroInteractive] = useState(false);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
-  const [workflowInteractive, setWorkflowInteractive] = useState(false);
 
   const steps = ZERVA_CONTENT.workflowSteps;
   const activeStep = steps[activeStepIdx] || steps[0];
@@ -31,48 +74,34 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
       workflowStepCarousel.scrollToIndex(idx);
     }
   };
-  const hasStepUrl = Boolean(activeStep.targetUrl);
   const stepUrl = activeStep.targetUrl || activeStep.ctaUrl || ZERVA_CONTENT.liveUrl;
-  const imgUrl = activeStep.screenshotUrl || (hasStepUrl ? ZERVA_CONTENT.defaultScreenshotUrl : '') || '';
-  const isEditorialOverview = !hasStepUrl && !imgUrl;
-
-  useEffect(() => {
-    setWorkflowInteractive(false);
-  }, [activeStepIdx]);
-
-  useEffect(() => {
-    const resetOnHide = () => {
-      if (document.hidden) {
-        setHeroInteractive(false);
-        setWorkflowInteractive(false);
-      }
-    };
-    document.addEventListener('visibilitychange', resetOnHide);
-    return () => {
-      document.removeEventListener('visibilitychange', resetOnHide);
-      setHeroInteractive(false);
-      setWorkflowInteractive(false);
-    };
-  }, []);
+  const imgUrl = activeStep.screenshotUrl || '';
+  const isEditorialOverview = activeStep.id === 'overview';
+  const stepMockup = STEP_PREVIEW_MOCKUPS[activeStep.id] || STEP_PREVIEW_MOCKUPS.features;
 
   return (
-    <section id="whats-new" className="overflow-x-clip border-b hairline bg-sageMain py-12 sm:py-16 lg:py-24">
-      <div className="mx-auto max-w-[1400px] space-y-14 px-4 sm:space-y-20 sm:px-6 lg:px-8">
+    <section id="whats-new" className="scroll-mt-24 overflow-x-clip border-b hairline bg-sageMain py-6 sm:py-8 lg:py-10">
+      <div className="mx-auto max-w-[1400px] space-y-10 px-4 sm:space-y-14 sm:px-6 lg:px-8">
         {/* 1. Editorial 2-Column Product Showcase Hero */}
-        <div className="border-b hairline pb-12 sm:pb-14">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="border-b hairline pb-8 sm:pb-10">
+          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
             <div className="min-w-0 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3.5 py-1 font-mono text-xs font-semibold text-[#0E7490]">
+              <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3 py-1 font-mono text-[11px] font-semibold text-[#0E7490]">
                   {ZERVA_CONTENT.eyebrow}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border hairline bg-surfaceWhite px-3 py-1 font-mono text-[11px] font-medium text-[#0E7490]">
+                <a
+                  href={ZERVA_CONTENT.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border hairline bg-surfaceWhite px-3 py-1 font-mono text-[11px] font-medium text-[#0E7490] transition hover:border-[#0E7490] hover:bg-[#E4F4F8]"
+                >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#0E7490]" />
                   <span>{ZERVA_CONTENT.statusBadge}</span>
-                </span>
+                </a>
               </div>
 
-              <h1 className="mt-5 font-serif text-[2rem] font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl sm:leading-[1.08] lg:text-[3.35rem]">
+              <h1 className="mt-3.5 font-serif text-[1.9rem] font-bold leading-[1.12] tracking-tight text-ink sm:text-[2.65rem] sm:leading-[1.08] lg:text-[3rem]">
                 {ZERVA_CONTENT.headlinePrefix}
                 <span className="whitespace-nowrap">
                   <span className="text-[#0E7490]">{ZERVA_CONTENT.headlineHighlight}</span>
@@ -80,11 +109,11 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                 </span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-inkMuted sm:text-base">
+              <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-inkMuted sm:text-[15.5px]">
                 {ZERVA_CONTENT.subcopy}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={ZERVA_CONTENT.liveUrl}
                   target="_blank"
@@ -105,61 +134,15 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
               </div>
             </div>
 
-            {/* Right Column: Live Scaled Browser Preview Card */}
+            {/* Right Column: Interactive Zerva AI Studio Pipeline Card */}
             <div className="min-w-0 lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-[#14222B]/15 bg-surfaceWhite card-soft">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b hairline bg-[#F4F0E6] px-3.5 py-2.5 sm:px-4">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <div className="hidden shrink-0 items-center gap-1.5 sm:flex" aria-hidden="true">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#D2CAB9]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#D2CAB9]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#D2CAB9]" />
-                    </div>
-                    <a
-                      href={ZERVA_CONTENT.heroPreview.targetUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-w-0 truncate rounded-md border hairline bg-surfaceWhite px-2.5 py-0.5 font-mono text-[11px] font-medium text-inkMuted transition hover:border-[#0E7490] hover:text-[#0E7490]"
-                    >
-                      {ZERVA_CONTENT.heroPreview.urlLabel}
-                    </a>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0E7490]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#0E7490]" />
-                      <span>{ZERVA_CONTENT.heroPreview.statusText}</span>
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    aria-pressed={heroInteractive}
-                    onClick={() => setHeroInteractive((prev) => !prev)}
-                    className={
-                      heroInteractive
-                        ? 'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#0E7490] bg-[#0E7490] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white transition hover:bg-charcoal'
-                        : 'inline-flex shrink-0 items-center gap-1.5 rounded-full border hairline bg-surfaceWhite px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink transition hover:border-[#0E7490] hover:text-[#0E7490]'
-                    }
-                  >
-                    <span>{heroInteractive ? 'Lock Scroll' : 'Enable Live Interaction'}</span>
-                  </button>
-                </div>
-
-                <ScaledIframePreview
-                  targetUrl={ZERVA_CONTENT.heroPreview.targetUrl}
-                  title={`${ZERVA_CONTENT.projectName} Live Desktop Preview`}
-                  fallbackImgUrl={ZERVA_CONTENT.heroPreview.screenshotUrl}
-                  fallbackTitle={ZERVA_CONTENT.heroPreview.fallbackTitle}
-                  fallbackSubtitle={ZERVA_CONTENT.heroPreview.fallbackSubtitle}
-                  ctaLabel="Launch zerva-ai.pages.dev"
-                  interactive={heroInteractive}
-                  onLockScroll={() => setHeroInteractive(false)}
-                />
-              </div>
+              <ZervaPipelineCard liveUrl={ZERVA_CONTENT.liveUrl} />
             </div>
           </div>
         </div>
 
         {/* 2. Core Capabilities Grid (2x2) */}
-        <div id="wnCapabilities" className="scroll-mt-20">
+        <div id="wnCapabilities" className="scroll-mt-24">
           <div className="max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">
               {ZERVA_CONTENT.capabilitiesEyebrow}
@@ -208,7 +191,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
         </div>
 
         {/* 3. Interactive Section-by-Section Showcase */}
-        <div id="wnWorkflow" className="scroll-mt-20 rounded-2xl border hairline bg-sageAlt/65 p-5 sm:p-8 lg:p-10">
+        <div id="wnWorkflow" className="scroll-mt-24 rounded-2xl border hairline bg-sageAlt/65 p-5 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">
@@ -285,27 +268,13 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
 
                   {!isEditorialOverview && (
                     <div className="flex flex-wrap items-center gap-2">
-                      {!imgUrl && (
-                        <button
-                          type="button"
-                          aria-pressed={workflowInteractive}
-                          onClick={() => setWorkflowInteractive((prev) => !prev)}
-                          className={
-                            workflowInteractive
-                              ? 'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#0E7490] bg-[#0E7490] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white transition hover:bg-charcoal'
-                              : 'inline-flex shrink-0 items-center gap-1.5 rounded-full border hairline bg-surfaceWhite px-2.5 py-1 font-mono text-[10.5px] font-semibold text-ink transition hover:border-[#0E7490] hover:text-[#0E7490]'
-                          }
-                        >
-                          <span>{workflowInteractive ? 'Lock Scroll' : 'Enable Live Interaction'}</span>
-                        </button>
-                      )}
                       <a
                         href={stepUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-md border border-[#0E7490]/30 bg-[#E4F4F8] px-2.5 py-1 font-display text-[11px] font-semibold text-[#0E7490] transition hover:bg-[#0E7490] hover:text-white"
+                        className="inline-flex items-center gap-1 rounded-md bg-[#0E7490] px-3 py-1 font-display text-[11px] font-semibold text-white transition hover:bg-charcoal"
                       >
-                        <span>Open Section in Zerva AI</span>
+                        <span>Open Live Studio</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </a>
                     </div>
@@ -368,7 +337,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
 
                       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-5">
                         <span className="font-mono text-[11px] text-inkMuted">
-                          Full live workspace previewed above in the Hero showcase
+                          Live interactive workspace preview available on Home or open directly
                         </span>
                         <a
                           href={stepUrl}
@@ -390,15 +359,73 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
                       />
                     </div>
                   ) : (
-                    <ScaledIframePreview
-                      targetUrl={stepUrl}
-                      title={`${ZERVA_CONTENT.projectName} — ${activeStep.title}`}
-                      fallbackTitle={`${activeStep.badge} · Live Frame`}
-                      fallbackSubtitle={`Loading ${stepUrl}`}
-                      ctaLabel="Open Section in Zerva AI"
-                      interactive={workflowInteractive}
-                      onLockScroll={() => setWorkflowInteractive(false)}
-                    />
+                    <div className="bg-surfaceWhite p-5 text-ink sm:p-7">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0E7490]">
+                          <Sparkles className="h-3 w-3" />
+                          <span>{stepMockup.eyebrow}</span>
+                        </span>
+                        <span className="font-mono text-[10.5px] font-medium text-inkMuted">
+                          Structured UI Preview · Studio Module
+                        </span>
+                      </div>
+
+                      <div className="mt-4 rounded-xl border hairline bg-[#FCFBF8] p-4 sm:p-5">
+                        <p className="inline-flex items-center gap-1.5 font-serif text-lg font-bold text-ink sm:text-xl">
+                          <Wand2 className="h-4 w-4 text-[#0E7490]" />
+                          <span>{stepMockup.promptTitle}</span>
+                        </p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-inkMuted sm:text-sm">
+                          {stepMockup.promptDetail}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {stepMockup.chips.map((chip) => (
+                            <span
+                              key={chip}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-3 py-1 font-mono text-[10.5px] font-semibold text-[#0E7490]"
+                            >
+                              <CheckCircle2 className="h-3 w-3" />
+                              <span>{chip}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        {stepMockup.cards.map((card) => (
+                          <div
+                            key={card.title}
+                            className="flex min-w-0 flex-col justify-between rounded-xl border hairline bg-sageMain/75 p-4"
+                          >
+                            <div>
+                              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0E7490]">
+                                {card.tag}
+                              </span>
+                              <p className="mt-1 font-display text-sm font-bold text-ink">{card.title}</p>
+                            </div>
+                            <p className="mt-2.5 border-t hairline pt-2 font-mono text-[10.5px] font-medium text-inkMuted">
+                              {card.meta}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-4">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-inkMuted">
+                          <Layers className="h-3.5 w-3.5 text-[#0E7490]" />
+                          <span>Interactive workspace live at zerva-ai.pages.dev</span>
+                        </span>
+                        <a
+                          href={stepUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#0E7490] px-4 py-2 font-display text-xs font-semibold text-white transition hover:bg-charcoal"
+                        >
+                          <span>Open Live Studio</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
@@ -407,7 +434,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
         </div>
 
         {/* 4. Engineering Continuity (2012 -> Today) */}
-        <div id="wnContinuity" className="scroll-mt-20">
+        <div id="wnContinuity" className="scroll-mt-24">
           <div className="max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">
               {ZERVA_CONTENT.continuityEyebrow}
@@ -467,7 +494,7 @@ export function WhatsNewSection({ onContactFounders }: WhatsNewSectionProps) {
         {/* 5. Partner, Investor & Early-Access Closing Strip */}
         <div
           id="wnClosing"
-          className="flex flex-col items-start justify-between gap-6 rounded-2xl border hairline border-t-4 border-t-[#0E7490] bg-surfaceWhite p-6 card-soft sm:p-8 lg:flex-row lg:items-center"
+          className="scroll-mt-24 flex flex-col items-start justify-between gap-6 rounded-2xl border hairline border-t-4 border-t-[#0E7490] bg-surfaceWhite p-6 card-soft sm:p-8 lg:flex-row lg:items-center"
         >
           <div className="max-w-2xl min-w-0">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0E7490]">

@@ -36,7 +36,7 @@ export const PRESS_ITEMS: PressItem[] = [
     outlet: 'Business Wire India',
     tag: 'awards',
     headline: "M-AdCall Wins Digital Startup of the Year Award at IAMAI's 5th India Digital Awards",
-    url: 'http://businesswireindia.com/news/news-details/m-adcall-wins-digital-startup-year-atiamais-5th-india-digital-aw/42326',
+    url: 'https://www.businesswireindia.com/news/news-details/m-adcall-wins-digital-startup-year-atiamais-5th-india-digital-aw/42326',
     date: 'Jan 2015',
     summary:
       'National wire announcement covering m-AdCall Digital Media winning Digital Startup of the Year at the 5th India Digital Awards.',

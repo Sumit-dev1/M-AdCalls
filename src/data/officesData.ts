@@ -51,5 +51,6 @@ export const INQUIRY_AREAS: { value: string; label: string }[] = [
   { value: 'Ad & Reward Architecture Spec', label: 'Ad & Reward Architecture (CPV / CPVV / CPC / Rewards)' },
   { value: 'Specific Case Study Request', label: 'Request Archived Case Study' },
   { value: 'Telco / OEM Partnership', label: 'Founder & Historical Partnerships Desk' },
+  { value: 'Press & Archival Materials Request', label: 'Press & Archival Materials Request' },
   { value: 'Zerva AI Collaboration & Early Access', label: 'What’s New — Zerva AI Collaborations' },
 ];

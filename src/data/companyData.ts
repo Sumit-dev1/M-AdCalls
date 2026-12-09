@@ -17,7 +17,7 @@ export const PEOPLE_DATA: PersonProfile[] = [
       'At m-AdCall, he steered company operations, business planning, financial strategy, and strategic alliances across telecom operators, handset OEMs, media agencies, and enterprise advertisers.',
     ],
     socials: [
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/profile/view?id=5759677', icon: 'linkedin' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jay1979', icon: 'linkedin' },
       { label: 'Facebook', url: 'https://www.facebook.com/jay.jain1979', icon: 'facebook' },
     ],
   },
@@ -37,7 +37,7 @@ export const PEOPLE_DATA: PersonProfile[] = [
       "He engineered m-AdCall's low-bandwidth-resilient full-screen HD mobile video engine capable of running smoothly across Android, Symbian, BlackBerry, and Java feature phones—even on congested 2G networks.",
     ],
     socials: [
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/profile/view?id=4394268', icon: 'linkedin' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vijayjain', icon: 'linkedin' },
       { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100004356192344', icon: 'facebook' },
     ],
   },
@@ -66,7 +66,6 @@ export const MWC_DATA = {
       name: 'Jay Jain',
       role: 'Co-Founder & CEO',
       phone: '+34 634 195 004',
-      phoneHref: 'tel:+34634195004',
       email: 'Jay@m-adcall.com',
       emailHref: 'mailto:Jay@m-adcall.com',
     },
@@ -76,7 +75,6 @@ export const MWC_DATA = {
       name: 'Vijay Jain',
       role: 'Co-Founder & CTO',
       phone: '+34 634 195 002',
-      phoneHref: 'tel:+34634195002',
       venue: 'Hall 8, Booth D25 · Barcelona',
     },
   ],

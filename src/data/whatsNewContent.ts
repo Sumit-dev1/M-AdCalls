@@ -10,7 +10,7 @@ export const ZERVA_CONTENT: ZervaContent = {
   projectName: 'Zerva AI',
   liveUrl: 'https://zerva-ai.pages.dev',
   eyebrow: 'Chapter II · Current Venture',
-  statusBadge: 'Live Preview · zerva-ai.pages.dev',
+  statusBadge: 'AI Ad Studio · zerva-ai.pages.dev ↗',
   headlinePrefix: 'From pre-4G mobile ads to AI video creation with ',
   headlineHighlight: 'Zerva AI',
   headlineSuffix: '.',

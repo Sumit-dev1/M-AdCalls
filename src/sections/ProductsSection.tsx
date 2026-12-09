@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Gift, Pause, PhoneCall, Play, Radio, Smartphone } from 'lucide-react';
+import { ArrowDown, ChevronLeft, ChevronRight, Gift, Pause, PhoneCall, Play, Radio, Smartphone } from 'lucide-react';
+import { ClosingCtaStrip } from '../components/ClosingCtaStrip';
 import { ProductPhoneMockup } from '../components/ProductPhoneMockup';
 import {
   MOBILE_CARD_CAROUSEL_ITEM_CLASS,
@@ -81,6 +82,16 @@ export function ProductsSection({
             smoothly even on congested <strong>2G EDGE networks</strong>, with precision segmentation by{' '}
             <strong>age, gender, geography, handset model, and user interests</strong>.
           </p>
+          <div className="mt-5">
+            <button
+              type="button"
+              onClick={() => document.getElementById('interactiveProductFlows')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0E7490] px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-charcoal md:min-h-0"
+            >
+              <span>Explore Interactive Flows</span>
+              <ArrowDown className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* 2. 3-Column Touchpoints Bento Grid */}
@@ -136,7 +147,10 @@ export function ProductsSection({
         </div>
 
         {/* 3. Segmented Tab Switcher Connected to Product Detail Container */}
-        <div className="overflow-hidden rounded-2xl border hairline bg-surfaceWhite card-soft">
+        <div
+          id="interactiveProductFlows"
+          className="scroll-mt-24 overflow-hidden rounded-2xl border hairline bg-surfaceWhite card-soft"
+        >
           <div
             role="tablist"
             aria-label="Product Suite Tabs"
@@ -290,44 +304,46 @@ export function ProductsSection({
                 <div className="flex min-w-0 flex-col items-center lg:col-span-6">
                   <ProductPhoneMockup laneKey={activeLaneKey} stepIdx={normalizedStepIdx} />
 
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-                    <button
-                      type="button"
-                      aria-label="Previous step"
-                      onClick={() => stopAutoPlayAndSetStep(normalizedStepIdx - 1)}
-                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border hairline bg-sageMain px-3 font-display text-xs font-semibold text-ink transition hover:border-charcoal hover:bg-charcoal hover:text-paper md:min-h-0 md:h-8 md:px-2.5"
-                    >
-                      <ChevronLeft className="h-3.5 w-3.5" />
-                      <span>Prev</span>
-                    </button>
+                  <div className="mt-4 flex w-full max-w-[340px] flex-col items-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-2.5">
+                    <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-center sm:gap-2.5">
+                      <button
+                        type="button"
+                        aria-label="Previous step"
+                        onClick={() => stopAutoPlayAndSetStep(normalizedStepIdx - 1)}
+                        className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border hairline bg-sageMain px-3 font-display text-xs font-semibold text-ink transition hover:border-charcoal hover:bg-charcoal hover:text-paper md:min-h-0 md:h-8 md:px-2.5"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                        <span>Prev</span>
+                      </button>
 
-                    <div className="flex items-center gap-0.5 px-1 md:gap-1.5">
-                      {lane.stepItems.map((s, i) => (
-                        <button
-                          key={s.title}
-                          type="button"
-                          aria-label={`Show Step ${i + 1}: ${s.title}`}
-                          onClick={() => stopAutoPlayAndSetStep(i)}
-                          className="inline-flex min-h-[44px] min-w-[24px] items-center justify-center md:min-h-0 md:min-w-0"
-                        >
-                          <span
-                            className={`block h-2 rounded-full transition-all ${
-                              i === normalizedStepIdx ? 'w-5 bg-cobalt' : 'w-2 bg-sageBorder hover:bg-inkMuted'
-                            }`}
-                          />
-                        </button>
-                      ))}
+                      <div className="flex items-center gap-0.5 px-1 md:gap-1.5">
+                        {lane.stepItems.map((s, i) => (
+                          <button
+                            key={s.title}
+                            type="button"
+                            aria-label={`Show Step ${i + 1}: ${s.title}`}
+                            onClick={() => stopAutoPlayAndSetStep(i)}
+                            className="inline-flex min-h-[44px] min-w-[20px] items-center justify-center md:min-h-0 md:min-w-0"
+                          >
+                            <span
+                              className={`block h-2 rounded-full transition-all ${
+                                i === normalizedStepIdx ? 'w-5 bg-cobalt' : 'w-2 bg-sageBorder hover:bg-inkMuted'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        aria-label="Next step"
+                        onClick={() => stopAutoPlayAndSetStep(normalizedStepIdx + 1)}
+                        className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border hairline bg-sageMain px-3 font-display text-xs font-semibold text-ink transition hover:border-charcoal hover:bg-charcoal hover:text-paper md:min-h-0 md:h-8 md:px-2.5"
+                      >
+                        <span>Next</span>
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-
-                    <button
-                      type="button"
-                      aria-label="Next step"
-                      onClick={() => stopAutoPlayAndSetStep(normalizedStepIdx + 1)}
-                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border hairline bg-sageMain px-3 font-display text-xs font-semibold text-ink transition hover:border-charcoal hover:bg-charcoal hover:text-paper md:min-h-0 md:h-8 md:px-2.5"
-                    >
-                      <span>Next</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
 
                     <button
                       type="button"
@@ -381,6 +397,21 @@ export function ProductsSection({
             </div>
           </div>
         </div>
+
+        {/* 4. Contextual Closing Action CTA */}
+        <ClosingCtaStrip
+          eyebrow="Next Step · Monetization & Licensing"
+          title="Inspect Ad & Reward Settlement Models or Connect With Founders."
+          description="Explore CPV, CPVV, CPC, and Rewards billing mechanics alongside our 15 documented campaigns, or reach out directly regarding technology licensing."
+          primaryAction={{
+            label: 'Ad & Reward Architecture',
+            onClick: () => onNavigate('adcart'),
+          }}
+          secondaryAction={{
+            label: 'Contact Founders',
+            onClick: () => onNavigate('contact'),
+          }}
+        />
       </div>
     </section>
   );

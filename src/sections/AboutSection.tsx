@@ -1,20 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Award, ChevronDown, Facebook, Landmark, Layers, Linkedin } from 'lucide-react';
+import { ClosingCtaStrip } from '../components/ClosingCtaStrip';
 import {
   MOBILE_CAROUSEL_TRACK_CLASS,
   MobileCarouselDots,
   useMobileCarousel,
 } from '../components/MobileCarouselControls';
 import { FOUNDER_DIRECTORS, PEOPLE_DATA } from '../data/companyData';
-import type { PersonProfile } from '../data/types';
+import type { PageKey, PersonProfile } from '../data/types';
 
 interface AboutSectionProps {
   onOpenProfile: (person: PersonProfile) => void;
+  onNavigate?: (page: PageKey) => void;
+  mcaRegistryTrigger?: number;
 }
 
-export function AboutSection({ onOpenProfile }: AboutSectionProps) {
-  const [showGovernance, setShowGovernance] = useState(false);
+export function AboutSection({ onOpenProfile, onNavigate, mcaRegistryTrigger = 0 }: AboutSectionProps) {
+  const [showGovernance, setShowGovernance] = useState(() =>
+    typeof window !== 'undefined' ? window.location.hash.toLowerCase() === '#mca-registry' : false
+  );
   const stageCarousel = useMobileCarousel<HTMLDivElement>(3);
+
+  useEffect(() => {
+    const checkHashAndExpand = () => {
+      if (window.location.hash.toLowerCase() === '#mca-registry') {
+        setShowGovernance(true);
+        window.requestAnimationFrame(() => {
+          document.getElementById('mca-registry')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    };
+
+    checkHashAndExpand();
+    window.addEventListener('hashchange', checkHashAndExpand);
+    return () => window.removeEventListener('hashchange', checkHashAndExpand);
+  }, [mcaRegistryTrigger]);
 
   return (
     <section id="about" className="overflow-x-clip border-b hairline bg-sageAlt py-12 sm:py-16 lg:py-24">
@@ -95,18 +115,48 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
               </div>
             </div>
 
-            {/* Right Column: Brand Photo Card + Compact 2x2 Metrics */}
+            {/* Right Column: Editorial Company & IP Milestone Card + Compact 2x2 Metrics */}
             <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-6">
-              <div className="overflow-hidden rounded-xl border border-charcoalCard bg-charcoal p-2 shadow-lg">
-                <img
-                  src="/assets/banners/about-hero.jpg"
-                  alt="m-AdCall Opt-In Mobile User Experience"
-                  loading="lazy"
-                  className="h-48 w-full rounded-lg object-cover object-top sm:h-52"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 font-mono text-[11px] text-paper/80">
-                  <span>INC. MARCH 26, 2012 · INDORE, MP</span>
-                  <span className="text-limePulse">SELF-FUNDED / BOOTSTRAPPED</span>
+              <div className="studio-dark-wash overflow-hidden rounded-xl border border-charcoalCard p-5 text-paper shadow-lg sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 font-mono text-[10.5px]">
+                  <span className="font-semibold text-paper/85">INC. MARCH 26, 2012 · INDORE, MP</span>
+                  <span className="rounded-full border border-teal-400/35 bg-teal-400/15 px-2.5 py-0.5 font-semibold text-limePulse">
+                    SELF-FUNDED / BOOTSTRAPPED
+                  </span>
+                </div>
+
+                <div className="mt-4">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-teal-300">
+                    Company &amp; IP Milestone Card
+                  </span>
+                  <h3 className="mt-1 font-serif text-xl font-bold text-white sm:text-2xl">
+                    M-AdCall Digital Media Private Limited
+                  </h3>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                    <p className="font-mono text-[9.5px] uppercase tracking-wider text-paper/60">Corporate Identity</p>
+                    <p className="mt-0.5 font-mono text-xs font-bold text-white">CIN: U74300MP2012PTC028068</p>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                    <p className="font-mono text-[9.5px] uppercase tracking-wider text-paper/60">National Honors</p>
+                    <p className="mt-0.5 font-display text-xs font-bold text-limePulse">
+                      IAMAI 2015 Startup of the Year
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                    <p className="font-mono text-[9.5px] uppercase tracking-wider text-paper/60">Parent Ecosystem</p>
+                    <p className="mt-0.5 font-display text-xs font-bold text-white">
+                      Astute Systems 2005 VAS Roots
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                    <p className="font-mono text-[9.5px] uppercase tracking-wider text-paper/60">Global Showcase</p>
+                    <p className="mt-0.5 font-display text-xs font-bold text-teal-300">
+                      MWC 2015 Barcelona · Booth D25
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -233,7 +283,7 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
                 <span>The Economic Times ↗</span>
               </a>
               <a
-                href="http://businesswireindia.com/news/news-details/m-adcall-wins-digital-startup-year-atiamais-5th-india-digital-aw/42326"
+                href="https://www.businesswireindia.com/news/news-details/m-adcall-wins-digital-startup-year-atiamais-5th-india-digital-aw/42326"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border hairline bg-sageMain px-4 py-2 text-xs font-semibold text-ink transition hover:border-charcoal sm:w-auto md:min-h-0"
@@ -244,8 +294,11 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
           </div>
         </div>
 
-        {/* 4. Corporate Governance & Board of Directors (Collapsed by Default) */}
-        <div id="governance" className="overflow-hidden rounded-xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite card-soft">
+        {/* 4. Corporate Governance & Board of Directors (Auto-expands on #mca-registry deep link) */}
+        <div
+          id="mca-registry"
+          className="scroll-mt-24 overflow-hidden rounded-xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite card-soft"
+        >
           <div className="flex flex-wrap items-center justify-between gap-4 border-b hairline bg-[#F4F0E6] px-4 py-4 sm:px-8">
             <div className="min-w-0">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
@@ -327,6 +380,22 @@ export function AboutSection({ onOpenProfile }: AboutSectionProps) {
             </div>
           )}
         </div>
+
+        {/* 5. Closing Contextual CTA Strip */}
+        <ClosingCtaStrip
+          eyebrow="Chapter I Archive → Chapter II Venture"
+          title="Explore Zerva AI or Connect With Founding Leadership."
+          description="See how the founding team applies m-AdCall's constrained-bandwidth systems discipline to Zerva AI today, or inquire directly regarding historical IP and governance."
+          primaryAction={{
+            label: 'Explore Zerva AI',
+            href: 'https://zerva-ai.pages.dev',
+            external: true,
+          }}
+          secondaryAction={{
+            label: 'Contact Founders',
+            onClick: () => onNavigate?.('contact'),
+          }}
+        />
       </div>
     </section>
   );

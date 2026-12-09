@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import {
   MOBILE_CARD_CAROUSEL_ITEM_CLASS,
   MOBILE_CARD_CAROUSEL_TRACK_CLASS,
@@ -160,8 +160,8 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="min-w-0 rounded-xl border border-white/12 bg-charcoalCard p-5">
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wider text-limePulse sm:text-xs">
-                    STEP 02 · TOUCHPOINT PLACEMENT LAYER
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-limePulse sm:text-xs">
+                    STEP 02 · TOUCHPOINTS
                   </span>
                   <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-paper/70">
                     Multi-Select
@@ -206,8 +206,8 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
 
               <div className="min-w-0 rounded-xl border border-white/12 bg-charcoalCard p-5">
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wider text-tangerine sm:text-xs">
-                    STEP 03 · TELEMETRY &amp; BENCHMARKS
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-tangerine sm:text-xs">
+                    STEP 03 · BENCHMARKS
                   </span>
                   <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-paper/70">
                     Multi-Select
@@ -282,8 +282,8 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
           {/* Right Column: Sticky Architecture Spec Summary */}
           <div className="min-w-0 lg:col-span-4 lg:sticky lg:top-24">
             <div className="mb-3 flex items-center justify-between gap-2 whitespace-nowrap">
-              <span className="min-w-0 truncate text-xs font-semibold uppercase tracking-wider text-teal-400">
-                SYSTEM SPEC · ARCHITECTURE SUMMARY
+              <span className="text-xs font-semibold uppercase tracking-wider text-teal-400">
+                ARCHITECTURE SPEC
               </span>
               <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-medium text-paper/75">
                 Simulated
@@ -388,7 +388,7 @@ export function ArchitectureSection({ onOpenDossier, onTransferSpec }: Architect
                 ) : (
                   <>
                     <span>Inspect Spec in Licensing Desk</span>
-                    <ArrowDownRight className="h-4 w-4 shrink-0" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </>
                 )}
               </button>

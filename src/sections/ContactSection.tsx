@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Building2, Check, Loader2, Mail, Phone, PhoneCall } from 'lucide-react';
+import { ArrowUpRight, Building2, Check, Clock, Loader2, Mail, Phone, PhoneCall } from 'lucide-react';
 import { INQUIRY_AREAS, OFFICE_ORDER, OFFICES } from '../data/officesData';
 import type { OfficeKey } from '../data/types';
 import { submitInquiry } from '../utils/contactService';
@@ -28,6 +28,22 @@ export function ContactSection({ prefill, onNotify }: ContactSectionProps) {
   const [submitting, setSubmitting] = useState(false);
   const [submittedSummary, setSubmittedSummary] = useState<string | null>(null);
   const [deliveryModeNote, setDeliveryModeNote] = useState<string | null>(null);
+
+  const getSubmitLabel = (selectedArea: string) => {
+    if (selectedArea === 'Zerva AI Collaboration & Early Access') return 'Request Zerva AI Demo →';
+    if (selectedArea === 'Telco / OEM Partnership') return 'Send Partnership Inquiry →';
+    if (selectedArea === 'IP & Architecture Licensing' || selectedArea === 'Ad & Reward Architecture Spec') {
+      return 'Send Licensing Inquiry →';
+    }
+    if (
+      selectedArea === 'MAd-PreCall / PreApp Archive Dossier' ||
+      selectedArea === 'Specific Case Study Request' ||
+      selectedArea === 'Press & Archival Materials Request'
+    ) {
+      return 'Request Archived Dossier →';
+    }
+    return 'Send Inquiry →';
+  };
 
   useEffect(() => {
     if (!prefill) return;
@@ -97,10 +113,10 @@ export function ContactSection({ prefill, onNotify }: ContactSectionProps) {
           </h2>
         </div>
 
-        {/* Balanced 2-Column Split */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        {/* Balanced 2-Column Split (items-start prevents tall stretching voids) */}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Left Column */}
-          <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="flex min-w-0 flex-col justify-between rounded-xl border hairline bg-surfaceWhite p-4 card-soft card-soft-hover">
                 <div className="flex items-center gap-2">
@@ -161,7 +177,7 @@ export function ContactSection({ prefill, onNotify }: ContactSectionProps) {
             </div>
 
             {/* Active Location Details Card */}
-            <div className="flex flex-1 flex-col justify-between rounded-2xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-6 card-soft">
+            <div className="flex flex-col rounded-2xl border hairline border-t-[3px] border-t-tangerine bg-surfaceWhite p-6 card-soft">
               <div>
                 <span className="inline-block rounded-full border border-[#B9E2EC] bg-[#E4F4F8] px-2.5 py-0.5 text-xs font-semibold text-cobalt">
                   {activeOffice.tag}
@@ -208,6 +224,35 @@ export function ContactSection({ prefill, onNotify }: ContactSectionProps) {
                 </div>
               )}
             </div>
+
+            {/* Compact Response Time & Quick Links Block */}
+            <div className="rounded-xl border hairline bg-surfaceWhite p-4 card-soft sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E4F4F8] text-[#0E7490]">
+                    <Clock className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0E7490]">
+                      Response Time SLA
+                    </p>
+                    <p className="mt-0.5 text-xs font-medium text-ink">
+                      Typically replies within <strong className="font-semibold">1–2 business days</strong> (IST).
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href="https://zerva-ai.pages.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0E7490] px-3.5 py-2 font-display text-xs font-semibold text-white transition hover:bg-charcoal"
+                >
+                  <span>Explore Zerva AI</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Form / Confirmation State */}
@@ -216,9 +261,9 @@ export function ContactSection({ prefill, onNotify }: ContactSectionProps) {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="h-full rounded-2xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite p-6 card-soft sm:p-8"
+                className="rounded-2xl border hairline border-t-4 border-t-cobalt bg-surfaceWhite p-6 card-soft sm:p-8"
               >
-                <div className="flex h-full flex-col justify-between">
+                <div className="flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-4">
                       <h3 className="font-display text-xl font-bold text-ink">
@@ -341,7 +386,7 @@ export function ContactSection({ prefill, onNotify }: ContactSectionProps) {
                           <span>Sending Inquiry...</span>
                         </>
                       ) : (
-                        <span>Send Archive &amp; Licensing Inquiry →</span>
+                        <span>{getSubmitLabel(area)}</span>
                       )}
                     </button>
                   </div>

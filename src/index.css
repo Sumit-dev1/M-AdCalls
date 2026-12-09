@@ -20,6 +20,19 @@ body {
   max-height: calc(100dvh - 4.5rem);
 }
 
+.zerva-live-embed-viewport {
+  height: 540px;
+  max-height: 75vh;
+  max-height: 75dvh;
+}
+
+@media (min-width: 768px) {
+  .zerva-live-embed-viewport {
+    height: 600px;
+    max-height: none;
+  }
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -61,6 +74,14 @@ body {
 
 .drawer-panel {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-obsidian-canvas {
+  background-color: #061116;
+  background-image:
+    radial-gradient(ellipse 68% 45% at 15% 6%, rgba(0, 245, 212, 0.11), transparent 58%),
+    radial-gradient(ellipse 55% 38% at 86% 18%, rgba(255, 94, 58, 0.08), transparent 54%),
+    radial-gradient(ellipse 60% 42% at 50% 82%, rgba(255, 183, 3, 0.05), transparent 60%);
 }
 
 .hero-sky-wash {
@@ -148,4 +169,62 @@ body {
 
 .prod-screen-enter {
   animation: prodScreenEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.gold-shimmer-border {
+  background-image: linear-gradient(
+    115deg,
+    rgba(255, 183, 3, 0.25) 0%,
+    rgba(255, 224, 130, 0.65) 42%,
+    rgba(255, 183, 3, 0.25) 75%
+  );
+  background-size: 220% 100%;
+  animation: shimmerSweep 6s linear infinite;
+}
+
+.campaign-reel-viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
 }

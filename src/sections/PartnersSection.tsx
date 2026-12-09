@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Globe, Radio, Smartphone } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Globe, Radio, Smartphone } from 'lucide-react';
 import {
   MOBILE_CARD_CAROUSEL_ITEM_CLASS,
   MOBILE_CARD_CAROUSEL_TRACK_CLASS,
@@ -55,6 +55,16 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
               Documented carrier billing integrations (Tata DoCoMo, MTS, Idea), handset pre-loads, and regional agency
               alliances across India and the Gulf between 2012 and 2015.
             </p>
+            <div className="mt-5">
+              <button
+                type="button"
+                onClick={() => document.getElementById('caseStudiesSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0E7490] px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-charcoal md:min-h-0"
+              >
+                <span>Browse 15 Case Studies</span>
+                <ArrowDown className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div
@@ -69,16 +79,16 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
                   key={card.title}
                   className={`flex min-w-0 flex-col rounded-xl border hairline border-t-[3px] ${card.accent} bg-surfaceWhite p-5 card-soft card-soft-hover ${MOBILE_CARD_CAROUSEL_ITEM_CLASS}`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-3">
+                  <div className="space-y-2.5">
+                    <span className="inline-block rounded-full border hairline bg-sageMain px-2.5 py-0.5 font-mono text-[9.5px] font-medium text-cobalt">
+                      {card.era}
+                    </span>
+                    <div className="flex items-center gap-3">
                       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${card.iconBg}`}>
                         <Icon className="h-4 w-4" />
                       </span>
-                      <h3 className="font-display text-base font-bold text-ink">{card.title}</h3>
+                      <h3 className="font-display text-base font-bold leading-snug text-ink">{card.title}</h3>
                     </div>
-                    <span className="shrink-0 rounded-full border hairline bg-sageMain px-2 py-0.5 font-mono text-[9.5px] font-medium text-cobalt">
-                      {card.era}
-                    </span>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {card.pills.map((pill) => (
@@ -118,36 +128,59 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
           <div
             ref={brandPartnersCarousel.trackRef}
             onScroll={brandPartnersCarousel.handleScroll}
-            className={`mt-6 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-5 md:gap-3 lg:grid-cols-6`}
+            className={`mt-6 ${MOBILE_CARD_CAROUSEL_TRACK_CLASS} md:grid md:grid-cols-4 md:gap-3 lg:grid-cols-8`}
           >
-            {UNIFIED_BRAND_PARTNERS.map((bp) => (
-              <div
-                key={bp.name}
-                title={`${bp.name} · ${bp.cat}`}
-                className={`group flex min-w-0 flex-col items-center justify-between rounded-xl border hairline bg-surfaceWhite p-3.5 text-center card-soft card-soft-hover ${MOBILE_LOGO_CAROUSEL_ITEM_CLASS}`}
-              >
-                <div className="flex h-11 w-full items-center justify-center">
-                  {bp.logo ? (
-                    <img
-                      src={bp.logo}
-                      alt={bp.name}
-                      loading="lazy"
-                      className="max-h-9 max-w-[100px] w-auto object-contain transition-transform group-hover:scale-105"
-                    />
-                  ) : (
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E4F4F8] font-display text-xs font-bold text-cobalt">
-                      {bp.monogram || bp.name.slice(0, 2).toUpperCase()}
+            {UNIFIED_BRAND_PARTNERS.map((bp) => {
+              const isMicromax = bp.name === 'Micromax';
+              const isWhirlpool = bp.name === 'Whirlpool';
+              const isMyntra = bp.name === 'Myntra';
+              const isFutureGroup = bp.name === 'Future Group';
+
+              return (
+                <div
+                  key={bp.name}
+                  title={`${bp.name} · ${bp.cat}`}
+                  className={`group flex min-w-0 flex-col items-center justify-between rounded-xl border hairline bg-surfaceWhite p-3.5 text-center card-soft card-soft-hover ${MOBILE_LOGO_CAROUSEL_ITEM_CLASS}`}
+                >
+                  <div className="flex h-12 w-full items-center justify-center overflow-hidden px-3">
+                    {isMyntra ? (
+                      <div className="inline-flex items-center gap-1.5 transition-transform group-hover:scale-105" aria-label="Myntra">
+                        <svg width="22" height="18" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                          <path d="M2 17L6.5 3L12 12L17.5 3L22 17" stroke="#E72744" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M9.5 14L12 10L14.5 14" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <span className="font-display text-sm font-extrabold tracking-tight text-[#14222B]">myntra</span>
+                      </div>
+                    ) : bp.logo ? (
+                      <img
+                        src={bp.logo}
+                        alt={bp.name}
+                        loading="lazy"
+                        className={`object-contain transition-transform group-hover:scale-105 ${
+                          isMicromax
+                            ? 'h-12 w-auto max-w-[134px] scale-[1.4] mix-blend-multiply'
+                            : isWhirlpool
+                            ? 'h-auto max-h-9 w-auto max-w-[96px]'
+                            : isFutureGroup
+                            ? 'h-auto max-h-8 w-full max-w-[92px]'
+                            : 'max-h-9 max-w-[100px] w-auto'
+                        }`}
+                      />
+                    ) : (
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E4F4F8] font-display text-xs font-bold text-cobalt">
+                        {bp.monogram || bp.name.slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-2.5 w-full min-w-0">
+                    <p className="truncate font-display text-xs font-semibold text-ink">{bp.name}</p>
+                    <span className="mt-1 inline-block rounded-full border hairline bg-sageMain px-2 py-0.5 text-[9.5px] font-medium text-inkMuted">
+                      {bp.tag}
                     </span>
-                  )}
+                  </div>
                 </div>
-                <div className="mt-2.5 w-full min-w-0">
-                  <p className="truncate font-display text-xs font-semibold text-ink">{bp.name}</p>
-                  <span className="mt-1 inline-block rounded-full border hairline bg-sageMain px-2 py-0.5 text-[9.5px] font-medium text-inkMuted">
-                    {bp.tag}
-                  </span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <MobileCarouselCounterControls
             count={UNIFIED_BRAND_PARTNERS.length}
@@ -159,7 +192,7 @@ export function PartnersSection({ onOpenDossier, onRequestCaseStudy }: PartnersS
         </div>
 
         {/* 3. 15 Verified Case Studies Header & Filters */}
-        <div className="mt-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div id="caseStudiesSection" className="scroll-mt-24 mt-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="min-w-0">
             <span className="text-sm font-semibold text-cobalt">Publicly Documented Ad Campaigns</span>
             <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-5xl">
